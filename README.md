@@ -1,6 +1,6 @@
 # Moviq
 
-**Everything moves with Moviq.**
+**Everything moves with Moviq.** 
 
 A clean, minimal, enterprise-grade Flutter logistics app built with feature-based clean architecture, Bloc/Cubit state management and a dark-first design system derived from the Moviq brand.
 
