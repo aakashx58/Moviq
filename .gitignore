@@ -1,0 +1,73 @@
+# Flutter/Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+pubspec.lock
+build/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+*.classpath
+*.project
+.settings/
+.idea/
+
+# macOS
+.DS_Store
+*.DS_Store
+
+# Windows
+Thumbs.db
+thumbs.db
+*.lnk
+
+# Android
+*.apk
+*.aab
+local.properties
+key.properties
+*.keystore
+*.jks
+
+# iOS
+*.xcworkspace
+.xcuserdata/
+*.xcuserstate
+Pods/
+Podfile.lock
+*.mobileprovision
+*.ipa
+*.dSYM/
+
+# Web
+web/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+flutter_logs/
+
+# OS generated files
+.env
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Coverage
+coverage/
+.lint/
+
+# Misc
+*.tmp
+*.bak
+*.swp
+*~
