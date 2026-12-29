@@ -1,0 +1,144 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_theme.dart';
+
+/// Floating pill bottom navigation — Home · Explore · Orders · Chats.
+class MoviqNavBar extends StatelessWidget {
+  const MoviqNavBar({super.key, required this.index, required this.onTap});
+
+  final int index;
+  final ValueChanged<int> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.moviq;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+        child: Container(
+          height: 70,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(30),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: isDark ? 0.4 : 0.08),
+                blurRadius: 26,
+                offset: const Offset(0, 10),
+              ),
+            ],
+          ),
+          child: Material(
+            color: c.surface,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(30),
+              side: BorderSide(color: c.outline),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Row(
+                children: [
+                  _NavItem(
+                    activeIcon: Icons.home_rounded,
+                    icon: Icons.home_outlined,
+                    label: 'Home',
+                    active: index == 0,
+                    onTap: () => onTap(0),
+                  ),
+                  _NavItem(
+                    activeIcon: Icons.explore_rounded,
+                    icon: Icons.explore_outlined,
+                    label: 'Explore',
+                    active: index == 1,
+                    onTap: () => onTap(1),
+                  ),
+                  _NavItem(
+                    activeIcon: Icons.receipt_long_rounded,
+                    icon: Icons.receipt_long_outlined,
+                    label: 'Orders',
+                    active: index == 2,
+                    onTap: () => onTap(2),
+                  ),
+                  _NavItem(
+                    activeIcon: Icons.chat_bubble_rounded,
+                    icon: Icons.chat_bubble_outline_rounded,
+                    label: 'Chats',
+                    active: index == 3,
+                    onTap: () => onTap(3),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NavItem extends StatelessWidget {
+  const _NavItem({
+    required this.activeIcon,
+    required this.icon,
+    required this.label,
+    required this.active,
+    required this.onTap,
+  });
+
+  final IconData activeIcon;
+  final IconData icon;
+  final String label;
+  final bool active;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.moviq;
+
+    return Expanded(
+      child: Semantics(
+        button: true,
+        selected: active,
+        label: label,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(20),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeOutCubic,
+                width: 50,
+                height: 30,
+                decoration: BoxDecoration(
+                  color: active ? c.surfaceHigh : Colors.transparent,
+                  borderRadius: BorderRadius.circular(13),
+                ),
+                child: Icon(
+                  active ? activeIcon : icon,
+                  size: 21,
+                  color: active ? c.textPrimary : c.textMuted,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                label,
+                style: TextStyle(
+                  fontFamily: AppTheme.fontFamily,
+                  fontSize: 10.5,
+                  fontWeight: active ? FontWeight.w600 : FontWeight.w500,
+                  color: active ? c.textPrimary : c.textMuted,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
