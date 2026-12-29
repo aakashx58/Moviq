@@ -73,5 +73,6 @@ coverage/
 *~
 
 # Local skill references (not part of the app product)
+skills
 flutter-enterprise/
 flutter-ui-ux/
