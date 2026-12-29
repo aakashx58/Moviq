@@ -71,3 +71,7 @@ coverage/
 *.bak
 *.swp
 *~
+
+# Local skill references (not part of the app product)
+flutter-enterprise/
+flutter-ui-ux/
