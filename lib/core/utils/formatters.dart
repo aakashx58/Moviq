@@ -27,7 +27,7 @@ abstract final class Formatters {
 
   static String dateTime(DateTime value) => '${date(value)} · ${time(value)}';
 
-  /// Formats a naira amount with thousands separators, e.g. `₦12,500`.
+  /// Formats a dollar amount with thousands separators, e.g. `$12,500`.
   static String currency(double value) {
     final digits = value.round().toString();
     final buffer = StringBuffer();
@@ -36,7 +36,7 @@ abstract final class Formatters {
       if (i > 0 && remaining % 3 == 0) buffer.write(',');
       buffer.write(digits[i]);
     }
-    return '₦$buffer';
+    return '\$$buffer';
   }
 
   static String relative(DateTime value) {

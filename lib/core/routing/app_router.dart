@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
+import '../../features/notifications/domain/entities/app_notification.dart';
+import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
 import '../../features/shell/presentation/pages/main_shell_page.dart';
@@ -24,6 +26,14 @@ abstract final class AppRouter {
         return _page(const MainShellPage(), settings);
       case Routes.profile:
         return _page(const ProfilePage(), settings);
+      case Routes.notifications:
+        return _page(
+          NotificationsPage(
+            notifications:
+                arguments is List<AppNotification> ? arguments : const [],
+          ),
+          settings,
+        );
       case Routes.createShipment:
         return _page(
           CreateShipmentPage(

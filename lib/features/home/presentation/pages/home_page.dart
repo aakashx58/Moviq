@@ -51,13 +51,8 @@ class _HomePageState extends State<HomePage> {
 
   void _openProfile() => Navigator.of(context).pushNamed(Routes.profile);
 
-  void _showNotifications() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('You are all caught up — no new notifications.'),
-      ),
-    );
-  }
+  void _openNotifications() =>
+      Navigator.of(context).pushNamed(Routes.notifications);
 
   @override
   Widget build(BuildContext context) {
@@ -186,8 +181,7 @@ class _HomePageState extends State<HomePage> {
             MoviqIconButton(
               icon: Icons.notifications_none_rounded,
               tooltip: 'Notifications',
-              badge: true,
-              onTap: _showNotifications,
+              onTap: _openNotifications,
             ),
           ],
         );

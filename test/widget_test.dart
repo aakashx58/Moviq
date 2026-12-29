@@ -26,14 +26,16 @@ void main() {
     expect(find.text('Moviq'), findsOneWidget);
     expect(find.text('A Simpler Way To\nGet Things Moving'), findsOneWidget);
     expect(find.text('Create Account'), findsOneWidget);
-    expect(find.text('Connect Account'), findsOneWidget);
-    expect(find.text('Login'), findsOneWidget);
+    expect(find.text('Log In'), findsOneWidget);
+    expect(find.text('Connect Account'), findsNothing);
+    expect(find.text('Continue with Google'), findsOneWidget);
+    expect(find.text('Continue with Apple'), findsOneWidget);
   });
 
   testWidgets('guest can explore the home dashboard', (tester) async {
     await _pumpApp(tester);
 
-    await _tapVisible(tester, find.text('Connect Account'));
+    await _tapVisible(tester, find.text('Log In'));
     expect(find.text('Welcome back'), findsOneWidget);
 
     await _tapVisible(tester, find.text('Explore as guest'));
@@ -53,7 +55,7 @@ void main() {
   ) async {
     await _pumpApp(tester);
 
-    await _tapVisible(tester, find.text('Connect Account'));
+    await _tapVisible(tester, find.text('Log In'));
     await _tapVisible(tester, find.text('Autofill'));
     await _tapVisible(tester, find.text('Log In'));
 
@@ -73,7 +75,7 @@ void main() {
   ) async {
     await _pumpApp(tester);
 
-    await _tapVisible(tester, find.text('Connect Account'));
+    await _tapVisible(tester, find.text('Log In'));
     await _tapVisible(tester, find.text('Explore as guest'));
 
     await _tapVisible(tester, find.text('Orders'));

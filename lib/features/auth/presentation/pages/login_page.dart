@@ -11,6 +11,7 @@ import '../../../../core/widgets/brand_button.dart';
 import '../cubit/auth_cubit.dart';
 import '../cubit/auth_state.dart';
 import '../widgets/auth_layout.dart';
+import '../widgets/social_auth_buttons.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -130,7 +131,9 @@ class _LoginPageState extends State<LoginPage> {
                   isLoading: isLoading,
                   onPressed: _submit,
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 20),
+                const SocialAuthButtons(),
+                const SizedBox(height: 20),
                 BrandButton(
                   label: 'Explore as guest',
                   variant: BrandButtonVariant.surface,

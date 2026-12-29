@@ -1,6 +1,6 @@
 import 'entities/shipment.dart';
 
-/// Pure domain rule for estimating shipment cost in naira.
+/// Pure domain rule for estimating shipment cost in dollars.
 abstract final class ShipmentPricing {
   static double estimate(ServiceType type, double weightKg) {
     final base = switch (type) {
