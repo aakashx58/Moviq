@@ -3,11 +3,11 @@ import 'package:moviq/core/utils/formatters.dart';
 
 void main() {
   group('Formatters', () {
-    test('currency adds naira sign and thousands separators', () {
-      expect(Formatters.currency(12500), '₦12,500');
-      expect(Formatters.currency(85000), '₦85,000');
-      expect(Formatters.currency(999), '₦999');
-      expect(Formatters.currency(1250000), '₦1,250,000');
+    test('currency adds dollar sign and thousands separators', () {
+      expect(Formatters.currency(12500), '\$12,500');
+      expect(Formatters.currency(85000), '\$85,000');
+      expect(Formatters.currency(999), '\$999');
+      expect(Formatters.currency(1250000), '\$1,250,000');
     });
 
     test('date formats day, short month and year', () {

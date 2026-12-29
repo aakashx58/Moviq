@@ -5,6 +5,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/brand_button.dart';
 import '../../../../core/widgets/moviq_logo.dart';
+import '../../../auth/presentation/widgets/social_auth_buttons.dart';
 
 /// First screen — clean, dark and brand-led (mirrors the UI reference).
 class OnboardingPage extends StatelessWidget {
@@ -109,45 +110,12 @@ class OnboardingPage extends StatelessWidget {
                             ),
                             const SizedBox(height: 12),
                             BrandButton(
-                              label: 'Connect Account',
+                              label: 'Log In',
                               variant: BrandButtonVariant.surface,
                               onPressed: () => _go(context, Routes.login),
                             ),
-                            const SizedBox(height: 20),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(
-                                  'I already have an account?',
-                                  style: TextStyle(
-                                    fontFamily: AppTheme.fontFamily,
-                                    fontSize: 13,
-                                    fontWeight: FontWeight.w500,
-                                    color: c.textMuted,
-                                  ),
-                                ),
-                                const SizedBox(width: 4),
-                                GestureDetector(
-                                  behavior: HitTestBehavior.opaque,
-                                  onTap: () => _go(context, Routes.login),
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      vertical: 8,
-                                      horizontal: 2,
-                                    ),
-                                    child: Text(
-                                      'Login',
-                                      style: TextStyle(
-                                        fontFamily: AppTheme.fontFamily,
-                                        fontSize: 13,
-                                        fontWeight: FontWeight.w600,
-                                        color: c.brand,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
+                            const SizedBox(height: 24),
+                            const SocialAuthButtons(),
                           ],
                         ),
                       ),

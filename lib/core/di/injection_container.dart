@@ -1,5 +1,6 @@
 import 'package:get_it/get_it.dart';
 
+import '../../core/services/location_service.dart';
 import '../../features/auth/data/datasources/auth_local_data_source.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
@@ -23,6 +24,9 @@ final GetIt sl = GetIt.instance;
 
 /// Registers data sources, repositories, use cases and Cubits.
 Future<void> configureDependencies() async {
+  // ------------------------------------------------------------------ Location
+  sl.registerLazySingleton<LocationService>(() => LocationService.instance);
+
   // ----------------------------------------------------------------- Theme
   sl.registerLazySingleton<ThemeCubit>(ThemeCubit.new);
 
