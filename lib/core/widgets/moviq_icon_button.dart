@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
+import '../utils/responsive.dart';
 
 /// Rounded-square icon button with an optional notification dot.
 class MoviqIconButton extends StatelessWidget {
@@ -37,13 +38,13 @@ class MoviqIconButton extends StatelessWidget {
               onTap: onTap,
               borderRadius: radius,
               child: Container(
-                width: size,
-                height: size,
+                width: context.w(size),
+                height: context.h(size),
                 decoration: BoxDecoration(
                   borderRadius: radius,
                   border: Border.all(color: c.outline),
                 ),
-                child: Icon(icon, size: size * 0.46, color: c.textPrimary),
+                child: Icon(icon, size: context.sp(size * 0.46), color: c.textPrimary),
               ),
             ),
           ),

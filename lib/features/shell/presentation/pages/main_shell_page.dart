@@ -21,27 +21,40 @@ class MainShellPage extends StatelessWidget {
   }
 }
 
-class _ShellView extends StatelessWidget {
+class _ShellView extends StatefulWidget {
   const _ShellView();
+
+  static const List<Widget> _pages = [
+    HomePage(),
+    ExplorePage(),
+    OrdersPage(),
+    ChatsPage(),
+  ];
+
+  @override
+  State<_ShellView> createState() => _ShellViewState();
+}
+
+class _ShellViewState extends State<_ShellView> {
+  int _index = ShellCubit.home;
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<ShellCubit, int>(
-      builder: (context, index) {
-        final shell = context.read<ShellCubit>();
-        return Scaffold(
-          body: IndexedStack(
-            index: index,
-            children: const [
-              HomePage(),
-              ExplorePage(),
-              OrdersPage(),
-              ChatsPage(),
-            ],
-          ),
-          bottomNavigationBar: MoviqNavBar(index: index, onTap: shell.select),
-        );
+    return BlocListener<ShellCubit, int>(
+      listener: (context, index) {
+        setState(() => _index = index.clamp(0, ShellCubit.tabCount - 1));
       },
+      child: Scaffold(
+        body: IndexedStack(
+          key: ValueKey(_index),
+          index: _index,
+          children: _ShellView._pages,
+        ),
+        bottomNavigationBar: MoviqNavBar(
+          index: _index,
+          onTap: (i) => context.read<ShellCubit>().select(i),
+        ),
+      ),
     );
   }
 }

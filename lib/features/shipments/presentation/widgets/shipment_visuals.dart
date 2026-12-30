@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../domain/entities/shipment.dart';
 
@@ -14,11 +15,11 @@ Color statusColor(ShipmentStatus status) => switch (status) {
     };
 
 IconData serviceIcon(ServiceType type) => switch (type) {
-      ServiceType.delivery => Icons.local_shipping_rounded,
-      ServiceType.pickup => Icons.inventory_2_rounded,
-      ServiceType.freight => Icons.local_shipping_outlined,
-      ServiceType.storage => Icons.warehouse_rounded,
-      ServiceType.bike => Icons.two_wheeler_rounded,
+      ServiceType.delivery => AppIcons.localShipping,
+      ServiceType.pickup => AppIcons.inventory2,
+      ServiceType.freight => AppIcons.localShippingOutline,
+      ServiceType.storage => AppIcons.warehouse,
+      ServiceType.bike => AppIcons.twoWheeler,
     };
 
 Color serviceColor(ServiceType type) => switch (type) {

@@ -1,9 +1,13 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/route_constants.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_font_weights.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/brand_button.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../domain/entities/shipment.dart';
@@ -44,14 +48,11 @@ class _OrdersPageState extends State<OrdersPage> {
   }
 
   void _openDetails(Shipment shipment) {
-    Navigator.of(context).pushNamed(
-      Routes.shipmentDetail,
-      arguments: shipment.id,
-    );
+    context.push('${Routes.shipmentDetail}/${shipment.id}');
   }
 
   void _openCreate() {
-    Navigator.of(context).pushNamed(Routes.createShipment);
+    context.push(Routes.createShipment);
   }
 
   @override
@@ -68,7 +69,12 @@ class _OrdersPageState extends State<OrdersPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+                padding: EdgeInsets.fromLTRB(
+                  context.w(20),
+                  context.h(12),
+                  context.w(20),
+                  0,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -76,46 +82,55 @@ class _OrdersPageState extends State<OrdersPage> {
                       'My Orders',
                       style: Theme.of(context).textTheme.headlineMedium,
                     ),
-                    const SizedBox(height: 6),
+                    SizedBox(height: context.h(6)),
                     Text(
                       'Every shipment, one clean view.',
                       style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
+                        fontSize: context.sp(13),
+                        fontWeight: AppFontWeights.medium,
                         color: c.textSecondary,
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: context.h(16)),
                     TextField(
                       controller: _searchController,
                       onChanged: cubit.search,
                       style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: 14.5,
-                        fontWeight: FontWeight.w500,
+                        fontSize: context.sp(14.5),
+                        fontWeight: AppFontWeights.medium,
                         color: c.textPrimary,
                       ),
                       decoration: InputDecoration(
                         hintText: 'Search tracking number, city or recipient',
                         prefixIcon: Icon(
-                          Icons.search_rounded,
-                          size: 20,
+                          AppIcons.search,
+                          size: context.sp(20),
                           color: c.textMuted,
                         ),
+                        border: _border(c.outline),
+                        enabledBorder: _border(c.outline),
+                        focusedBorder: _border(c.brand, width: 1.6),
+                        contentPadding: EdgeInsets.symmetric(
+                          horizontal: context.w(16),
+                          vertical: context.h(16),
+                        ),
+                        filled: true,
+                        fillColor: c.surface,
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: context.h(12)),
               SizedBox(
-                height: 40,
+                height: context.h(40),
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  padding: EdgeInsets.symmetric(horizontal: context.w(20)),
                   itemCount: ShipmentsFilter.values.length,
-                  separatorBuilder: (_, _) => const SizedBox(width: 8),
+                  separatorBuilder: (_, _) => SizedBox(width: context.w(8)),
                   itemBuilder: (context, index) {
                     final filter = ShipmentsFilter.values[index];
                     return _FilterChip(
@@ -126,7 +141,7 @@ class _OrdersPageState extends State<OrdersPage> {
                   },
                 ),
               ),
-              const SizedBox(height: 6),
+              SizedBox(height: context.h(6)),
               Expanded(
                 child: RefreshIndicator(
                   onRefresh: _refresh,
@@ -139,6 +154,13 @@ class _OrdersPageState extends State<OrdersPage> {
           );
         },
       ),
+    );
+  }
+
+  OutlineInputBorder _border(Color color, {double width = 1}) {
+    return OutlineInputBorder(
+      borderRadius: BorderRadius.circular(context.sp(18)),
+      borderSide: BorderSide(color: color, width: width),
     );
   }
 
@@ -155,17 +177,17 @@ class _OrdersPageState extends State<OrdersPage> {
     if (state.errorMessage != null && state.shipments.isEmpty) {
       return ListView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: EdgeInsets.symmetric(horizontal: context.w(20)),
         children: [
-          const SizedBox(height: 48),
+          SizedBox(height: context.h(48)),
           EmptyState(
-            icon: Icons.cloud_off_rounded,
+            icon: AppIcons.searchOff,
             title: 'Could not load shipments',
             message: state.errorMessage!,
             action: BrandButton(
               label: 'Try again',
               expanded: false,
-              height: 48,
+              height: context.h(48),
               onPressed: cubit.loadShipments,
             ),
           ),
@@ -179,13 +201,13 @@ class _OrdersPageState extends State<OrdersPage> {
       final hasAnyShipments = state.shipments.isNotEmpty;
       return ListView(
         physics: const AlwaysScrollableScrollPhysics(),
-        padding: const EdgeInsets.symmetric(horizontal: 20),
+        padding: EdgeInsets.symmetric(horizontal: context.w(20)),
         children: [
-          const SizedBox(height: 40),
+          SizedBox(height: context.h(40)),
           EmptyState(
             icon: hasAnyShipments
-                ? Icons.filter_alt_off_rounded
-                : Icons.receipt_long_rounded,
+                ? AppIcons.filterAltOff
+                : AppIcons.receiptLong,
             title: hasAnyShipments
                 ? 'No matching shipments'
                 : 'No shipments yet',
@@ -197,8 +219,8 @@ class _OrdersPageState extends State<OrdersPage> {
                 : BrandButton(
                     label: 'New shipment',
                     expanded: false,
-                    height: 48,
-                    icon: Icons.add_rounded,
+                    height: context.h(48),
+                    icon: AppIcons.add,
                     onPressed: _openCreate,
                   ),
           ),
@@ -208,9 +230,9 @@ class _OrdersPageState extends State<OrdersPage> {
 
     return ListView.separated(
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+      padding: EdgeInsets.fromLTRB(context.w(20), context.h(8), context.w(20), context.h(24)),
       itemCount: filtered.length,
-      separatorBuilder: (_, _) => const SizedBox(height: 12),
+      separatorBuilder: (_, _) => SizedBox(height: context.h(12)),
       itemBuilder: (context, index) {
         final shipment = filtered[index];
         return ShipmentCard(
@@ -244,7 +266,10 @@ class _FilterChip extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(100),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+          padding: EdgeInsets.symmetric(
+            horizontal: context.w(16),
+            vertical: context.h(10),
+          ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(100),
             border: Border.all(color: active ? c.brand : c.outline),
@@ -253,8 +278,8 @@ class _FilterChip extends StatelessWidget {
             label,
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 12.5,
-              fontWeight: FontWeight.w600,
+              fontSize: context.sp(12.5),
+              fontWeight: AppFontWeights.semiBold,
               height: 1.2,
               color: active ? c.onBrand : c.textSecondary,
             ),

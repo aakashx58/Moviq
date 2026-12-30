@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../constants/app_constants.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_font_weights.dart';
 import '../theme/app_theme.dart';
 
 /// The Moviq brand mark — `assets/images/logo.png` framed with brand radius.
@@ -72,7 +73,7 @@ class MoviqWordmark extends StatelessWidget {
           style: TextStyle(
             fontFamily: AppTheme.fontFamily,
             fontSize: fontSize,
-            fontWeight: FontWeight.w700,
+            fontWeight: AppFontWeights.bold,
             letterSpacing: -0.7,
             height: 1,
             color: c.textPrimary,

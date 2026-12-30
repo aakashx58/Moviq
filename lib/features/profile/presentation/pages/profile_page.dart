@@ -1,11 +1,16 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/app_constants.dart';
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/route_constants.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_font_weights.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/theme_cubit.dart';
+import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/brand_button.dart';
 import '../../../../core/widgets/moviq_app_bar.dart';
 import '../../../../core/widgets/moviq_logo.dart';
@@ -33,7 +38,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
   Future<void> _confirmLogout(BuildContext context, AuthUser user) async {
     final authCubit = context.read<AuthCubit>();
-    final navigator = Navigator.of(context);
+    final router = GoRouter.of(context);
 
     final confirmed = await showDialog<bool>(
       context: context,
@@ -41,18 +46,28 @@ class _ProfilePageState extends State<ProfilePage> {
         final c = dialogContext.moviq;
         return AlertDialog(
           backgroundColor: c.surfaceElevated,
-          surfaceTintColor: Colors.transparent,
+          surfaceTintColor: AppColors.commonTransparent,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(context.sp(24)),
           ),
-          titlePadding: const EdgeInsets.fromLTRB(22, 22, 22, 0),
-          contentPadding: const EdgeInsets.fromLTRB(22, 10, 22, 20),
+          titlePadding: EdgeInsets.fromLTRB(
+            context.w(22),
+            context.h(22),
+            context.w(22),
+            0,
+          ),
+          contentPadding: EdgeInsets.fromLTRB(
+            context.w(22),
+            context.h(10),
+            context.w(22),
+            context.h(20),
+          ),
           title: Text(
             user.isGuest ? 'Exit guest session?' : 'Log out of Moviq?',
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 18,
-              fontWeight: FontWeight.w700,
+              fontSize: context.sp(18),
+              fontWeight: AppFontWeights.bold,
               letterSpacing: -0.3,
               color: c.textPrimary,
             ),
@@ -67,29 +82,29 @@ class _ProfilePageState extends State<ProfilePage> {
                     : 'You will need to sign in again to see your shipments on this device.',
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w500,
+                  fontSize: context.sp(13.5),
+                  fontWeight: AppFontWeights.medium,
                   height: 1.5,
                   color: c.textSecondary,
                 ),
               ),
-              const SizedBox(height: 22),
+              SizedBox(height: context.h(22)),
               Row(
                 children: [
                   Expanded(
                     child: BrandButton(
                       label: 'Stay',
                       variant: BrandButtonVariant.surface,
-                      height: 48,
+                      height: context.h(48),
                       onPressed: () => Navigator.of(dialogContext).pop(false),
                     ),
                   ),
-                  const SizedBox(width: 10),
+                  SizedBox(width: context.w(10)),
                   Expanded(
                     child: BrandButton(
                       label: user.isGuest ? 'Exit' : 'Log out',
                       variant: BrandButtonVariant.danger,
-                      height: 48,
+                      height: context.h(48),
                       onPressed: () => Navigator.of(dialogContext).pop(true),
                     ),
                   ),
@@ -104,13 +119,13 @@ class _ProfilePageState extends State<ProfilePage> {
     if (confirmed != true) return;
 
     await authCubit.logout();
-    navigator.pushNamedAndRemoveUntil(Routes.onboarding, (_) => false);
+    router.go(Routes.onboarding);
   }
 
   void _showSheet(BuildContext context, Widget child) {
     showModalBottomSheet<void>(
       context: context,
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.commonTransparent,
       isScrollControlled: true,
       builder: (sheetContext) {
         final c = sheetContext.moviq;
@@ -122,15 +137,20 @@ class _ProfilePageState extends State<ProfilePage> {
             width: double.infinity,
             decoration: BoxDecoration(
               color: c.surfaceElevated,
-              borderRadius: const BorderRadius.vertical(
-                top: Radius.circular(28),
+              borderRadius: BorderRadius.vertical(
+                top: Radius.circular(context.sp(28)),
               ),
               border: Border.all(color: c.outline),
             ),
             child: SafeArea(
               top: false,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(22, 14, 22, 24),
+                padding: EdgeInsets.fromLTRB(
+                  context.w(22),
+                  context.h(14),
+                  context.w(22),
+                  context.h(24),
+                ),
                 child: child,
               ),
             ),
@@ -148,9 +168,9 @@ class _ProfilePageState extends State<ProfilePage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Center(child: _SheetHandle()),
-          const SizedBox(height: 18),
+          SizedBox(height: context.h(18)),
           const _SheetTitle(title: 'Personal information'),
-          const SizedBox(height: 14),
+          SizedBox(height: context.h(14)),
           if (user.isGuest)
             const _SheetBody(
               text:
@@ -165,12 +185,12 @@ class _ProfilePageState extends State<ProfilePage> {
             ),
             _InfoRow(label: 'Location', value: user.location, isLast: true),
           ],
-          const SizedBox(height: 18),
+          SizedBox(height: context.h(18)),
           Builder(
             builder: (sheetContext) => BrandButton(
               label: 'Close',
               variant: BrandButtonVariant.surface,
-              height: 50,
+              height: context.h(50),
               onPressed: () => Navigator.of(sheetContext).pop(),
             ),
           ),
@@ -188,32 +208,35 @@ class _ProfilePageState extends State<ProfilePage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Center(child: _SheetHandle()),
-          const SizedBox(height: 18),
+          SizedBox(height: context.h(18)),
           const _SheetTitle(title: 'Help & support'),
-          const SizedBox(height: 10),
+          SizedBox(height: context.h(10)),
           const _SheetBody(
             text:
                 'Questions about a shipment, a refund or a rider? Our team replies within minutes.',
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: context.h(16)),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+            padding: EdgeInsets.symmetric(
+              horizontal: context.w(14),
+              vertical: context.h(13),
+            ),
             decoration: BoxDecoration(
               color: c.surface,
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: BorderRadius.circular(context.sp(16)),
               border: Border.all(color: c.outline),
             ),
             child: Row(
               children: [
-                Icon(Icons.mail_outline_rounded, size: 18, color: c.brand),
-                const SizedBox(width: 10),
+                Icon(AppIcons.mail, size: context.sp(18), color: c.brand),
+                SizedBox(width: context.w(10)),
                 Expanded(
                   child: Text(
                     AppConstants.supportEmail,
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w600,
+                      fontSize: context.sp(13.5),
+                      fontWeight: AppFontWeights.semiBold,
                       color: c.textPrimary,
                     ),
                   ),
@@ -221,12 +244,12 @@ class _ProfilePageState extends State<ProfilePage> {
               ],
             ),
           ),
-          const SizedBox(height: 18),
+          SizedBox(height: context.h(18)),
           Builder(
             builder: (sheetContext) => BrandButton(
               label: 'Close',
               variant: BrandButtonVariant.surface,
-              height: 50,
+              height: context.h(50),
               onPressed: () => Navigator.of(sheetContext).pop(),
             ),
           ),
@@ -243,40 +266,40 @@ class _ProfilePageState extends State<ProfilePage> {
         mainAxisSize: MainAxisSize.min,
         children: [
           const _SheetHandle(),
-          const SizedBox(height: 22),
+          SizedBox(height: context.h(22)),
           const MoviqLogo(size: 76, radius: 22, showGlow: true),
-          const SizedBox(height: 16),
+          SizedBox(height: context.h(16)),
           Text(
             AppConstants.appName,
             style: Theme.of(context).textTheme.headlineMedium,
           ),
-          const SizedBox(height: 6),
+          SizedBox(height: context.h(6)),
           Text(
             AppConstants.tagline,
             textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
+              fontSize: context.sp(14),
+              fontWeight: AppFontWeights.medium,
               color: c.textSecondary,
             ),
           ),
-          const SizedBox(height: 6),
+          SizedBox(height: context.h(6)),
           Text(
             'Version ${AppConstants.appVersion}',
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
+              fontSize: context.sp(12),
+              fontWeight: AppFontWeights.medium,
               color: c.textMuted,
             ),
           ),
-          const SizedBox(height: 22),
+          SizedBox(height: context.h(22)),
           Builder(
             builder: (sheetContext) => BrandButton(
               label: 'Close',
               variant: BrandButtonVariant.surface,
-              height: 50,
+              height: context.h(50),
               onPressed: () => Navigator.of(sheetContext).pop(),
             ),
           ),
@@ -302,7 +325,7 @@ class _ProfilePageState extends State<ProfilePage> {
               : const AuthUser.guest();
 
           return SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
+            padding: EdgeInsets.fromLTRB(context.w(20), context.h(4), context.w(20), context.h(32)),
             child: Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 560),
@@ -310,7 +333,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     _ProfileHeader(user: user),
-                    const SizedBox(height: 16),
+                    SizedBox(height: context.h(16)),
                     BlocBuilder<ShipmentCubit, ShipmentState>(
                       builder: (context, state) => Row(
                         children: [
@@ -320,14 +343,14 @@ class _ProfilePageState extends State<ProfilePage> {
                               value: '${state.totalCount}',
                             ),
                           ),
-                          const SizedBox(width: 10),
+                          SizedBox(width: context.w(10)),
                           Expanded(
                             child: _StatCard(
                               label: 'Active',
                               value: '${state.activeCount}',
                             ),
                           ),
-                          const SizedBox(width: 10),
+                          SizedBox(width: context.w(10)),
                           Expanded(
                             child: _StatCard(
                               label: 'Delivered',
@@ -338,25 +361,23 @@ class _ProfilePageState extends State<ProfilePage> {
                       ),
                     ),
                     if (user.isGuest) ...[
-                      const SizedBox(height: 16),
+                      SizedBox(height: context.h(16)),
                       BrandButton(
                         label: 'Sign in to sync your moves',
-                        icon: Icons.login_rounded,
-                        onPressed: () => Navigator.of(
-                          context,
-                        ).pushNamedAndRemoveUntil(Routes.login, (_) => false),
+                        icon: AppIcons.login,
+                        onPressed: () => context.go(Routes.login),
                       ),
                     ],
-                    const SizedBox(height: 24),
+                    SizedBox(height: context.h(24)),
                     const SectionHeader(title: 'Settings'),
-                    const SizedBox(height: 12),
+                    SizedBox(height: context.h(12)),
                     _SettingsGroup(
                       children: [
                         BlocBuilder<ThemeCubit, ThemeMode>(
                           builder: (context, mode) {
                             final isDark = mode == ThemeMode.dark;
                             return _ToggleRow(
-                              icon: Icons.dark_mode_outlined,
+                              icon: AppIcons.darkMode,
                               title: 'Dark appearance',
                               subtitle: isDark
                                   ? 'Moviq signature dark theme'
@@ -368,7 +389,7 @@ class _ProfilePageState extends State<ProfilePage> {
                           },
                         ),
                         _ToggleRow(
-                          icon: Icons.notifications_active_outlined,
+                          icon: AppIcons.notificationsActive,
                           title: 'Notifications',
                           subtitle: 'Shipment updates and rider messages',
                           value: _notificationsEnabled,
@@ -376,39 +397,39 @@ class _ProfilePageState extends State<ProfilePage> {
                               setState(() => _notificationsEnabled = value),
                         ),
                         _ActionRow(
-                          icon: Icons.person_outline_rounded,
+                          icon: AppIcons.person,
                           title: 'Personal information',
                           onTap: () => _showPersonalInfo(context, user),
                         ),
                         _ActionRow(
-                          icon: Icons.support_agent_rounded,
+                          icon: AppIcons.supportAgent,
                           title: 'Help & support',
                           onTap: () => _showSupport(context),
                         ),
                         _ActionRow(
-                          icon: Icons.info_outline_rounded,
+                          icon: AppIcons.infoOutline,
                           title: 'About Moviq',
                           isLast: true,
                           onTap: () => _showAbout(context),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 20),
+                    SizedBox(height: context.h(20)),
                     BrandButton(
                       label: user.isGuest ? 'Exit guest session' : 'Log out',
                       variant: BrandButtonVariant.outline,
-                      icon: Icons.logout_rounded,
+                      icon: AppIcons.logout,
                       onPressed: () => _confirmLogout(context, user),
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: context.h(16)),
                     Center(
                       child: Text(
                         'Moviq v${AppConstants.appVersion} · ${AppConstants.tagline}',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontFamily: AppTheme.fontFamily,
-                          fontSize: 11.5,
-                          fontWeight: FontWeight.w500,
+                          fontSize: context.sp(11.5),
+                          fontWeight: AppFontWeights.medium,
                           color: c.textMuted,
                         ),
                       ),
@@ -434,17 +455,17 @@ class _ProfileHeader extends StatelessWidget {
     final c = context.moviq;
 
     return Container(
-      padding: const EdgeInsets.all(18),
+      padding: EdgeInsets.all(context.sp(18)),
       decoration: BoxDecoration(
         color: c.surface,
-        borderRadius: BorderRadius.circular(26),
+        borderRadius: BorderRadius.circular(context.sp(26)),
         border: Border.all(color: c.outline),
       ),
       child: Row(
         children: [
           Container(
-            width: 64,
-            height: 64,
+            width: context.w(64),
+            height: context.h(64),
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: c.brandSoft,
@@ -458,13 +479,13 @@ class _ProfileHeader extends StatelessWidget {
               user.initials,
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 22,
-                fontWeight: FontWeight.w700,
+                fontSize: context.sp(22),
+                fontWeight: AppFontWeights.bold,
                 color: c.brand,
               ),
             ),
           ),
-          const SizedBox(width: 14),
+          SizedBox(width: context.w(14)),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -475,13 +496,13 @@ class _ProfileHeader extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 19,
-                    fontWeight: FontWeight.w700,
+                    fontSize: context.sp(19),
+                    fontWeight: AppFontWeights.bold,
                     letterSpacing: -0.4,
                     color: c.textPrimary,
                   ),
                 ),
-                const SizedBox(height: 4),
+                SizedBox(height: context.h(4)),
                 Text(
                   user.isGuest
                       ? 'Explore Moviq without an account'
@@ -490,19 +511,19 @@ class _ProfileHeader extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w500,
+                    fontSize: context.sp(12.5),
+                    fontWeight: AppFontWeights.medium,
                     color: c.textSecondary,
                   ),
                 ),
                 if (user.phone.isNotEmpty && !user.isGuest) ...[
-                  const SizedBox(height: 2),
+                  SizedBox(height: context.h(2)),
                   Text(
                     user.phone,
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
+                      fontSize: context.sp(12),
+                      fontWeight: AppFontWeights.medium,
                       color: c.textMuted,
                     ),
                   ),
@@ -510,7 +531,7 @@ class _ProfileHeader extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: 8),
+          SizedBox(width: context.w(8)),
           StatusBadge(
             label: user.isGuest ? 'Guest' : 'Verified',
             color: user.isGuest ? AppColors.amber : AppColors.green,
@@ -532,10 +553,10 @@ class _StatCard extends StatelessWidget {
     final c = context.moviq;
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      padding: EdgeInsets.symmetric(horizontal: context.w(16), vertical: context.h(14)),
       decoration: BoxDecoration(
         color: c.surface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(context.sp(20)),
         border: Border.all(color: c.outline),
       ),
       child: Column(
@@ -545,19 +566,19 @@ class _StatCard extends StatelessWidget {
             value,
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 20,
-              fontWeight: FontWeight.w700,
+              fontSize: context.sp(20),
+              fontWeight: AppFontWeights.bold,
               letterSpacing: -0.4,
               color: c.textPrimary,
             ),
           ),
-          const SizedBox(height: 2),
+          SizedBox(height: context.h(2)),
           Text(
             label,
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 11.5,
-              fontWeight: FontWeight.w500,
+              fontSize: context.sp(11.5),
+              fontWeight: AppFontWeights.medium,
               color: c.textMuted,
             ),
           ),
@@ -579,7 +600,7 @@ class _SettingsGroup extends StatelessWidget {
     return Material(
       color: c.surface,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(context.sp(24)),
         side: BorderSide(color: c.outline),
       ),
       clipBehavior: Clip.antiAlias,
@@ -598,14 +619,14 @@ class _RowIcon extends StatelessWidget {
     final c = context.moviq;
 
     return Container(
-      width: 36,
-      height: 36,
+      width: context.w(36),
+      height: context.h(36),
       decoration: BoxDecoration(
         color: c.surfaceElevated,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(context.sp(12)),
         border: Border.all(color: c.outline),
       ),
-      child: Icon(icon, size: 18, color: c.textSecondary),
+      child: Icon(icon, size: context.sp(18), color: c.textSecondary),
     );
   }
 }
@@ -632,11 +653,11 @@ class _ToggleRow extends StatelessWidget {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 10, 10, 10),
+          padding: EdgeInsets.fromLTRB(context.w(16), context.h(10), context.w(10), context.h(10)),
           child: Row(
             children: [
               _RowIcon(icon: icon),
-              const SizedBox(width: 12),
+              SizedBox(width: context.w(12)),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -645,30 +666,29 @@ class _ToggleRow extends StatelessWidget {
                       title,
                       style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
+                        fontSize: context.sp(14),
+                        fontWeight: AppFontWeights.semiBold,
                         color: c.textPrimary,
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    SizedBox(height: context.h(2)),
                     Text(
                       subtitle,
                       style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w500,
+                        fontSize: context.sp(11.5),
+                        fontWeight: AppFontWeights.medium,
                         color: c.textMuted,
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(width: 6),
-              Switch(
+              SizedBox(width: context.w(6)),
+              CupertinoSwitch(
                 value: value,
                 onChanged: onChanged,
-                activeThumbColor: c.onBrand,
-                activeTrackColor: c.brand,
+                thumbColor: c.toggleActive,
               ),
             ],
           ),
@@ -701,23 +721,23 @@ class _ActionRow extends StatelessWidget {
         InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 14, 14),
+            padding: EdgeInsets.fromLTRB(context.w(16), context.h(14), context.w(14), context.h(14)),
             child: Row(
               children: [
                 _RowIcon(icon: icon),
-                const SizedBox(width: 12),
+                SizedBox(width: context.w(12)),
                 Expanded(
                   child: Text(
                     title,
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
+                      fontSize: context.sp(14),
+                      fontWeight: AppFontWeights.semiBold,
                       color: c.textPrimary,
                     ),
                   ),
                 ),
-                Icon(Icons.chevron_right_rounded, size: 20, color: c.textMuted),
+                Icon(AppIcons.chevronRight, size: context.sp(20), color: c.textMuted),
               ],
             ),
           ),
@@ -741,8 +761,8 @@ class _SheetHandle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 38,
-      height: 4,
+      width: context.w(38),
+      height: context.h(4),
       decoration: BoxDecoration(
         color: context.moviq.outline,
         borderRadius: BorderRadius.circular(100),
@@ -762,8 +782,8 @@ class _SheetTitle extends StatelessWidget {
       title,
       style: TextStyle(
         fontFamily: AppTheme.fontFamily,
-        fontSize: 18,
-        fontWeight: FontWeight.w700,
+        fontSize: context.sp(18),
+        fontWeight: AppFontWeights.bold,
         letterSpacing: -0.3,
         color: context.moviq.textPrimary,
       ),
@@ -782,8 +802,8 @@ class _SheetBody extends StatelessWidget {
       text,
       style: TextStyle(
         fontFamily: AppTheme.fontFamily,
-        fontSize: 13.5,
-        fontWeight: FontWeight.w500,
+        fontSize: context.sp(13.5),
+        fontWeight: AppFontWeights.medium,
         height: 1.5,
         color: context.moviq.textSecondary,
       ),
@@ -807,7 +827,7 @@ class _InfoRow extends StatelessWidget {
     final c = context.moviq;
 
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 13),
+      padding: EdgeInsets.symmetric(vertical: context.h(13)),
       decoration: BoxDecoration(
         border: isLast
             ? null
@@ -817,13 +837,13 @@ class _InfoRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
-            width: 90,
+            width: context.w(90),
             child: Text(
               label,
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 12.5,
-                fontWeight: FontWeight.w500,
+                fontSize: context.sp(12.5),
+                fontWeight: AppFontWeights.medium,
                 color: c.textMuted,
               ),
             ),
@@ -834,8 +854,8 @@ class _InfoRow extends StatelessWidget {
               textAlign: TextAlign.right,
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 13.5,
-                fontWeight: FontWeight.w600,
+                fontSize: context.sp(13.5),
+                fontWeight: AppFontWeights.semiBold,
                 color: c.textPrimary,
               ),
             ),

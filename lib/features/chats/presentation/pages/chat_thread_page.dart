@@ -1,7 +1,11 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_font_weights.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/moviq_icon_button.dart';
 import '../models/chat_models.dart';
 
@@ -54,24 +58,26 @@ class _ChatThreadPageState extends State<ChatThreadPage> {
     return Scaffold(
       appBar: AppBar(
         centerTitle: false,
-        leadingWidth: 68,
+        leadingWidth: context.w(68),
         titleSpacing: 0,
         leading: Padding(
-          padding: const EdgeInsets.only(left: 16),
+          padding: EdgeInsets.only(left: context.w(16)),
           child: Center(
             child: MoviqIconButton(
-              icon: Icons.arrow_back_ios_new_rounded,
+              icon: AppIcons.arrowBack,
               tooltip: 'Back',
-              size: 42,
-              onTap: () => Navigator.of(context).maybePop(),
+              size: context.w(42),
+              onTap: () {
+                if (context.canPop()) context.pop();
+              },
             ),
           ),
         ),
         title: Row(
           children: [
             Container(
-              width: 34,
-              height: 34,
+              width: context.w(34),
+              height: context.h(34),
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: conversation.color.withValues(alpha: 0.16),
@@ -81,13 +87,13 @@ class _ChatThreadPageState extends State<ChatThreadPage> {
                 conversation.initials,
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
+                  fontSize: context.sp(11),
+                  fontWeight: AppFontWeights.bold,
                   color: conversation.color,
                 ),
               ),
             ),
-            const SizedBox(width: 10),
+            SizedBox(width: context.w(10)),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -99,8 +105,8 @@ class _ChatThreadPageState extends State<ChatThreadPage> {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
+                      fontSize: context.sp(14),
+                      fontWeight: AppFontWeights.semiBold,
                       color: c.textPrimary,
                     ),
                   ),
@@ -110,8 +116,8 @@ class _ChatThreadPageState extends State<ChatThreadPage> {
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 10.5,
-                      fontWeight: FontWeight.w500,
+                      fontSize: context.sp(10.5),
+                      fontWeight: AppFontWeights.medium,
                       color: c.textMuted,
                     ),
                   ),
@@ -131,14 +137,24 @@ class _ChatThreadPageState extends State<ChatThreadPage> {
                 Expanded(
                   child: ListView.builder(
                     controller: _scrollController,
-                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+                    padding: EdgeInsets.fromLTRB(
+                      context.w(20),
+                      context.h(12),
+                      context.w(20),
+                      context.h(12),
+                    ),
                     itemCount: _messages.length,
                     itemBuilder: (context, index) =>
                         _MessageBubble(message: _messages[index]),
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                  padding: EdgeInsets.fromLTRB(
+                    context.w(16),
+                    context.h(8),
+                    context.w(16),
+                    context.h(12),
+                  ),
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
@@ -152,20 +168,25 @@ class _ChatThreadPageState extends State<ChatThreadPage> {
                           onSubmitted: (_) => _send(),
                           style: TextStyle(
                             fontFamily: AppTheme.fontFamily,
-                            fontSize: 14.5,
-                            fontWeight: FontWeight.w500,
+                            fontSize: context.sp(14.5),
+                            fontWeight: AppFontWeights.medium,
                             color: c.textPrimary,
                           ),
-                          decoration: const InputDecoration(
+                          decoration: InputDecoration(
                             hintText: 'Type a message',
                             contentPadding: EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 14,
+                              horizontal: context.w(16),
+                              vertical: context.h(14),
                             ),
+                            border: _border(c.outline),
+                            enabledBorder: _border(c.outline),
+                            focusedBorder: _border(c.brand, width: 1.6),
+                            filled: true,
+                            fillColor: c.surface,
                           ),
                         ),
                       ),
-                      const SizedBox(width: 10),
+                      SizedBox(width: context.w(10)),
                       Semantics(
                         button: true,
                         label: 'Send message',
@@ -176,11 +197,11 @@ class _ChatThreadPageState extends State<ChatThreadPage> {
                             onTap: _send,
                             customBorder: const CircleBorder(),
                             child: SizedBox(
-                              width: 50,
-                              height: 50,
+                              width: context.w(50),
+                              height: context.h(50),
                               child: Icon(
-                                Icons.arrow_upward_rounded,
-                                size: 22,
+                                AppIcons.arrowUpward,
+                                size: context.sp(22),
                                 color: c.onBrand,
                               ),
                             ),
@@ -195,6 +216,13 @@ class _ChatThreadPageState extends State<ChatThreadPage> {
           ),
         ),
       ),
+    );
+  }
+
+  OutlineInputBorder _border(Color color, {double width = 1}) {
+    return OutlineInputBorder(
+      borderRadius: BorderRadius.circular(context.sp(18)),
+      borderSide: BorderSide(color: color, width: width),
     );
   }
 }
@@ -212,7 +240,7 @@ class _MessageBubble extends StatelessWidget {
     return Align(
       alignment: isMe ? Alignment.centerRight : Alignment.centerLeft,
       child: Padding(
-        padding: const EdgeInsets.only(bottom: 12),
+        padding: EdgeInsets.only(bottom: context.h(12)),
         child: Column(
           crossAxisAlignment: isMe
               ? CrossAxisAlignment.end
@@ -222,17 +250,17 @@ class _MessageBubble extends StatelessWidget {
               constraints: BoxConstraints(
                 maxWidth: MediaQuery.sizeOf(context).width * 0.76,
               ),
-              padding: const EdgeInsets.symmetric(
-                horizontal: 14,
-                vertical: 11,
+              padding: EdgeInsets.symmetric(
+                horizontal: context.w(14),
+                vertical: context.h(11),
               ),
               decoration: BoxDecoration(
                 color: isMe ? c.brand : c.surfaceElevated,
                 borderRadius: BorderRadius.only(
-                  topLeft: const Radius.circular(18),
-                  topRight: const Radius.circular(18),
-                  bottomLeft: Radius.circular(isMe ? 18 : 5),
-                  bottomRight: Radius.circular(isMe ? 5 : 18),
+                  topLeft: Radius.circular(context.sp(18)),
+                  topRight: Radius.circular(context.sp(18)),
+                  bottomLeft: Radius.circular(isMe ? context.sp(18) : 5),
+                  bottomRight: Radius.circular(isMe ? 5 : context.sp(18)),
                 ),
                 border: isMe ? null : Border.all(color: c.outline),
               ),
@@ -240,22 +268,22 @@ class _MessageBubble extends StatelessWidget {
                 message.text,
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w500,
+                  fontSize: context.sp(13.5),
+                  fontWeight: AppFontWeights.medium,
                   height: 1.4,
                   color: isMe ? c.onBrand : c.textPrimary,
                 ),
               ),
             ),
-            const SizedBox(height: 4),
+            SizedBox(height: context.h(4)),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
+              padding: EdgeInsets.symmetric(horizontal: context.w(4)),
               child: Text(
                 message.time,
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w500,
+                  fontSize: context.sp(10),
+                  fontWeight: AppFontWeights.medium,
                   color: c.textMuted,
                 ),
               ),

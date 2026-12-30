@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_font_weights.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/formatters.dart';
+import '../../../../core/utils/responsive.dart';
 import '../../domain/entities/shipment.dart';
 
 /// Vertical journey timeline for a shipment.
@@ -46,17 +48,17 @@ class _TimelineRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SizedBox(
-            width: 22,
+            width: context.w(22),
             child: Column(
               children: [
                 Padding(
-                  padding: const EdgeInsets.only(top: 2),
+                  padding: EdgeInsets.only(top: context.h(2)),
                   child: Container(
-                    width: 16,
-                    height: 16,
+                    width: context.sp(16),
+                    height: context.sp(16),
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: event.done ? c.brand : Colors.transparent,
+                      color: event.done ? c.brand : AppColors.commonTransparent,
                       border: Border.all(
                         color: event.done ? c.brand : c.outline,
                         width: 2,
@@ -65,8 +67,8 @@ class _TimelineRow extends StatelessWidget {
                     child: event.done
                         ? Center(
                             child: Container(
-                              width: 6,
-                              height: 6,
+                              width: context.sp(6),
+                              height: context.sp(6),
                               decoration: BoxDecoration(
                                 color: c.onBrand,
                                 shape: BoxShape.circle,
@@ -79,23 +81,23 @@ class _TimelineRow extends StatelessWidget {
                 if (!isLast)
                   Expanded(
                     child: Container(
-                      width: 2,
-                      margin: const EdgeInsets.symmetric(vertical: 5),
+                      width: context.w(2),
+                      margin: EdgeInsets.symmetric(vertical: context.h(5)),
                       decoration: BoxDecoration(
                         color: event.done && nextDone
                             ? c.brand.withValues(alpha: 0.45)
                             : c.outline,
-                        borderRadius: BorderRadius.circular(2),
+                        borderRadius: BorderRadius.circular(context.sp(2)),
                       ),
                     ),
                   ),
               ],
             ),
           ),
-          const SizedBox(width: 12),
+          SizedBox(width: context.w(12)),
           Expanded(
             child: Padding(
-              padding: EdgeInsets.only(bottom: isLast ? 0 : 20),
+              padding: EdgeInsets.only(bottom: isLast ? 0 : context.h(20)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -103,29 +105,29 @@ class _TimelineRow extends StatelessWidget {
                     event.title,
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w600,
+                      fontSize: context.sp(13.5),
+                      fontWeight: AppFontWeights.semiBold,
                       color: event.done ? c.textPrimary : c.textMuted,
                     ),
                   ),
-                  const SizedBox(height: 3),
+                  SizedBox(height: context.h(3)),
                   Text(
                     event.description,
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
+                      fontSize: context.sp(12),
+                      fontWeight: AppFontWeights.medium,
                       height: 1.4,
                       color: event.done ? c.textSecondary : c.textMuted,
                     ),
                   ),
-                  const SizedBox(height: 4),
+                  SizedBox(height: context.h(4)),
                   Text(
                     Formatters.dateTime(event.time),
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 10.5,
-                      fontWeight: FontWeight.w500,
+                      fontSize: context.sp(10.5),
+                      fontWeight: AppFontWeights.medium,
                       color: c.textMuted,
                     ),
                   ),

@@ -1,7 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/route_constants.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/utils/responsive.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/app_text_field.dart';
 import '../../../../core/widgets/brand_button.dart';
@@ -45,13 +49,11 @@ class _RegisterPageState extends State<RegisterPage> {
 
   @override
   Widget build(BuildContext context) {
+
     return BlocConsumer<AuthCubit, AuthState>(
       listener: (context, state) {
         if (state is AuthAuthenticated) {
-          Navigator.of(context).pushNamedAndRemoveUntil(
-            Routes.shell,
-            (_) => false,
-          );
+          context.go(Routes.shell);
         }
       },
       builder: (context, state) {
@@ -64,9 +66,7 @@ class _RegisterPageState extends State<RegisterPage> {
           footer: AuthSwitchPrompt(
             prompt: 'Already have an account?',
             actionLabel: 'Log in',
-            onTap: () => Navigator.of(context).pushReplacementNamed(
-              Routes.login,
-            ),
+            onTap: () => context.go(Routes.login),
           ),
           child: Form(
             key: _formKey,
@@ -75,50 +75,51 @@ class _RegisterPageState extends State<RegisterPage> {
               children: [
                 if (errorMessage != null) ...[
                   AuthErrorBanner(message: errorMessage),
-                  const SizedBox(height: 16),
+                  SizedBox(height: context.h(16)),
                 ],
                 AppTextField(
                   controller: _nameController,
                   label: 'Full name',
                   hint: 'Ada Obi',
-                  prefixIcon: Icons.person_outline_rounded,
+                  prefixIcon: AppIcons.person,
                   textCapitalization: TextCapitalization.words,
                   textInputAction: TextInputAction.next,
                   validator: (value) =>
                       Validators.required(value, field: 'Full name'),
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: context.h(16)),
                 AppTextField(
                   controller: _emailController,
                   label: 'Email address',
                   hint: 'you@example.com',
-                  prefixIcon: Icons.mail_outline_rounded,
+                  prefixIcon: AppIcons.mail,
                   keyboardType: TextInputType.emailAddress,
                   textInputAction: TextInputAction.next,
                   validator: Validators.email,
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: context.h(16)),
                 AppTextField(
                   controller: _phoneController,
                   label: 'Phone number',
                   hint: '+234 801 555 0100',
-                  prefixIcon: Icons.phone_outlined,
+                  prefixIcon: AppIcons.phone,
                   keyboardType: TextInputType.phone,
                   textInputAction: TextInputAction.next,
                   validator: Validators.phone,
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: context.h(16)),
                 AppTextField(
                   controller: _passwordController,
                   label: 'Password',
                   hint: 'At least 6 characters',
-                  prefixIcon: Icons.lock_outline_rounded,
+                  prefixIcon: AppIcons.lock,
+                  keyboardType: TextInputType.visiblePassword,
                   obscureText: true,
                   textInputAction: TextInputAction.done,
                   validator: Validators.password,
                   onFieldSubmitted: (_) => _submit(),
                 ),
-                const SizedBox(height: 24),
+                SizedBox(height: context.h(24)),
                 BrandButton(
                   label: 'Create Account',
                   isLoading: isLoading,

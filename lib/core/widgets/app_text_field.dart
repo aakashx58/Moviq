@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_icons.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_font_weights.dart';
 import '../theme/app_theme.dart';
+import '../utils/responsive.dart';
 
 /// Clean, minimal text field with an optional uppercase micro-label.
 class AppTextField extends StatefulWidget {
@@ -11,49 +14,43 @@ class AppTextField extends StatefulWidget {
     this.label,
     this.hint,
     this.prefixIcon,
-    this.obscureText = false,
+    this.suffixIcon,
     this.keyboardType,
     this.textInputAction,
-    this.validator,
-    this.onChanged,
-    this.onFieldSubmitted,
-    this.maxLines = 1,
-    this.readOnly = false,
-    this.autofocus = false,
     this.textCapitalization = TextCapitalization.none,
+    this.obscureText = false,
+    this.maxLines,
+    this.validator,
+    this.onFieldSubmitted,
+    this.onChanged,
     this.suffixText,
+    this.suffixStyle,
+    this.enabled = true,
   });
 
   final TextEditingController? controller;
   final String? label;
   final String? hint;
   final IconData? prefixIcon;
-  final bool obscureText;
+  final Widget? suffixIcon;
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
-  final FormFieldValidator<String>? validator;
-  final ValueChanged<String>? onChanged;
-  final ValueChanged<String>? onFieldSubmitted;
-  final int maxLines;
-  final bool readOnly;
-  final bool autofocus;
   final TextCapitalization textCapitalization;
+  final bool obscureText;
+  final int? maxLines;
+  final String? Function(String?)? validator;
+  final void Function(String)? onFieldSubmitted;
+  final void Function(String)? onChanged;
   final String? suffixText;
+  final TextStyle? suffixStyle;
+  final bool enabled;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
 }
 
 class _AppTextFieldState extends State<AppTextField> {
-  late bool _obscure = widget.obscureText;
-
-  @override
-  void didUpdateWidget(covariant AppTextField oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (widget.obscureText != oldWidget.obscureText) {
-      _obscure = widget.obscureText;
-    }
-  }
+  bool _obscure = false;
 
   @override
   Widget build(BuildContext context) {
@@ -61,72 +58,109 @@ class _AppTextFieldState extends State<AppTextField> {
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
       children: [
         if (widget.label != null) ...[
-          Padding(
-            padding: const EdgeInsets.only(left: 4, bottom: 8),
-            child: Text(
-              widget.label!.toUpperCase(),
-              style: TextStyle(
-                fontFamily: AppTheme.fontFamily,
-                fontSize: 10.5,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 1.1,
-                color: c.textMuted,
-              ),
+          Text(
+            widget.label!,
+            style: TextStyle(
+              fontFamily: AppTheme.fontFamily,
+              fontSize: context.sp(12),
+              fontWeight: AppFontWeights.semiBold,
+              color: c.textSecondary,
             ),
           ),
+          SizedBox(height: context.h(8)),
         ],
-        TextFormField(
-          controller: widget.controller,
-          obscureText: _obscure,
-          keyboardType: widget.keyboardType,
-          textInputAction: widget.textInputAction,
-          validator: widget.validator,
-          onChanged: widget.onChanged,
-          onFieldSubmitted: widget.onFieldSubmitted,
-          maxLines: widget.maxLines,
-          readOnly: widget.readOnly,
-          autofocus: widget.autofocus,
-          textCapitalization: widget.textCapitalization,
-          style: TextStyle(
-            fontFamily: AppTheme.fontFamily,
-            fontSize: 15,
-            fontWeight: FontWeight.w500,
-            color: c.textPrimary,
-          ),
-          cursorColor: c.brand,
-          decoration: InputDecoration(
-            hintText: widget.hint,
-            prefixIcon: widget.prefixIcon == null
-                ? null
-                : Icon(widget.prefixIcon, size: 20, color: c.textMuted),
-            prefixIconConstraints:
-                const BoxConstraints(minWidth: 46, minHeight: 46),
-            suffixIcon: widget.obscureText
-                ? IconButton(
-                    onPressed: () => setState(() => _obscure = !_obscure),
-                    tooltip: _obscure ? 'Show password' : 'Hide password',
-                    icon: Icon(
-                      _obscure
-                          ? Icons.visibility_off_outlined
-                          : Icons.visibility_outlined,
-                      size: 20,
-                      color: c.textMuted,
+        Material(
+          color: c.surface,
+          borderRadius: BorderRadius.circular(context.sp(18)),
+          child: InkWell(
+            onTap: widget.enabled ? null : null,
+            borderRadius: BorderRadius.circular(context.sp(18)),
+            child: TextFormField(
+              controller: widget.controller,
+              keyboardType: widget.keyboardType,
+              textInputAction: widget.textInputAction,
+              textCapitalization: widget.textCapitalization,
+              obscureText: widget.obscureText ? _obscure : false,
+              maxLines: widget.maxLines,
+              validator: widget.validator,
+              onChanged: widget.onChanged,
+              onFieldSubmitted: widget.onFieldSubmitted,
+              enabled: widget.enabled,
+              style: TextStyle(
+                fontFamily: AppTheme.fontFamily,
+                fontSize: context.sp(14),
+                fontWeight: AppFontWeights.medium,
+                color: c.textPrimary,
+              ),
+              decoration: InputDecoration(
+                hintText: widget.hint,
+                hintStyle: TextStyle(
+                  color: c.textMuted,
+                  fontSize: context.sp(14),
+                  fontWeight: AppFontWeights.medium,
+                ),
+                prefixIcon: widget.prefixIcon != null
+                    ? Icon(
+                        widget.prefixIcon,
+                        size: context.sp(20),
+                        color: c.textMuted,
+                      )
+                    : null,
+                suffixIcon: widget.obscureText
+                    ? IconButton(
+                        onPressed: () => setState(() => _obscure = !_obscure),
+                        tooltip: _obscure ? 'Show password' : 'Hide password',
+                        icon: Icon(
+                          _obscure
+                              ? AppIcons.visibilityOff
+                              : AppIcons.visibility,
+                          size: context.sp(20),
+                          color: c.textMuted,
+                        ),
+                      )
+                    : widget.suffixIcon,
+                suffixText: widget.suffixText,
+                suffixStyle:
+                    widget.suffixStyle ??
+                    TextStyle(
+                      fontFamily: AppTheme.fontFamily,
+                      fontSize: context.sp(14),
+                      fontWeight: AppFontWeights.semiBold,
+                      color: c.textSecondary,
                     ),
-                  )
-                : null,
-            suffixText: widget.suffixText,
-            suffixStyle: TextStyle(
-              fontFamily: AppTheme.fontFamily,
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: c.textMuted,
+                contentPadding: EdgeInsets.symmetric(
+                  horizontal: context.w(16),
+                  vertical: context.h(16),
+                ),
+                border: _border(context, c.outline),
+                enabledBorder: _border(context, c.outline),
+                focusedBorder: _border(context, c.brand, width: 1.6),
+                errorBorder: _border(context, AppColors.danger),
+                focusedErrorBorder: _border(
+                  context,
+                  AppColors.danger,
+                  width: 1.6,
+                ),
+                filled: true,
+                fillColor: c.surface,
+              ),
             ),
           ),
         ),
       ],
+    );
+  }
+
+  OutlineInputBorder _border(
+    BuildContext context,
+    Color color, {
+    double width = 1,
+  }) {
+    return OutlineInputBorder(
+      borderRadius: BorderRadius.circular(context.sp(18)),
+      borderSide: BorderSide(color: color, width: width),
     );
   }
 }

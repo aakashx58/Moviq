@@ -9,7 +9,11 @@ class ShellCubit extends Cubit<int> {
   static const int orders = 2;
   static const int chats = 3;
 
+  /// Number of tabs in the bottom navigation.
+  static const int tabCount = 4;
+
   void select(int index) {
+    if (index < 0 || index >= tabCount) return;
     if (index == state) return;
     emit(index);
   }
