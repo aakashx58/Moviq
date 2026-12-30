@@ -1,8 +1,12 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/route_constants.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_font_weights.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/brand_button.dart';
 import '../../../../core/widgets/moviq_logo.dart';
 import '../../../auth/presentation/widgets/social_auth_buttons.dart';
@@ -12,7 +16,7 @@ class OnboardingPage extends StatelessWidget {
   const OnboardingPage({super.key});
 
   void _go(BuildContext context, String route) {
-    Navigator.of(context).pushNamed(route);
+    context.push(route);
   }
 
   @override
@@ -26,12 +30,12 @@ class OnboardingPage extends StatelessWidget {
             child: _CargoPattern(color: c.textPrimary),
           ),
           Positioned(
-            top: -150,
-            left: -60,
-            right: -60,
+            top: context.h(-150),
+            left: context.w(-60),
+            right: context.w(-60),
             child: IgnorePointer(
               child: Container(
-                height: 460,
+                height: context.h(460),
                 decoration: BoxDecoration(
                   gradient: RadialGradient(
                     colors: [
@@ -46,27 +50,30 @@ class OnboardingPage extends StatelessWidget {
           ),
           SafeArea(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(24, 8, 24, 20),
+              padding: EdgeInsets.fromLTRB(
+                context.w(24),
+                context.h(8),
+                context.w(24),
+                context.h(20),
+              ),
               child: Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 480),
                   child: Column(
                     children: [
-                      Row(
+                      const Row(
                         children: [
-                          const MoviqWordmark(),
-                          const Spacer(),
-                          const _LanguagePill(),
+                          MoviqWordmark(), Spacer(), _LanguagePill(),
                         ],
                       ),
-                      const SizedBox(height: 36),
+                      SizedBox(height: context.h(36)),
                       const _Entrance(
                         delay: 0,
                         child: Center(
                           child: MoviqLogo(size: 216, radius: 50, showGlow: true),
                         ),
                       ),
-                      const SizedBox(height: 40),
+                      SizedBox(height: context.h(40)),
                       _Entrance(
                         delay: 0.15,
                         child: Column(
@@ -76,21 +83,21 @@ class OnboardingPage extends StatelessWidget {
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontFamily: AppTheme.fontFamily,
-                                fontSize: 30,
-                                fontWeight: FontWeight.w700,
+                                fontSize: context.sp(30),
+                                fontWeight: AppFontWeights.bold,
                                 height: 1.16,
                                 letterSpacing: -1.1,
                                 color: c.textPrimary,
                               ),
                             ),
-                            const SizedBox(height: 14),
+                            SizedBox(height: context.h(14)),
                             Text(
                               'Discover services, order products and move anything with ease.',
                               textAlign: TextAlign.center,
                               style: TextStyle(
                                 fontFamily: AppTheme.fontFamily,
-                                fontSize: 14,
-                                fontWeight: FontWeight.w500,
+                                fontSize: context.sp(14),
+                                fontWeight: AppFontWeights.medium,
                                 height: 1.55,
                                 color: c.textSecondary,
                               ),
@@ -98,7 +105,7 @@ class OnboardingPage extends StatelessWidget {
                           ],
                         ),
                       ),
-                      const SizedBox(height: 40),
+                      SizedBox(height: context.h(40)),
                       _Entrance(
                         delay: 0.3,
                         child: Column(
@@ -108,13 +115,13 @@ class OnboardingPage extends StatelessWidget {
                               variant: BrandButtonVariant.light,
                               onPressed: () => _go(context, Routes.register),
                             ),
-                            const SizedBox(height: 12),
+                            SizedBox(height: context.h(12)),
                             BrandButton(
                               label: 'Log In',
                               variant: BrandButtonVariant.surface,
                               onPressed: () => _go(context, Routes.login),
                             ),
-                            const SizedBox(height: 24),
+                            SizedBox(height: context.h(24)),
                             const SocialAuthButtons(),
                           ],
                         ),
@@ -138,7 +145,10 @@ class _LanguagePill extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.moviq;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+      padding: EdgeInsets.symmetric(
+        horizontal: context.w(12),
+        vertical: context.h(9),
+      ),
       decoration: BoxDecoration(
         color: c.surface,
         borderRadius: BorderRadius.circular(100),
@@ -151,14 +161,14 @@ class _LanguagePill extends StatelessWidget {
             'EN',
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 11.5,
-              fontWeight: FontWeight.w700,
+              fontSize: context.sp(11.5),
+              fontWeight: AppFontWeights.bold,
               letterSpacing: 0.6,
               color: c.textPrimary,
             ),
           ),
-          const SizedBox(width: 6),
-          Icon(Icons.public_rounded, size: 14, color: c.textSecondary),
+          SizedBox(width: context.w(6)),
+          Icon(AppIcons.public, size: context.sp(14), color: c.textSecondary),
         ],
       ),
     );
@@ -211,7 +221,7 @@ class _EntranceState extends State<_Entrance>
         return Opacity(
           opacity: _animation.value,
           child: Transform.translate(
-            offset: Offset(0, 22 * (1 - _animation.value)),
+            offset: Offset(0, context.h(22) * (1 - _animation.value)),
             child: child,
           ),
         );
@@ -239,14 +249,14 @@ class _CargoPatternPainter extends CustomPainter {
   final Color color;
 
   static const List<IconData> _icons = [
-    Icons.inventory_2_outlined,
-    Icons.local_shipping_outlined,
-    Icons.location_on_outlined,
-    Icons.shopping_bag_outlined,
-    Icons.route_outlined,
-    Icons.all_inbox_outlined,
-    Icons.two_wheeler_outlined,
-    Icons.warehouse_outlined,
+    AppIcons.inventory2Outline,
+    AppIcons.localShippingOutline,
+    AppIcons.locationOnOutline,
+    AppIcons.shoppingBagOutline,
+    AppIcons.routeOutline,
+    AppIcons.allInbox,
+    AppIcons.twoWheelerOutline,
+    AppIcons.warehouseOutline,
   ];
 
   @override

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_font_weights.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../models/chat_models.dart';
 import 'chat_thread_page.dart';
@@ -27,7 +28,7 @@ class ChatsPage extends StatelessWidget {
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
                   fontSize: 13,
-                  fontWeight: FontWeight.w500,
+                  fontWeight: AppFontWeights.medium,
                   color: c.textSecondary,
                 ),
               ),
@@ -90,7 +91,7 @@ class _ConversationTile extends StatelessWidget {
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
                     fontSize: 14,
-                    fontWeight: FontWeight.w700,
+                    fontWeight: AppFontWeights.bold,
                     color: conversation.color,
                   ),
                 ),
@@ -107,7 +108,7 @@ class _ConversationTile extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
                         fontSize: 14,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: AppFontWeights.semiBold,
                         color: c.textPrimary,
                       ),
                     ),
@@ -119,7 +120,7 @@ class _ConversationTile extends StatelessWidget {
                       style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
                         fontSize: 12.5,
-                        fontWeight: FontWeight.w500,
+                        fontWeight: AppFontWeights.medium,
                         color: c.textMuted,
                       ),
                     ),
@@ -135,7 +136,7 @@ class _ConversationTile extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
                       fontSize: 10.5,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: AppFontWeights.medium,
                       color: c.textMuted,
                     ),
                   ),
@@ -155,7 +156,7 @@ class _ConversationTile extends StatelessWidget {
                         style: TextStyle(
                           fontFamily: AppTheme.fontFamily,
                           fontSize: 10.5,
-                          fontWeight: FontWeight.w700,
+                          fontWeight: AppFontWeights.bold,
                           color: c.onBrand,
                         ),
                       ),

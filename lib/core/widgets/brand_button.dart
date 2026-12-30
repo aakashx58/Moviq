@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_font_weights.dart';
 import '../theme/app_theme.dart';
+import '../utils/responsive.dart';
 
 enum BrandButtonVariant {
   /// Moviq orange — primary call to action.
@@ -55,16 +57,16 @@ class BrandButton extends StatelessWidget {
         background = c.brand;
         foreground = c.onBrand;
       case BrandButtonVariant.light:
-        background = isDark ? Colors.white : const Color(0xFF141416);
-        foreground = isDark ? const Color(0xFF0A0A0B) : Colors.white;
+        background = isDark ? AppColors.commonWhite : AppColors.surface;
+        foreground = isDark ? AppColors.background : AppColors.commonWhite;
       case BrandButtonVariant.surface:
-        background = isDark ? const Color(0xFF1F1F23) : const Color(0xFF141416);
-        foreground = isDark ? const Color(0xFFB9B9BF) : Colors.white;
+        background = isDark ? const Color(0xFF1F1F23) : AppColors.surface;
+        foreground = isDark ? const Color(0xFFB9B9BF) : AppColors.commonWhite;
         border = BorderSide(
-          color: isDark ? c.outline : Colors.transparent,
+          color: isDark ? c.outline : AppColors.commonTransparent,
         );
       case BrandButtonVariant.outline:
-        background = Colors.transparent;
+        background = AppColors.commonTransparent;
         foreground = c.textPrimary;
         border = BorderSide(color: c.outline);
       case BrandButtonVariant.danger:
@@ -78,7 +80,7 @@ class BrandButton extends StatelessWidget {
         : onPressed;
 
     return SizedBox(
-      height: height,
+      height: context.h(height),
       width: expanded ? double.infinity : null,
       child: ElevatedButton(
         onPressed: effectiveOnPressed,
@@ -88,8 +90,8 @@ class BrandButton extends StatelessWidget {
           disabledBackgroundColor: background.withValues(alpha: 0.55),
           disabledForegroundColor: foreground.withValues(alpha: 0.75),
           elevation: 0,
-          shadowColor: Colors.transparent,
-          padding: const EdgeInsets.symmetric(horizontal: 22),
+          shadowColor: AppColors.commonTransparent,
+          padding: EdgeInsets.symmetric(horizontal: context.w(22)),
           shape: const StadiumBorder(),
           side: border,
         ),
@@ -99,22 +101,22 @@ class BrandButton extends StatelessWidget {
           children: [
             if (isLoading)
               SizedBox(
-                width: 18,
-                height: 18,
+                width: context.w(18),
+                height: context.h(18),
                 child: CircularProgressIndicator(
                   strokeWidth: 2.2,
                   color: foreground,
                 ),
               )
             else if (icon != null)
-              Icon(icon, size: 19, color: foreground),
-            if (isLoading || icon != null) const SizedBox(width: 10),
+              Icon(icon, size: context.sp(19), color: foreground),
+            if (isLoading || icon != null) SizedBox(width: context.w(10)),
             Text(
               label,
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 15,
-                fontWeight: FontWeight.w600,
+                fontSize: context.sp(15),
+                fontWeight: AppFontWeights.semiBold,
                 letterSpacing: -0.1,
                 color: foreground,
               ),

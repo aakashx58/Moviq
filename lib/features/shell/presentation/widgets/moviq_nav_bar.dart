@@ -1,7 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_font_weights.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/utils/responsive.dart';
 
 /// Floating pill bottom navigation — Home · Explore · Orders · Chats.
 class MoviqNavBar extends StatelessWidget {
@@ -18,14 +21,19 @@ class MoviqNavBar extends StatelessWidget {
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+        padding: EdgeInsets.fromLTRB(
+          context.w(20),
+          0,
+          context.w(20),
+          context.h(12),
+        ),
         child: Container(
-          height: 70,
+          height: context.h(70),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(30),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: isDark ? 0.4 : 0.08),
+                color: AppColors.commonBlack.withValues(alpha: isDark ? 0.4 : 0.08),
                 blurRadius: 26,
                 offset: const Offset(0, 10),
               ),
@@ -39,33 +47,33 @@ class MoviqNavBar extends StatelessWidget {
             ),
             clipBehavior: Clip.antiAlias,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
+              padding: EdgeInsets.symmetric(horizontal: context.w(8)),
               child: Row(
                 children: [
                   _NavItem(
-                    activeIcon: Icons.home_rounded,
-                    icon: Icons.home_outlined,
+                    activeIcon: AppIcons.home,
+                    icon: AppIcons.homeOutline,
                     label: 'Home',
                     active: index == 0,
                     onTap: () => onTap(0),
                   ),
                   _NavItem(
-                    activeIcon: Icons.explore_rounded,
-                    icon: Icons.explore_outlined,
+                    activeIcon: AppIcons.explore,
+                    icon: AppIcons.exploreOutline,
                     label: 'Explore',
                     active: index == 1,
                     onTap: () => onTap(1),
                   ),
                   _NavItem(
-                    activeIcon: Icons.receipt_long_rounded,
-                    icon: Icons.receipt_long_outlined,
+                    activeIcon: AppIcons.receiptLong,
+                    icon: AppIcons.receiptLongOutline,
                     label: 'Orders',
                     active: index == 2,
                     onTap: () => onTap(2),
                   ),
                   _NavItem(
-                    activeIcon: Icons.chat_bubble_rounded,
-                    icon: Icons.chat_bubble_outline_rounded,
+                    activeIcon: AppIcons.chatBubble,
+                    icon: AppIcons.chatBubbleOutline,
                     label: 'Chats',
                     active: index == 3,
                     onTap: () => onTap(3),
@@ -113,25 +121,27 @@ class _NavItem extends StatelessWidget {
               AnimatedContainer(
                 duration: const Duration(milliseconds: 220),
                 curve: Curves.easeOutCubic,
-                width: 50,
-                height: 30,
+                width: context.w(50),
+                height: context.h(30),
                 decoration: BoxDecoration(
-                  color: active ? c.surfaceHigh : Colors.transparent,
+                  color: active ? c.surfaceHigh : AppColors.commonTransparent,
                   borderRadius: BorderRadius.circular(13),
                 ),
                 child: Icon(
                   active ? activeIcon : icon,
-                  size: 21,
+                  size: context.sp(21),
                   color: active ? c.textPrimary : c.textMuted,
                 ),
               ),
-              const SizedBox(height: 4),
+              SizedBox(height: context.h(4)),
               Text(
                 label,
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 10.5,
-                  fontWeight: active ? FontWeight.w600 : FontWeight.w500,
+                  fontSize: context.sp(10.5),
+                  fontWeight: active
+                      ? AppFontWeights.semiBold
+                      : AppFontWeights.medium,
                   color: active ? c.textPrimary : c.textMuted,
                 ),
               ),

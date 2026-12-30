@@ -1,10 +1,14 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/app_constants.dart';
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/route_constants.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_font_weights.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/utils/responsive.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/app_text_field.dart';
 import '../../../../core/widgets/brand_button.dart';
@@ -53,10 +57,7 @@ class _LoginPageState extends State<LoginPage> {
     return BlocConsumer<AuthCubit, AuthState>(
       listener: (context, state) {
         if (state is AuthAuthenticated) {
-          Navigator.of(context).pushNamedAndRemoveUntil(
-            Routes.shell,
-            (_) => false,
-          );
+          context.go(Routes.shell);
         }
       },
       builder: (context, state) {
@@ -69,9 +70,7 @@ class _LoginPageState extends State<LoginPage> {
           footer: AuthSwitchPrompt(
             prompt: 'New to Moviq?',
             actionLabel: 'Create account',
-            onTap: () => Navigator.of(context).pushReplacementNamed(
-              Routes.register,
-            ),
+            onTap: () => context.go(Routes.register),
           ),
           child: Form(
             key: _formKey,
@@ -80,23 +79,24 @@ class _LoginPageState extends State<LoginPage> {
               children: [
                 if (errorMessage != null) ...[
                   AuthErrorBanner(message: errorMessage),
-                  const SizedBox(height: 16),
+                  SizedBox(height: context.h(16)),
                 ],
                 AppTextField(
                   controller: _emailController,
                   label: 'Email address',
                   hint: 'you@example.com',
-                  prefixIcon: Icons.mail_outline_rounded,
+                  prefixIcon: AppIcons.mail,
                   keyboardType: TextInputType.emailAddress,
                   textInputAction: TextInputAction.next,
                   validator: Validators.email,
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: context.h(16)),
                 AppTextField(
                   controller: _passwordController,
                   label: 'Password',
                   hint: 'Enter your password',
-                  prefixIcon: Icons.lock_outline_rounded,
+                  prefixIcon: AppIcons.lock,
+                  keyboardType: TextInputType.visiblePassword,
                   obscureText: true,
                   textInputAction: TextInputAction.done,
                   validator: Validators.password,
@@ -118,31 +118,31 @@ class _LoginPageState extends State<LoginPage> {
                       'Forgot password?',
                       style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w600,
+                        fontSize: context.sp(12.5),
+                        fontWeight: AppFontWeights.semiBold,
                         color: c.brand,
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(height: 8),
+                SizedBox(height: context.h(8)),
                 BrandButton(
                   label: 'Log In',
                   isLoading: isLoading,
                   onPressed: _submit,
                 ),
-                const SizedBox(height: 20),
+                SizedBox(height: context.h(20)),
                 const SocialAuthButtons(),
-                const SizedBox(height: 20),
+                SizedBox(height: context.h(20)),
                 BrandButton(
                   label: 'Explore as guest',
                   variant: BrandButtonVariant.surface,
-                  icon: Icons.explore_outlined,
+                  icon: AppIcons.exploreOutline,
                   onPressed: isLoading
                       ? null
                       : () => context.read<AuthCubit>().continueAsGuest(),
                 ),
-                const SizedBox(height: 20),
+                SizedBox(height: context.h(20)),
                 _DemoAccountCard(onTap: _fillDemo),
               ],
             ),
@@ -163,28 +163,28 @@ class _DemoAccountCard extends StatelessWidget {
     final c = context.moviq;
     return Material(
       color: c.surface,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(context.sp(18)),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(context.sp(18)),
         child: Container(
-          padding: const EdgeInsets.all(14),
+          padding: EdgeInsets.all(context.sp(14)),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(context.sp(18)),
             border: Border.all(color: c.outline),
           ),
           child: Row(
             children: [
               Container(
-                width: 36,
-                height: 36,
+                width: context.w(36),
+                height: context.h(36),
                 decoration: BoxDecoration(
                   color: c.brandSoft,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(context.sp(12)),
                 ),
-                child: Icon(Icons.bolt_rounded, size: 18, color: c.brand),
+                child: Icon(AppIcons.bolt, size: context.sp(18), color: c.brand),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: context.w(12)),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -193,31 +193,31 @@ class _DemoAccountCard extends StatelessWidget {
                       'Demo account',
                       style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w600,
+                        fontSize: context.sp(12.5),
+                        fontWeight: AppFontWeights.semiBold,
                         color: c.textPrimary,
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    SizedBox(height: context.h(2)),
                     Text(
                       '${AppConstants.demoEmail} · ${AppConstants.demoPassword}',
                       style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w500,
+                        fontSize: context.sp(11.5),
+                        fontWeight: AppFontWeights.medium,
                         color: c.textMuted,
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(width: 8),
+              SizedBox(width: context.w(8)),
               Text(
                 'Autofill',
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
+                  fontSize: context.sp(12),
+                  fontWeight: AppFontWeights.semiBold,
                   color: c.brand,
                 ),
               ),

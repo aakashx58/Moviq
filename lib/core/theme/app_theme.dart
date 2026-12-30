@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
+import 'app_font_weights.dart';
 
 /// Moviq theme — clean, minimal and dark-first (matches the UI reference).
 abstract final class AppTheme {
@@ -18,7 +19,7 @@ abstract final class AppTheme {
           surface: AppColors.background,
           onSurface: AppColors.textPrimary,
           error: AppColors.danger,
-          onError: Colors.white,
+          onError: AppColors.commonWhite,
           outline: AppColors.outline,
         ),
       );
@@ -28,13 +29,13 @@ abstract final class AppTheme {
         tokens: MoviqColors.light,
         scheme: const ColorScheme.light(
           primary: AppColors.brandDeep,
-          onPrimary: Colors.white,
+          onPrimary: AppColors.commonWhite,
           secondary: AppColors.brand,
           onSecondary: AppColors.ink,
           surface: AppColors.lightBackground,
           onSurface: AppColors.lightTextPrimary,
           error: AppColors.danger,
-          onError: Colors.white,
+          onError: AppColors.commonWhite,
           outline: AppColors.lightOutline,
         ),
       );
@@ -63,7 +64,7 @@ abstract final class AppTheme {
           headlineMedium: TextStyle(
             fontFamily: fontFamily,
             fontSize: 28,
-            fontWeight: FontWeight.w700,
+            fontWeight: AppFontWeights.bold,
             height: 1.15,
             letterSpacing: -0.9,
             color: tokens.textPrimary,
@@ -71,34 +72,34 @@ abstract final class AppTheme {
           titleLarge: TextStyle(
             fontFamily: fontFamily,
             fontSize: 20,
-            fontWeight: FontWeight.w700,
+            fontWeight: AppFontWeights.bold,
             letterSpacing: -0.4,
             color: tokens.textPrimary,
           ),
           titleMedium: TextStyle(
             fontFamily: fontFamily,
             fontSize: 15,
-            fontWeight: FontWeight.w600,
+            fontWeight: AppFontWeights.semiBold,
             color: tokens.textPrimary,
           ),
           bodyMedium: TextStyle(
             fontFamily: fontFamily,
             fontSize: 14,
-            fontWeight: FontWeight.w500,
+            fontWeight: AppFontWeights.medium,
             height: 1.45,
             color: tokens.textSecondary,
           ),
           bodySmall: TextStyle(
             fontFamily: fontFamily,
             fontSize: 12,
-            fontWeight: FontWeight.w500,
+            fontWeight: AppFontWeights.medium,
             height: 1.4,
             color: tokens.textMuted,
           ),
           labelLarge: TextStyle(
             fontFamily: fontFamily,
             fontSize: 14,
-            fontWeight: FontWeight.w600,
+            fontWeight: AppFontWeights.semiBold,
             color: tokens.textPrimary,
           ),
         );
@@ -108,9 +109,86 @@ abstract final class AppTheme {
       primaryColor: tokens.brand,
       dividerColor: tokens.outline,
       iconTheme: IconThemeData(color: tokens.textPrimary),
+      // Dialog theme — uses new dialog color tokens.
+      dialogTheme: DialogThemeData(
+        backgroundColor: tokens.dialogSurface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(24),
+          side: BorderSide(color: tokens.dialogBorder),
+        ),
+        titleTextStyle: TextStyle(
+          fontFamily: fontFamily,
+          fontSize: 18,
+          fontWeight: AppFontWeights.bold,
+          color: tokens.textPrimary,
+        ),
+        contentTextStyle: TextStyle(
+          fontFamily: fontFamily,
+          fontSize: 14,
+          fontWeight: AppFontWeights.medium,
+          color: tokens.textSecondary,
+        ),
+      ),
+      // Card theme — uses new card color token.
+      cardTheme: CardThemeData(
+        color: tokens.cardSurface,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: tokens.outline),
+        ),
+      ),
+      // Elevated button theme — primary button colors.
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: tokens.brand,
+          foregroundColor: tokens.primaryButtonForeground,
+          elevation: 0,
+          shadowColor: AppColors.commonTransparent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          textStyle: const TextStyle(
+            fontFamily: fontFamily,
+            fontSize: 14.5,
+            fontWeight: AppFontWeights.semiBold,
+          ),
+        ),
+      ),
+      // Outlined button theme — secondary button colors.
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: tokens.secondaryButtonForeground,
+          side: BorderSide(color: tokens.outline),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          textStyle: const TextStyle(
+            fontFamily: fontFamily,
+            fontSize: 14.5,
+            fontWeight: AppFontWeights.semiBold,
+          ),
+        ),
+      ),
+      // Text button theme.
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: tokens.brand,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+          textStyle: const TextStyle(
+            fontFamily: fontFamily,
+            fontSize: 14,
+            fontWeight: AppFontWeights.semiBold,
+          ),
+        ),
+      ),
       appBarTheme: AppBarThemeData(
         backgroundColor: tokens.background,
-        surfaceTintColor: Colors.transparent,
+        surfaceTintColor: AppColors.commonTransparent,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: true,
@@ -118,7 +196,7 @@ abstract final class AppTheme {
         titleTextStyle: TextStyle(
           fontFamily: fontFamily,
           fontSize: 16,
-          fontWeight: FontWeight.w600,
+          fontWeight: AppFontWeights.semiBold,
           letterSpacing: -0.2,
           color: tokens.textPrimary,
         ),
@@ -137,12 +215,12 @@ abstract final class AppTheme {
         hintStyle: TextStyle(
           color: tokens.textMuted,
           fontSize: 14,
-          fontWeight: FontWeight.w500,
+          fontWeight: AppFontWeights.medium,
         ),
         errorStyle: const TextStyle(
           color: AppColors.danger,
           fontSize: 12,
-          fontWeight: FontWeight.w500,
+          fontWeight: AppFontWeights.medium,
         ),
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 16, vertical: 16),

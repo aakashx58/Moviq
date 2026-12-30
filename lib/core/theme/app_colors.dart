@@ -44,6 +44,33 @@ abstract final class AppColors {
   static const Color purple = Color(0xFF8B5CF6);
   static const Color amber = Color(0xFFFBBF24);
   static const Color danger = Color(0xFFFF5A5F);
+
+  // Dialog colors.
+  static const Color dialogSurface = Color(0xFF1C1C1F);
+  static const Color dialogBorder = Color(0xFF2E2E33);
+  static const Color lightDialogSurface = Color(0xFFFFFFFF);
+  static const Color lightDialogBorder = Color(0xFFE3DDD5);
+
+  // Toggle colors.
+  static const Color toggleActive = Color(0xFFFD8D1B);
+  static const Color toggleInactive = Color(0xFF6E6E76);
+  static const Color lightToggleActive = Color(0xFFEF6714);
+  static const Color lightToggleInactive = Color(0xFF8F8F9A);
+
+  // Card colors.
+  static const Color cardSurface = Color(0xFF141416);
+  static const Color lightCardSurface = Color(0xFFFFFFFF);
+
+  // Button colors.
+  static const Color primaryButtonForeground = Color(0xFF1A0F02);
+  static const Color secondaryButtonForeground = Color(0xFFFFFFFF);
+  static const Color dangerButtonForeground = Color(0xFFFFFFFF);
+  static const Color lightPrimaryButtonForeground = Color(0xFF141416);
+
+  // Common colors (replace direct Colors.* usage).
+  static const Color commonWhite = Color(0xFFFFFFFF);
+  static const Color commonBlack = Color(0xFF000000);
+  static const Color commonTransparent = Color(0x00000000);
 }
 
 /// Semantic color tokens for the current brightness.
@@ -61,6 +88,18 @@ class MoviqColors extends ThemeExtension<MoviqColors> {
     required this.brand,
     required this.brandSoft,
     required this.onBrand,
+    // Dialog
+    required this.dialogSurface,
+    required this.dialogBorder,
+    // Toggle
+    required this.toggleActive,
+    required this.toggleInactive,
+    // Card
+    required this.cardSurface,
+    // Button
+    required this.primaryButtonForeground,
+    required this.secondaryButtonForeground,
+    required this.dangerButtonForeground,
   });
 
   final Color background;
@@ -75,6 +114,22 @@ class MoviqColors extends ThemeExtension<MoviqColors> {
   final Color brandSoft;
   final Color onBrand;
 
+  // Dialog
+  final Color dialogSurface;
+  final Color dialogBorder;
+
+  // Toggle
+  final Color toggleActive;
+  final Color toggleInactive;
+
+  // Card
+  final Color cardSurface;
+
+  // Button
+  final Color primaryButtonForeground;
+  final Color secondaryButtonForeground;
+  final Color dangerButtonForeground;
+
   static const MoviqColors dark = MoviqColors(
     background: AppColors.background,
     surface: AppColors.surface,
@@ -87,6 +142,18 @@ class MoviqColors extends ThemeExtension<MoviqColors> {
     brand: AppColors.brand,
     brandSoft: Color(0xFF3B2410),
     onBrand: AppColors.ink,
+    // Dialog
+    dialogSurface: AppColors.dialogSurface,
+    dialogBorder: AppColors.dialogBorder,
+    // Toggle
+    toggleActive: AppColors.toggleActive,
+    toggleInactive: AppColors.toggleInactive,
+    // Card
+    cardSurface: AppColors.cardSurface,
+    // Button
+    primaryButtonForeground: AppColors.primaryButtonForeground,
+    secondaryButtonForeground: AppColors.secondaryButtonForeground,
+    dangerButtonForeground: AppColors.dangerButtonForeground,
   );
 
   static const MoviqColors light = MoviqColors(
@@ -100,7 +167,19 @@ class MoviqColors extends ThemeExtension<MoviqColors> {
     textMuted: AppColors.lightTextMuted,
     brand: AppColors.brandDeep,
     brandSoft: Color(0xFFFFE8D1),
-    onBrand: Colors.white,
+    onBrand: AppColors.commonWhite,
+    // Dialog
+    dialogSurface: AppColors.lightDialogSurface,
+    dialogBorder: AppColors.lightDialogBorder,
+    // Toggle
+    toggleActive: AppColors.lightToggleActive,
+    toggleInactive: AppColors.lightToggleInactive,
+    // Card
+    cardSurface: AppColors.lightCardSurface,
+    // Button
+    primaryButtonForeground: AppColors.lightPrimaryButtonForeground,
+    secondaryButtonForeground: AppColors.primaryButtonForeground,
+    dangerButtonForeground: AppColors.dangerButtonForeground,
   );
 
   @override
@@ -116,6 +195,18 @@ class MoviqColors extends ThemeExtension<MoviqColors> {
     Color? brand,
     Color? brandSoft,
     Color? onBrand,
+    // Dialog
+    Color? dialogSurface,
+    Color? dialogBorder,
+    // Toggle
+    Color? toggleActive,
+    Color? toggleInactive,
+    // Card
+    Color? cardSurface,
+    // Button
+    Color? primaryButtonForeground,
+    Color? secondaryButtonForeground,
+    Color? dangerButtonForeground,
   }) {
     return MoviqColors(
       background: background ?? this.background,
@@ -129,6 +220,20 @@ class MoviqColors extends ThemeExtension<MoviqColors> {
       brand: brand ?? this.brand,
       brandSoft: brandSoft ?? this.brandSoft,
       onBrand: onBrand ?? this.onBrand,
+      // Dialog
+      dialogSurface: dialogSurface ?? this.dialogSurface,
+      dialogBorder: dialogBorder ?? this.dialogBorder,
+      // Toggle
+      toggleActive: toggleActive ?? this.toggleActive,
+      toggleInactive: toggleInactive ?? this.toggleInactive,
+      // Card
+      cardSurface: cardSurface ?? this.cardSurface,
+      // Button
+      primaryButtonForeground:
+          primaryButtonForeground ?? this.primaryButtonForeground,
+      secondaryButtonForeground:
+          secondaryButtonForeground ?? this.secondaryButtonForeground,
+      dangerButtonForeground: dangerButtonForeground ?? this.dangerButtonForeground,
     );
   }
 
@@ -147,6 +252,30 @@ class MoviqColors extends ThemeExtension<MoviqColors> {
       brand: Color.lerp(brand, other.brand, t)!,
       brandSoft: Color.lerp(brandSoft, other.brandSoft, t)!,
       onBrand: Color.lerp(onBrand, other.onBrand, t)!,
+      // Dialog
+      dialogSurface: Color.lerp(dialogSurface, other.dialogSurface, t)!,
+      dialogBorder: Color.lerp(dialogBorder, other.dialogBorder, t)!,
+      // Toggle
+      toggleActive: Color.lerp(toggleActive, other.toggleActive, t)!,
+      toggleInactive: Color.lerp(toggleInactive, other.toggleInactive, t)!,
+      // Card
+      cardSurface: Color.lerp(cardSurface, other.cardSurface, t)!,
+      // Button
+      primaryButtonForeground: Color.lerp(
+        primaryButtonForeground,
+        other.primaryButtonForeground,
+        t,
+      )!,
+      secondaryButtonForeground: Color.lerp(
+        secondaryButtonForeground,
+        other.secondaryButtonForeground,
+        t,
+      )!,
+      dangerButtonForeground: Color.lerp(
+        dangerButtonForeground,
+        other.dangerButtonForeground,
+        t,
+      )!,
     );
   }
 }

@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_icons.dart';
+
 /// A single notification shown on the notifications page.
 class AppNotification {
   const AppNotification({
@@ -7,7 +9,7 @@ class AppNotification {
     required this.title,
     required this.message,
     required this.time,
-    this.icon = Icons.notifications_none_rounded,
+    this.icon = AppIcons.notificationsNone,
   });
 
   final String id;

@@ -1,9 +1,12 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_font_weights.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/formatters.dart';
+import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/brand_button.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/moviq_app_bar.dart';
@@ -36,14 +39,16 @@ class ShipmentDetailPage extends StatelessWidget {
 
           if (shipment == null) {
             return EmptyState(
-              icon: Icons.search_off_rounded,
+              icon: AppIcons.searchOff,
               title: 'Shipment not found',
               message: 'This shipment may have been removed or is no longer available.',
               action: BrandButton(
                 label: 'Back to orders',
                 expanded: false,
-                height: 48,
-                onPressed: () => Navigator.of(context).maybePop(),
+                height: context.h(48),
+                onPressed: () {
+                  if (Navigator.of(context).canPop()) Navigator.of(context).pop();
+                },
               ),
             );
           }
@@ -74,18 +79,28 @@ class _DetailView extends StatelessWidget {
         final c = dialogContext.moviq;
         return AlertDialog(
           backgroundColor: c.surfaceElevated,
-          surfaceTintColor: Colors.transparent,
+          surfaceTintColor: AppColors.commonTransparent,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(context.sp(24)),
           ),
-          titlePadding: const EdgeInsets.fromLTRB(22, 22, 22, 0),
-          contentPadding: const EdgeInsets.fromLTRB(22, 10, 22, 20),
+          titlePadding: EdgeInsets.fromLTRB(
+            context.w(22),
+            context.h(22),
+            context.w(22),
+            0,
+          ),
+          contentPadding: EdgeInsets.fromLTRB(
+            context.w(22),
+            context.h(10),
+            context.w(22),
+            context.h(20),
+          ),
           title: Text(
             'Cancel this shipment?',
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 18,
-              fontWeight: FontWeight.w700,
+              fontSize: context.sp(18),
+              fontWeight: AppFontWeights.bold,
               letterSpacing: -0.3,
               color: c.textPrimary,
             ),
@@ -98,29 +113,29 @@ class _DetailView extends StatelessWidget {
                 'This stops the delivery and notifies the courier. You cannot undo this action.',
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 13.5,
-                  fontWeight: FontWeight.w500,
+                  fontSize: context.sp(13.5),
+                  fontWeight: AppFontWeights.medium,
                   height: 1.5,
                   color: c.textSecondary,
                 ),
               ),
-              const SizedBox(height: 22),
+              SizedBox(height: context.h(22)),
               Row(
                 children: [
                   Expanded(
                     child: BrandButton(
                       label: 'Keep it',
                       variant: BrandButtonVariant.surface,
-                      height: 48,
+                      height: context.h(48),
                       onPressed: () => Navigator.of(dialogContext).pop(false),
                     ),
                   ),
-                  const SizedBox(width: 10),
+                  SizedBox(width: context.w(10)),
                   Expanded(
                     child: BrandButton(
                       label: 'Cancel shipment',
                       variant: BrandButtonVariant.danger,
-                      height: 48,
+                      height: context.h(48),
                       onPressed: () => Navigator.of(dialogContext).pop(true),
                     ),
                   ),
@@ -154,7 +169,12 @@ class _DetailView extends StatelessWidget {
     final statusTint = statusColor(shipment.status);
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
+      padding: EdgeInsets.fromLTRB(
+        context.w(20),
+        context.h(4),
+        context.w(20),
+        context.h(32),
+      ),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560),
@@ -163,10 +183,10 @@ class _DetailView extends StatelessWidget {
             children: [
               // Summary -------------------------------------------------------
               Container(
-                padding: const EdgeInsets.all(18),
+                padding: EdgeInsets.all(context.sp(18)),
                 decoration: BoxDecoration(
                   color: c.surface,
-                  borderRadius: BorderRadius.circular(26),
+                  borderRadius: BorderRadius.circular(context.sp(26)),
                   border: Border.all(color: c.outline),
                 ),
                 child: Column(
@@ -174,19 +194,19 @@ class _DetailView extends StatelessWidget {
                     Row(
                       children: [
                         Container(
-                          width: 48,
-                          height: 48,
+                          width: context.w(48),
+                          height: context.h(48),
                           decoration: BoxDecoration(
                             color: accent.withValues(alpha: 0.14),
-                            borderRadius: BorderRadius.circular(15),
+                            borderRadius: BorderRadius.circular(context.sp(15)),
                           ),
                           child: Icon(
                             serviceIcon(shipment.serviceType),
-                            size: 23,
+                            size: context.sp(23),
                             color: accent,
                           ),
                         ),
-                        const SizedBox(width: 12),
+                        SizedBox(width: context.w(12)),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -195,19 +215,19 @@ class _DetailView extends StatelessWidget {
                                 shipment.trackingNumber,
                                 style: TextStyle(
                                   fontFamily: AppTheme.fontFamily,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w700,
+                                  fontSize: context.sp(16),
+                                  fontWeight: AppFontWeights.bold,
                                   letterSpacing: 0.1,
                                   color: c.textPrimary,
                                 ),
                               ),
-                              const SizedBox(height: 3),
+                              SizedBox(height: context.h(3)),
                               Text(
                                 '${shipment.serviceType.label} · ${Formatters.date(shipment.createdAt)}',
                                 style: TextStyle(
                                   fontFamily: AppTheme.fontFamily,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w500,
+                                  fontSize: context.sp(12),
+                                  fontWeight: AppFontWeights.medium,
                                   color: c.textMuted,
                                 ),
                               ),
@@ -218,15 +238,15 @@ class _DetailView extends StatelessWidget {
                           Formatters.currency(shipment.price),
                           style: TextStyle(
                             fontFamily: AppTheme.fontFamily,
-                            fontSize: 17,
-                            fontWeight: FontWeight.w700,
+                            fontSize: context.sp(17),
+                            fontWeight: AppFontWeights.bold,
                             letterSpacing: -0.3,
                             color: c.textPrimary,
                           ),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: context.h(16)),
                     Row(
                       children: [
                         StatusBadge(
@@ -238,8 +258,8 @@ class _DetailView extends StatelessWidget {
                           'Updated ${Formatters.relative(shipment.timeline.isEmpty ? shipment.createdAt : shipment.timeline.last.time)}',
                           style: TextStyle(
                             fontFamily: AppTheme.fontFamily,
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w500,
+                            fontSize: context.sp(11.5),
+                            fontWeight: AppFontWeights.medium,
                             color: c.textMuted,
                           ),
                         ),
@@ -248,22 +268,22 @@ class _DetailView extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: context.h(16)),
 
               // Route ---------------------------------------------------------
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.all(18),
+                padding: EdgeInsets.all(context.sp(18)),
                 decoration: BoxDecoration(
                   color: c.surface,
-                  borderRadius: BorderRadius.circular(26),
+                  borderRadius: BorderRadius.circular(context.sp(26)),
                   border: Border.all(color: c.outline),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _MicroLabel(text: 'Route'),
-                    const SizedBox(height: 16),
+                    const _MicroLabel(text: 'Route'),
+                    SizedBox(height: context.h(16)),
                     _RoutePoint(
                       label: 'Pickup',
                       location: shipment.origin,
@@ -271,14 +291,14 @@ class _DetailView extends StatelessWidget {
                       isOrigin: true,
                     ),
                     Padding(
-                      padding: const EdgeInsets.only(left: 6.5),
+                      padding: EdgeInsets.only(left: context.w(6.5)),
                       child: Container(
-                        width: 2,
-                        height: 26,
-                        margin: const EdgeInsets.symmetric(vertical: 4),
+                        width: context.w(2),
+                        height: context.h(26),
+                        margin: EdgeInsets.symmetric(vertical: context.h(4)),
                         decoration: BoxDecoration(
                           color: c.outline,
-                          borderRadius: BorderRadius.circular(2),
+                          borderRadius: BorderRadius.circular(context.sp(2)),
                         ),
                       ),
                     ),
@@ -291,31 +311,31 @@ class _DetailView extends StatelessWidget {
                     ),
                     if (shipment.currentLocation.isNotEmpty &&
                         shipment.isActive) ...[
-                      const SizedBox(height: 16),
+                      SizedBox(height: context.h(16)),
                       Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 12,
-                          vertical: 11,
+                        padding: EdgeInsets.symmetric(
+                          horizontal: context.w(12),
+                          vertical: context.h(11),
                         ),
                         decoration: BoxDecoration(
                           color: c.surfaceElevated,
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(context.sp(14)),
                         ),
                         child: Row(
                           children: [
                             Icon(
-                              Icons.near_me_rounded,
-                              size: 15,
+                              AppIcons.nearMe,
+                              size: context.sp(15),
                               color: c.brand,
                             ),
-                            const SizedBox(width: 8),
+                            SizedBox(width: context.w(8)),
                             Expanded(
                               child: Text(
                                 'Last seen · ${shipment.currentLocation}',
                                 style: TextStyle(
                                   fontFamily: AppTheme.fontFamily,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w500,
+                                  fontSize: context.sp(12),
+                                  fontWeight: AppFontWeights.medium,
                                   color: c.textSecondary,
                                 ),
                               ),
@@ -327,7 +347,7 @@ class _DetailView extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: context.h(16)),
 
               // Details -------------------------------------------------------
               IntrinsicHeight(
@@ -338,21 +358,21 @@ class _DetailView extends StatelessWidget {
                       child: _InfoTile(
                         label: 'Recipient',
                         value: shipment.recipientName,
-                        icon: Icons.person_outline_rounded,
+                        icon: AppIcons.person,
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    SizedBox(width: context.w(12)),
                     Expanded(
                       child: _InfoTile(
                         label: 'Phone',
                         value: shipment.recipientPhone,
-                        icon: Icons.call_outlined,
+                        icon: AppIcons.call,
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: context.h(12)),
               IntrinsicHeight(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -362,41 +382,41 @@ class _DetailView extends StatelessWidget {
                         label: 'Weight',
                         value:
                             '${shipment.weightKg == shipment.weightKg.roundToDouble() ? shipment.weightKg.toInt() : shipment.weightKg} kg',
-                        icon: Icons.scale_outlined,
+                        icon: AppIcons.scale,
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    SizedBox(width: context.w(12)),
                     Expanded(
                       child: _InfoTile(
                         label: 'Est. delivery',
                         value: Formatters.date(shipment.estimatedDelivery),
-                        icon: Icons.event_outlined,
+                        icon: AppIcons.event,
                       ),
                     ),
                   ],
                 ),
               ),
               if (shipment.notes.trim().isNotEmpty) ...[
-                const SizedBox(height: 16),
+                SizedBox(height: context.h(16)),
                 Container(
                   width: double.infinity,
-                  padding: const EdgeInsets.all(16),
+                  padding: EdgeInsets.all(context.sp(16)),
                   decoration: BoxDecoration(
                     color: c.surface,
-                    borderRadius: BorderRadius.circular(22),
+                    borderRadius: BorderRadius.circular(context.sp(22)),
                     border: Border.all(color: c.outline),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _MicroLabel(text: 'Note'),
-                      const SizedBox(height: 8),
+                      const _MicroLabel(text: 'Note'),
+                      SizedBox(height: context.h(8)),
                       Text(
                         shipment.notes,
                         style: TextStyle(
                           fontFamily: AppTheme.fontFamily,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w500,
+                          fontSize: context.sp(13),
+                          fontWeight: AppFontWeights.medium,
                           height: 1.5,
                           color: c.textSecondary,
                         ),
@@ -405,19 +425,19 @@ class _DetailView extends StatelessWidget {
                   ),
                 ),
               ],
-              const SizedBox(height: 24),
+              SizedBox(height: context.h(24)),
 
               // Timeline ------------------------------------------------------
               const SectionHeader(title: 'Tracking history'),
-              const SizedBox(height: 16),
+              SizedBox(height: context.h(16)),
               TrackingTimeline(events: shipment.timeline),
-              const SizedBox(height: 24),
+              SizedBox(height: context.h(24)),
 
               if (shipment.isActive)
                 BrandButton(
                   label: 'Cancel shipment',
                   variant: BrandButtonVariant.danger,
-                  icon: Icons.close_rounded,
+                  icon: AppIcons.close,
                   isLoading: isSubmitting,
                   onPressed: isSubmitting
                       ? null
@@ -443,8 +463,8 @@ class _MicroLabel extends StatelessWidget {
       text.toUpperCase(),
       style: TextStyle(
         fontFamily: AppTheme.fontFamily,
-        fontSize: 10.5,
-        fontWeight: FontWeight.w600,
+        fontSize: context.sp(10.5),
+        fontWeight: AppFontWeights.semiBold,
         letterSpacing: 1.1,
         color: c.textMuted,
       ),
@@ -474,18 +494,18 @@ class _RoutePoint extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: 4),
+          padding: EdgeInsets.only(top: context.h(4)),
           child: Container(
-            width: 15,
-            height: 15,
+            width: context.sp(15),
+            height: context.sp(15),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: isOrigin ? Colors.transparent : dotColor,
+              color: isOrigin ? AppColors.commonTransparent : dotColor,
               border: Border.all(color: dotColor, width: 2.5),
             ),
           ),
         ),
-        const SizedBox(width: 12),
+        SizedBox(width: context.w(12)),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -494,30 +514,30 @@ class _RoutePoint extends StatelessWidget {
                 label.toUpperCase(),
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 10,
-                  fontWeight: FontWeight.w600,
+                  fontSize: context.sp(10),
+                  fontWeight: AppFontWeights.semiBold,
                   letterSpacing: 1.0,
                   color: c.textMuted,
                 ),
               ),
-              const SizedBox(height: 3),
+              SizedBox(height: context.h(3)),
               Text(
                 location,
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
+                  fontSize: context.sp(15),
+                  fontWeight: AppFontWeights.semiBold,
                   color: c.textPrimary,
                 ),
               ),
               if (subtitle != null) ...[
-                const SizedBox(height: 3),
+                SizedBox(height: context.h(3)),
                 Text(
                   subtitle!,
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w500,
+                    fontSize: context.sp(12.5),
+                    fontWeight: AppFontWeights.medium,
                     color: c.textSecondary,
                   ),
                 ),
@@ -545,10 +565,10 @@ class _InfoTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.moviq;
     return Container(
-      padding: const EdgeInsets.all(14),
+      padding: EdgeInsets.all(context.sp(14)),
       decoration: BoxDecoration(
         color: c.surface,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(context.sp(20)),
         border: Border.all(color: c.outline),
       ),
       child: Column(
@@ -556,8 +576,8 @@ class _InfoTile extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(icon, size: 14, color: c.textMuted),
-              const SizedBox(width: 6),
+              Icon(icon, size: context.sp(14), color: c.textMuted),
+              SizedBox(width: context.w(6)),
               Expanded(
                 child: Text(
                   label.toUpperCase(),
@@ -565,8 +585,8 @@ class _InfoTile extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 10,
-                    fontWeight: FontWeight.w600,
+                    fontSize: context.sp(10),
+                    fontWeight: AppFontWeights.semiBold,
                     letterSpacing: 0.9,
                     color: c.textMuted,
                   ),
@@ -574,13 +594,13 @@ class _InfoTile extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          SizedBox(height: context.h(10)),
           Text(
             value,
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 13.5,
-              fontWeight: FontWeight.w600,
+              fontSize: context.sp(13.5),
+              fontWeight: AppFontWeights.semiBold,
               height: 1.3,
               color: c.textPrimary,
             ),

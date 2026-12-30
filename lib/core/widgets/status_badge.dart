@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/app_font_weights.dart';
 import '../theme/app_theme.dart';
 
 /// Small pill showing a colored dot + label (shipment status, tags, etc.).
@@ -41,7 +42,7 @@ class StatusBadge extends StatelessWidget {
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
               fontSize: 11,
-              fontWeight: FontWeight.w600,
+              fontWeight: AppFontWeights.semiBold,
               height: 1.15,
               color: color,
             ),

@@ -1,10 +1,14 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/route_constants.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_font_weights.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/formatters.dart';
+import '../../../../core/utils/responsive.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/app_text_field.dart';
 import '../../../../core/widgets/brand_button.dart';
@@ -70,7 +74,6 @@ class _CreateShipmentPageState extends State<CreateShipmentPage> {
 
     final cubit = context.read<ShipmentCubit>();
     final messenger = ScaffoldMessenger.of(context);
-    final navigator = Navigator.of(context);
 
     final created = await cubit.createShipment(
       CreateShipmentParams(
@@ -99,10 +102,7 @@ class _CreateShipmentPageState extends State<CreateShipmentPage> {
       return;
     }
 
-    navigator.pushReplacementNamed(
-      Routes.shipmentDetail,
-      arguments: created.id,
-    );
+    context.go('${Routes.shipmentDetail}/${created.id}');
     messenger.showSnackBar(
       SnackBar(
         content: Text('${created.trackingNumber} is on its way.'),
@@ -120,7 +120,12 @@ class _CreateShipmentPageState extends State<CreateShipmentPage> {
       body: SafeArea(
         top: false,
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
+          padding: EdgeInsets.fromLTRB(
+            context.w(20),
+            context.h(4),
+            context.w(20),
+            context.h(32),
+          ),
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 560),
@@ -133,21 +138,20 @@ class _CreateShipmentPageState extends State<CreateShipmentPage> {
                       'What are we moving?',
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
-                    const SizedBox(height: 6),
+                    SizedBox(height: context.h(6)),
                     Text(
                       'Pick a service, add the route and we will handle the rest.',
                       style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: 13.5,
-                        fontWeight: FontWeight.w500,
+                        fontSize: context.sp(13.5),
+                        fontWeight: AppFontWeights.medium,
                         height: 1.5,
                         color: c.textSecondary,
                       ),
                     ),
-                    const SizedBox(height: 18),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
+                    SizedBox(height: context.h(18)),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         for (final type in ServiceType.values)
                           _ServiceChip(
@@ -157,23 +161,23 @@ class _CreateShipmentPageState extends State<CreateShipmentPage> {
                           ),
                       ],
                     ),
-                    const SizedBox(height: 24),
+                    SizedBox(height: context.h(24)),
                     AppTextField(
                       controller: _originController,
                       label: 'Pickup location',
                       hint: 'e.g. Ikeja, Lagos',
-                      prefixIcon: Icons.trip_origin_rounded,
+                      prefixIcon: AppIcons.tripOrigin,
                       textCapitalization: TextCapitalization.words,
                       textInputAction: TextInputAction.next,
                       validator: (value) =>
                           Validators.required(value, field: 'Pickup location'),
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: context.h(16)),
                     AppTextField(
                       controller: _destinationController,
                       label: 'Drop-off location',
                       hint: 'e.g. Wuse II, Abuja',
-                      prefixIcon: Icons.location_on_outlined,
+                      prefixIcon: AppIcons.locationOnOutline,
                       textCapitalization: TextCapitalization.words,
                       textInputAction: TextInputAction.next,
                       validator: (value) => Validators.required(
@@ -181,33 +185,33 @@ class _CreateShipmentPageState extends State<CreateShipmentPage> {
                         field: 'Drop-off location',
                       ),
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: context.h(16)),
                     AppTextField(
                       controller: _nameController,
                       label: 'Recipient name',
                       hint: 'Who receives this package?',
-                      prefixIcon: Icons.person_outline_rounded,
+                      prefixIcon: AppIcons.person,
                       textCapitalization: TextCapitalization.words,
                       textInputAction: TextInputAction.next,
                       validator: (value) =>
                           Validators.required(value, field: 'Recipient name'),
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: context.h(16)),
                     AppTextField(
                       controller: _phoneController,
                       label: 'Recipient phone',
                       hint: '+234 801 555 0100',
-                      prefixIcon: Icons.phone_outlined,
+                      prefixIcon: AppIcons.phone,
                       keyboardType: TextInputType.phone,
                       textInputAction: TextInputAction.next,
                       validator: Validators.phone,
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: context.h(16)),
                     AppTextField(
                       controller: _weightController,
                       label: 'Package weight',
                       hint: '1',
-                      prefixIcon: Icons.scale_outlined,
+                      prefixIcon: AppIcons.scale,
                       suffixText: 'kg',
                       keyboardType: const TextInputType.numberWithOptions(
                         decimal: true,
@@ -216,25 +220,25 @@ class _CreateShipmentPageState extends State<CreateShipmentPage> {
                       validator: Validators.weight,
                       onChanged: (_) => setState(() {}),
                     ),
-                    const SizedBox(height: 16),
+                    SizedBox(height: context.h(16)),
                     AppTextField(
                       controller: _notesController,
                       label: 'Notes (optional)',
                       hint: 'Fragile, call on arrival…',
-                      prefixIcon: Icons.notes_rounded,
+                      prefixIcon: AppIcons.notes,
                       maxLines: 3,
                       textCapitalization: TextCapitalization.sentences,
                     ),
-                    const SizedBox(height: 20),
+                    SizedBox(height: context.h(20)),
                     _EstimateCard(
                       estimate: estimate,
                       serviceType: _serviceType,
                       weightKg: _weight,
                     ),
-                    const SizedBox(height: 20),
+                    SizedBox(height: context.h(20)),
                     BrandButton(
                       label: 'Confirm shipment',
-                      icon: Icons.check_rounded,
+                      icon: AppIcons.check,
                       isLoading: _submitting,
                       onPressed: _submit,
                     ),
@@ -272,7 +276,10 @@ class _ServiceChip extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(100),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+          padding: EdgeInsets.symmetric(
+            horizontal: context.w(14),
+            vertical: context.h(10),
+          ),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(100),
             border: Border.all(color: active ? c.brand : c.outline),
@@ -282,16 +289,16 @@ class _ServiceChip extends StatelessWidget {
             children: [
               Icon(
                 serviceIcon(type),
-                size: 16,
+                size: context.sp(16),
                 color: active ? c.brand : accent,
               ),
-              const SizedBox(width: 7),
+              SizedBox(width: context.w(7)),
               Text(
                 type.label,
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 12.5,
-                  fontWeight: FontWeight.w600,
+                  fontSize: context.sp(12.5),
+                  fontWeight: AppFontWeights.semiBold,
                   color: active ? c.brand : c.textSecondary,
                 ),
               ),
@@ -322,10 +329,10 @@ class _EstimateCard extends StatelessWidget {
         : '${serviceType.label} · ${weightKg == weightKg.roundToDouble() ? weightKg.toInt() : weightKg} kg';
 
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.all(context.sp(16)),
       decoration: BoxDecoration(
         color: c.surface,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(context.sp(22)),
         border: Border.all(color: c.outline),
       ),
       child: Row(
@@ -338,30 +345,30 @@ class _EstimateCard extends StatelessWidget {
                   'ESTIMATED COST',
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w600,
+                    fontSize: context.sp(10.5),
+                    fontWeight: AppFontWeights.semiBold,
                     letterSpacing: 1.1,
                     color: c.textMuted,
                   ),
                 ),
-                const SizedBox(height: 6),
+                SizedBox(height: context.h(6)),
                 Text(
                   Formatters.currency(estimate),
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 24,
-                    fontWeight: FontWeight.w700,
+                    fontSize: context.sp(24),
+                    fontWeight: AppFontWeights.bold,
                     letterSpacing: -0.6,
                     color: c.textPrimary,
                   ),
                 ),
-                const SizedBox(height: 4),
+                SizedBox(height: context.h(4)),
                 Text(
                   weightLabel,
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
+                    fontSize: context.sp(12),
+                    fontWeight: AppFontWeights.medium,
                     color: c.textMuted,
                   ),
                 ),
@@ -369,15 +376,15 @@ class _EstimateCard extends StatelessWidget {
             ),
           ),
           Container(
-            width: 46,
-            height: 46,
+            width: context.w(46),
+            height: context.h(46),
             decoration: BoxDecoration(
               color: c.brandSoft,
-              borderRadius: BorderRadius.circular(15),
+              borderRadius: BorderRadius.circular(context.sp(15)),
             ),
             child: Icon(
-              Icons.receipt_long_rounded,
-              size: 22,
+              AppIcons.receiptLong,
+              size: context.sp(22),
               color: c.brand,
             ),
           ),

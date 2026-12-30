@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_font_weights.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/moviq_app_bar.dart';
@@ -19,7 +21,7 @@ class NotificationsPage extends StatelessWidget {
       appBar: const MoviqAppBar(title: 'Notifications'),
       body: notifications.isEmpty
           ? const EmptyState(
-              icon: Icons.notifications_off_rounded,
+              icon: AppIcons.notificationsOff,
               title: 'No notifications',
               message:
                   'You are all caught up. We will let you know when something '
@@ -84,7 +86,7 @@ class _NotificationCard extends StatelessWidget {
                           style: TextStyle(
                             fontFamily: AppTheme.fontFamily,
                             fontSize: 14,
-                            fontWeight: FontWeight.w600,
+                            fontWeight: AppFontWeights.semiBold,
                             color: c.textPrimary,
                           ),
                         ),
@@ -95,7 +97,7 @@ class _NotificationCard extends StatelessWidget {
                         style: TextStyle(
                           fontFamily: AppTheme.fontFamily,
                           fontSize: 11,
-                          fontWeight: FontWeight.w500,
+                          fontWeight: AppFontWeights.medium,
                           color: c.textMuted,
                         ),
                       ),
@@ -107,7 +109,7 @@ class _NotificationCard extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
                       fontSize: 12.5,
-                      fontWeight: FontWeight.w500,
+                      fontWeight: AppFontWeights.medium,
                       height: 1.45,
                       color: c.textSecondary,
                     ),

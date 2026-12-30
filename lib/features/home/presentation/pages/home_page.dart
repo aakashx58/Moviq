@@ -1,9 +1,13 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/route_constants.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_font_weights.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/brand_button.dart';
 import '../../../../core/widgets/moviq_icon_button.dart';
 import '../../../../core/widgets/section_header.dart';
@@ -41,18 +45,17 @@ class _HomePageState extends State<HomePage> {
   }
 
   void _openCreate({ServiceType? serviceType}) {
-    Navigator.of(context).pushNamed(
+    context.push(
       Routes.createShipment,
-      arguments: CreateShipmentArgs(serviceType: serviceType ?? _serviceType),
+      extra: CreateShipmentArgs(serviceType: serviceType ?? _serviceType),
     );
   }
 
   void _selectTab(int index) => context.read<ShellCubit>().select(index);
 
-  void _openProfile() => Navigator.of(context).pushNamed(Routes.profile);
+  void _openProfile() => context.push(Routes.profile);
 
-  void _openNotifications() =>
-      Navigator.of(context).pushNamed(Routes.notifications);
+  void _openNotifications() => context.push(Routes.notifications);
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +64,7 @@ class _HomePageState extends State<HomePage> {
     return SafeArea(
       bottom: false,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 10, 20, 24),
+        padding: EdgeInsets.fromLTRB(context.w(20), context.h(10), context.w(20), context.h(24)),
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 620),
@@ -69,27 +72,27 @@ class _HomePageState extends State<HomePage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _header(context, c),
-                const SizedBox(height: 26),
+                SizedBox(height: context.h(26)),
                 _headline(c),
-                const SizedBox(height: 20),
+                SizedBox(height: context.h(20)),
                 _searchBar(c),
-                const SizedBox(height: 26),
+                SizedBox(height: context.h(26)),
                 const SectionHeader(title: 'Quick actions'),
-                const SizedBox(height: 14),
+                SizedBox(height: context.h(14)),
                 _quickActions(c),
-                const SizedBox(height: 26),
+                SizedBox(height: context.h(26)),
                 _bookingCard(c),
-                const SizedBox(height: 26),
+                SizedBox(height: context.h(26)),
                 _activeShipments(context),
-                const SizedBox(height: 28),
+                SizedBox(height: context.h(28)),
                 Center(
                   child: Text(
                     'Moviq · Everything moves with Moviq.',
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 11.5,
-                      fontWeight: FontWeight.w500,
+                      fontSize: context.sp(11.5),
+                      fontWeight: AppFontWeights.medium,
                       color: c.textMuted,
                     ),
                   ),
@@ -121,13 +124,13 @@ class _HomePageState extends State<HomePage> {
                     'YOUR LOCATION',
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 10,
-                      fontWeight: FontWeight.w600,
+                      fontSize: context.sp(10),
+                      fontWeight: AppFontWeights.semiBold,
                       letterSpacing: 1.2,
                       color: c.textMuted,
                     ),
                   ),
-                  const SizedBox(height: 5),
+                  SizedBox(height: context.h(5)),
                   Row(
                     children: [
                       Flexible(
@@ -137,15 +140,15 @@ class _HomePageState extends State<HomePage> {
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontFamily: AppTheme.fontFamily,
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
+                            fontSize: context.sp(15),
+                            fontWeight: AppFontWeights.semiBold,
                             letterSpacing: -0.2,
                             color: c.textPrimary,
                           ),
                         ),
                       ),
-                      const SizedBox(width: 6),
-                      Icon(Icons.location_on_rounded, size: 15, color: c.brand),
+                      SizedBox(width: context.w(6)),
+                      Icon(AppIcons.locationOn, size: context.sp(15), color: c.brand),
                     ],
                   ),
                 ],
@@ -157,29 +160,29 @@ class _HomePageState extends State<HomePage> {
               child: GestureDetector(
                 onTap: _openProfile,
                 child: Container(
-                  width: 44,
-                  height: 44,
+                  width: context.w(44),
+                  height: context.h(44),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
                     color: c.brandSoft,
-                    borderRadius: BorderRadius.circular(15),
+                    borderRadius: BorderRadius.circular(context.sp(15)),
                     border: Border.all(color: c.brand.withValues(alpha: 0.35)),
                   ),
                   child: Text(
                     user.initials,
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
+                      fontSize: context.sp(14),
+                      fontWeight: AppFontWeights.bold,
                       color: c.brand,
                     ),
                   ),
                 ),
               ),
             ),
-            const SizedBox(width: 10),
+            SizedBox(width: context.w(10)),
             MoviqIconButton(
-              icon: Icons.notifications_none_rounded,
+              icon: AppIcons.notificationsNone,
               tooltip: 'Notifications',
               onTap: _openNotifications,
             ),
@@ -198,8 +201,8 @@ class _HomePageState extends State<HomePage> {
       TextSpan(
         style: TextStyle(
           fontFamily: AppTheme.fontFamily,
-          fontSize: 32,
-          fontWeight: FontWeight.w700,
+          fontSize: context.sp(32),
+          fontWeight: AppFontWeights.bold,
           height: 1.18,
           letterSpacing: -1.2,
           color: c.textPrimary,
@@ -211,7 +214,7 @@ class _HomePageState extends State<HomePage> {
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 3),
               child: Icon(
-                Icons.view_in_ar_rounded,
+                AppIcons.viewInAr,
                 size: 29,
                 color: AppColors.green,
               ),
@@ -222,7 +225,7 @@ class _HomePageState extends State<HomePage> {
             alignment: PlaceholderAlignment.middle,
             child: Padding(
               padding: const EdgeInsets.only(right: 9),
-              child: Icon(Icons.route_rounded, size: 28, color: c.brand),
+              child: Icon(AppIcons.route, size: 28, color: c.brand),
             ),
           ),
           const TextSpan(text: 'from Here'),
@@ -238,21 +241,21 @@ class _HomePageState extends State<HomePage> {
   Widget _searchBar(MoviqColors c) {
     return Material(
       color: c.surface,
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(context.sp(18)),
       child: InkWell(
         onTap: () => _selectTab(ShellCubit.explore),
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(context.sp(18)),
         child: Container(
-          height: 54,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          height: context.h(54),
+          padding: EdgeInsets.symmetric(horizontal: context.w(16)),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
+            borderRadius: BorderRadius.circular(context.sp(18)),
             border: Border.all(color: c.outline),
           ),
           child: Row(
             children: [
-              Icon(Icons.search_rounded, size: 21, color: c.textMuted),
-              const SizedBox(width: 10),
+              Icon(AppIcons.search, size: context.sp(21), color: c.textMuted),
+              SizedBox(width: context.w(10)),
               Expanded(
                 child: Text(
                   'Search products, services, providers...',
@@ -260,8 +263,8 @@ class _HomePageState extends State<HomePage> {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 13.5,
-                    fontWeight: FontWeight.w500,
+                    fontSize: context.sp(13.5),
+                    fontWeight: AppFontWeights.medium,
                     color: c.textMuted,
                   ),
                 ),
@@ -281,7 +284,7 @@ class _HomePageState extends State<HomePage> {
     final actions = <_QuickAction>[
       _QuickAction(
         label: 'Delivery',
-        icon: Icons.local_shipping_rounded,
+        icon: AppIcons.localShipping,
         color: AppColors.pink,
         onTap: () {
           setState(() => _serviceType = ServiceType.delivery);
@@ -290,7 +293,7 @@ class _HomePageState extends State<HomePage> {
       ),
       _QuickAction(
         label: 'Pickup',
-        icon: Icons.inventory_2_rounded,
+        icon: AppIcons.inventory2,
         color: AppColors.purple,
         onTap: () {
           setState(() => _serviceType = ServiceType.pickup);
@@ -299,13 +302,13 @@ class _HomePageState extends State<HomePage> {
       ),
       _QuickAction(
         label: 'Products',
-        icon: Icons.shopping_bag_rounded,
+        icon: AppIcons.shoppingBag,
         color: AppColors.amber,
         onTap: () => _selectTab(ShellCubit.explore),
       ),
       _QuickAction(
         label: 'Search',
-        icon: Icons.search_rounded,
+        icon: AppIcons.search,
         color: AppColors.blue,
         onTap: () => _selectTab(ShellCubit.explore),
       ),
@@ -314,7 +317,7 @@ class _HomePageState extends State<HomePage> {
     return Row(
       children: [
         for (var i = 0; i < actions.length; i++) ...[
-          if (i > 0) const SizedBox(width: 10),
+          if (i > 0) SizedBox(width: context.w(10)),
           Expanded(child: _QuickActionTile(action: actions[i])),
         ],
       ],
@@ -338,17 +341,17 @@ class _HomePageState extends State<HomePage> {
               active: isPickup,
               onTap: () => setState(() => _serviceType = ServiceType.pickup),
             ),
-            const SizedBox(width: 22),
+            SizedBox(width: context.w(22)),
             _ModeTab(
               label: 'Delivery',
               active: !isPickup,
               onTap: () => setState(() => _serviceType = ServiceType.delivery),
             ),
             const Spacer(),
-            Icon(Icons.tune_rounded, size: 18, color: c.textMuted),
+            Icon(AppIcons.tune, size: context.sp(18), color: c.textMuted),
           ],
         ),
-        const SizedBox(height: 14),
+        SizedBox(height: context.h(14)),
         Stack(
           clipBehavior: Clip.none,
           children: [
@@ -357,33 +360,33 @@ class _HomePageState extends State<HomePage> {
                 _LocationCard(
                   label: 'FROM',
                   value: 'Pickup location',
-                  icon: Icons.my_location_rounded,
+                  icon: AppIcons.myLocation,
                   muted: true,
                   onTap: () => _openCreate(serviceType: _serviceType),
                 ),
-                const SizedBox(height: 14),
+                SizedBox(height: context.h(14)),
                 _LocationCard(
                   label: 'TO',
                   value: 'Where to?',
-                  icon: Icons.add_rounded,
+                  icon: AppIcons.add,
                   muted: true,
                   onTap: () => _openCreate(serviceType: _serviceType),
                 ),
               ],
             ),
             Positioned(
-              left: 22,
-              top: 50,
+              left: context.w(22),
+              top: context.h(50),
               child: Container(
-                width: 34,
-                height: 28,
+                width: context.w(34),
+                height: context.h(28),
                 decoration: BoxDecoration(
                   color: c.surfaceHigh,
                   borderRadius: BorderRadius.circular(100),
                   border: Border.all(color: c.background, width: 3),
                 ),
                 child: const Icon(
-                  Icons.local_shipping_rounded,
+                  AppIcons.localShipping,
                   size: 14,
                   color: AppColors.green,
                 ),
@@ -391,10 +394,10 @@ class _HomePageState extends State<HomePage> {
             ),
           ],
         ),
-        const SizedBox(height: 16),
+        SizedBox(height: context.h(16)),
         BrandButton(
           label: 'Continue',
-          icon: Icons.arrow_forward_rounded,
+          icon: AppIcons.arrowForward,
           onPressed: () => _openCreate(serviceType: _serviceType),
         ),
       ],
@@ -412,11 +415,11 @@ class _HomePageState extends State<HomePage> {
 
         if (state.isLoading && state.shipments.isEmpty) {
           return Padding(
-            padding: const EdgeInsets.only(top: 8),
+            padding: EdgeInsets.only(top: context.h(8)),
             child: Center(
               child: SizedBox(
-                width: 22,
-                height: 22,
+                width: context.w(22),
+                height: context.h(22),
                 child: CircularProgressIndicator(
                   strokeWidth: 2.2,
                   color: context.moviq.brand,
@@ -436,14 +439,15 @@ class _HomePageState extends State<HomePage> {
               actionLabel: 'See all',
               onAction: () => _selectTab(ShellCubit.orders),
             ),
-            const SizedBox(height: 12),
+            SizedBox(height: context.h(12)),
             for (final shipment in active.take(2)) ...[
               ShipmentCard(
                 shipment: shipment,
-                onTap: () => Navigator.of(context)
-                    .pushNamed(Routes.shipmentDetail, arguments: shipment.id),
+                onTap: () => context.push(
+                      '${Routes.shipmentDetail}/${shipment.id}',
+                    ),
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: context.h(12)),
             ],
           ],
         );
@@ -477,36 +481,36 @@ class _QuickActionTile extends StatelessWidget {
 
     return Material(
       color: c.surface,
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(context.sp(20)),
       child: InkWell(
         onTap: action.onTap,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(context.sp(20)),
         child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
+          padding: EdgeInsets.symmetric(vertical: context.h(14), horizontal: context.w(6)),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(context.sp(20)),
             border: Border.all(color: c.outline),
           ),
           child: Column(
             children: [
               Container(
-                width: 44,
-                height: 44,
+                width: context.w(44),
+                height: context.h(44),
                 decoration: BoxDecoration(
                   color: action.color.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(15),
+                  borderRadius: BorderRadius.circular(context.sp(15)),
                 ),
-                child: Icon(action.icon, size: 22, color: action.color),
+                child: Icon(action.icon, size: context.sp(22), color: action.color),
               ),
-              const SizedBox(height: 9),
+              SizedBox(height: context.h(9)),
               Text(
                 action.label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
+                  fontSize: context.sp(12),
+                  fontWeight: AppFontWeights.semiBold,
                   color: c.textPrimary,
                 ),
               ),
@@ -543,21 +547,21 @@ class _ModeTab extends StatelessWidget {
             label,
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
-              fontSize: 15,
-              fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+              fontSize: context.sp(15),
+              fontWeight: active ? AppFontWeights.bold : AppFontWeights.medium,
               letterSpacing: -0.2,
               color: active ? c.textPrimary : c.textMuted,
             ),
           ),
-          const SizedBox(height: 6),
+          SizedBox(height: context.h(6)),
           AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             curve: Curves.easeOutCubic,
             height: 3,
-            width: active ? 22 : 0,
+            width: active ? context.w(22) : 0,
             decoration: BoxDecoration(
               color: c.brand,
-              borderRadius: BorderRadius.circular(3),
+              borderRadius: BorderRadius.circular(context.sp(3)),
             ),
           ),
         ],
@@ -587,14 +591,14 @@ class _LocationCard extends StatelessWidget {
 
     return Material(
       color: c.surface,
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: BorderRadius.circular(context.sp(22)),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(context.sp(22)),
         child: Container(
-          padding: const EdgeInsets.fromLTRB(16, 14, 12, 14),
+          padding: EdgeInsets.fromLTRB(context.w(16), context.h(14), context.w(12), context.h(14)),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(context.sp(22)),
             border: Border.all(color: c.outline),
           ),
           child: Row(
@@ -607,37 +611,37 @@ class _LocationCard extends StatelessWidget {
                       label,
                       style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w600,
+                        fontSize: context.sp(10),
+                        fontWeight: AppFontWeights.semiBold,
                         letterSpacing: 1.2,
                         color: c.textMuted,
                       ),
                     ),
-                    const SizedBox(height: 5),
+                    SizedBox(height: context.h(5)),
                     Text(
                       value,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
+                        fontSize: context.sp(15),
+                        fontWeight: AppFontWeights.semiBold,
                         color: muted ? c.textSecondary : c.textPrimary,
                       ),
                     ),
                   ],
                 ),
               ),
-              const SizedBox(width: 10),
+              SizedBox(width: context.w(10)),
               Container(
-                width: 36,
-                height: 36,
+                width: context.w(36),
+                height: context.h(36),
                 decoration: BoxDecoration(
                   color: c.surfaceElevated,
                   shape: BoxShape.circle,
                   border: Border.all(color: c.outline),
                 ),
-                child: Icon(icon, size: 18, color: c.textSecondary),
+                child: Icon(icon, size: context.sp(18), color: c.textSecondary),
               ),
             ],
           ),

@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_font_weights.dart';
 import '../theme/app_theme.dart';
+import '../utils/responsive.dart';
 
 /// Friendly empty / error state.
 class EmptyState extends StatelessWidget {
@@ -23,45 +25,45 @@ class EmptyState extends StatelessWidget {
     final c = context.moviq;
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(32),
+        padding: EdgeInsets.all(context.sp(32)),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              width: 72,
-              height: 72,
+              width: context.sp(72),
+              height: context.sp(72),
               decoration: BoxDecoration(
                 color: c.surfaceElevated,
                 shape: BoxShape.circle,
                 border: Border.all(color: c.outline),
               ),
-              child: Icon(icon, size: 30, color: c.textMuted),
+              child: Icon(icon, size: context.sp(30), color: c.textMuted),
             ),
-            const SizedBox(height: 18),
+            SizedBox(height: context.h(18)),
             Text(
               title,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
+                fontSize: context.sp(16),
+                fontWeight: AppFontWeights.semiBold,
                 color: c.textPrimary,
               ),
             ),
-            const SizedBox(height: 8),
+            SizedBox(height: context.h(8)),
             Text(
               message,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
-                fontSize: 13,
-                fontWeight: FontWeight.w500,
+                fontSize: context.sp(13),
+                fontWeight: AppFontWeights.medium,
                 height: 1.5,
                 color: c.textSecondary,
               ),
             ),
             if (action != null) ...[
-              const SizedBox(height: 20),
+              SizedBox(height: context.h(20)),
               action!,
             ],
           ],
