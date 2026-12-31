@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_font_weights.dart';
 import '../theme/app_colors.dart';
-import '../theme/app_font_weights.dart';
 import '../theme/app_theme.dart';
 import '../utils/responsive.dart';
 

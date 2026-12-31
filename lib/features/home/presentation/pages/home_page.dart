@@ -2,12 +2,15 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_font_weights.dart';
 import '../../../../core/constants/app_icons.dart';
+import '../../../../core/constants/app_spacing.dart';
+import '../../../../core/constants/app_typography.dart';
 import '../../../../core/constants/route_constants.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_font_weights.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/responsive.dart';
+import '../../../../core/widgets/app_text_field.dart';
 import '../../../../core/widgets/brand_button.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../auth/domain/entities/auth_user.dart';
@@ -30,6 +33,19 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   ServiceType _serviceType = ServiceType.delivery;
+  final _searchController = TextEditingController();
+  String _query = '';
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  void _clearSearch() {
+    _searchController.clear();
+    setState(() => _query = '');
+  }
 
   @override
   void initState() {
@@ -108,6 +124,8 @@ class _HomePageState extends State<HomePage> {
     return BlocSelector<AuthCubit, AuthState, AuthUser>(
       selector: (state) => state is AuthAuthenticated ? state.user : const AuthUser.guest(),
       builder: (context, user) {
+        final authCubit = context.read<AuthCubit>();
+        final displayName = user.isGuest ? 'Guest' : user.name.split(' ').first;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -119,56 +137,65 @@ class _HomePageState extends State<HomePage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'YOUR LOCATION',
-                        style: TextStyle(
-                          fontFamily: AppTheme.fontFamily,
-                          fontSize: context.sp(10),
-                          fontWeight: AppFontWeights.semiBold,
-                          letterSpacing: 1.2,
-                          color: c.textMuted,
-                        ),
+                        'Hi, $displayName',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.overline(context, c),
                       ),
-                      SizedBox(height: context.h(5)),
-                      Row(
-                        children: [
-                          Flexible(
-                            child: Text(
-                              user.location,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontFamily: AppTheme.fontFamily,
-                                fontSize: context.sp(15),
-                                fontWeight: AppFontWeights.semiBold,
-                                letterSpacing: -0.2,
-                                color: c.textPrimary,
-                              ),
-                            ),
+                      SizedBox(height: context.h(AppSpacing.xs)),
+                      InkWell(
+                        onTap: () async {
+                          await authCubit.requestLocationPermission();
+                        },
+                        borderRadius: BorderRadius.circular(context.w(AppSpacing.radiusSm)),
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                            vertical: context.h(AppSpacing.xs),
+                            horizontal: context.w(AppSpacing.xs),
                           ),
-                          SizedBox(width: context.w(6)),
-                          Icon(AppIcons.locationOn, size: context.sp(15), color: c.brand),
-                        ],
+                          child: Row(
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  user.location,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTypography.bodyLarge(
+                                    context,
+                                    c,
+                                  ).copyWith(letterSpacing: AppTypography.letterSpacingTight),
+                                ),
+                              ),
+                              SizedBox(width: context.w(AppSpacing.xs)),
+                              Icon(
+                                AppIcons.locationOn,
+                                size: context.sp(AppSpacing.iconMd),
+                                color: c.brand,
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     ],
                   ),
                 ),
-                SizedBox(width: context.w(12)),
+                SizedBox(width: context.w(AppSpacing.gapMd)),
                 Semantics(
                   button: true,
                   label: 'Notifications',
                   child: Material(
                     color: c.surface,
-                    borderRadius: BorderRadius.circular(context.sp(14)),
+                    borderRadius: BorderRadius.circular(context.w(AppSpacing.radiusLg)),
                     child: InkWell(
                       onTap: () => context.push(Routes.notifications),
-                      borderRadius: BorderRadius.circular(context.sp(14)),
+                      borderRadius: BorderRadius.circular(context.w(AppSpacing.radiusLg)),
                       child: Container(
-                        width: context.w(44),
-                        height: context.h(44),
+                        width: context.w(AppSpacing.avatarMd),
+                        height: context.h(AppSpacing.avatarMd),
                         alignment: Alignment.center,
                         child: Icon(
                           AppIcons.notificationsNone,
-                          size: context.sp(22),
+                          size: context.sp(AppSpacing.iconXl),
                           color: c.textPrimary,
                         ),
                       ),
@@ -190,29 +217,29 @@ class _HomePageState extends State<HomePage> {
   Widget _headline(MoviqColors c) {
     return Text.rich(
       TextSpan(
-        style: TextStyle(
-          fontFamily: AppTheme.fontFamily,
-          fontSize: context.sp(32),
-          fontWeight: AppFontWeights.bold,
-          height: 1.18,
-          letterSpacing: -1.2,
-          color: c.textPrimary,
+        style: AppTypography.headlineLarge(context, c).copyWith(
+          height: AppTypography.lineHeightSnug,
+          letterSpacing: AppTypography.letterSpacingTightest,
         ),
         children: [
           const TextSpan(text: 'Everything moves '),
-          const WidgetSpan(
+          WidgetSpan(
             alignment: PlaceholderAlignment.middle,
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 3),
-              child: Icon(AppIcons.viewInAr, size: 29, color: AppColors.green),
+              padding: EdgeInsets.symmetric(horizontal: context.w(AppSpacing.xs)),
+              child: Icon(
+                AppIcons.viewInAr,
+                size: context.sp(AppSpacing.icon2xl),
+                color: AppColors.green,
+              ),
             ),
           ),
           const TextSpan(text: '\n'),
           WidgetSpan(
             alignment: PlaceholderAlignment.middle,
             child: Padding(
-              padding: const EdgeInsets.only(right: 9),
-              child: Icon(AppIcons.route, size: 28, color: c.brand),
+              padding: EdgeInsets.only(right: context.w(AppSpacing.gapSm)),
+              child: Icon(AppIcons.route, size: context.sp(AppSpacing.icon2xl), color: c.brand),
             ),
           ),
           const TextSpan(text: 'from Here'),
@@ -226,40 +253,18 @@ class _HomePageState extends State<HomePage> {
   // ---------------------------------------------------------------------------
 
   Widget _searchBar(MoviqColors c) {
-    return Material(
-      color: c.surface,
-      borderRadius: BorderRadius.circular(context.sp(18)),
-      child: InkWell(
-        onTap: () => _selectTab(ShellCubit.explore),
-        borderRadius: BorderRadius.circular(context.sp(18)),
-        child: Container(
-          height: context.h(54),
-          padding: EdgeInsets.symmetric(horizontal: context.w(16)),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(context.sp(18)),
-            border: Border.all(color: c.outline),
-          ),
-          child: Row(
-            children: [
-              Icon(AppIcons.search, size: context.sp(21), color: c.textMuted),
-              SizedBox(width: context.w(10)),
-              Expanded(
-                child: Text(
-                  'Search products, services, providers...',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: AppTheme.fontFamily,
-                    fontSize: context.sp(13.5),
-                    fontWeight: AppFontWeights.medium,
-                    color: c.textMuted,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+    return AppTextField(
+      controller: _searchController,
+      onChanged: (value) => setState(() => _query = value),
+      hint: 'Search products, services, providers...',
+      prefixIcon: AppIcons.search,
+      suffixIcon: _query.isEmpty
+          ? null
+          : IconButton(
+              tooltip: 'Clear search',
+              onPressed: _clearSearch,
+              icon: Icon(AppIcons.close, size: context.sp(18), color: c.textMuted),
+            ),
     );
   }
 
@@ -288,26 +293,46 @@ class _HomePageState extends State<HomePage> {
         },
       ),
       _QuickAction(
-        label: 'Products',
-        icon: AppIcons.shoppingBag,
-        color: AppColors.amber,
-        onTap: () => _selectTab(ShellCubit.explore),
+        label: 'Freight',
+        icon: AppIcons.localShippingOutline,
+        color: AppColors.blue,
+        onTap: () {
+          setState(() => _serviceType = ServiceType.freight);
+          _openCreate(serviceType: ServiceType.freight);
+        },
       ),
       _QuickAction(
-        label: 'Search',
-        icon: AppIcons.search,
-        color: AppColors.blue,
-        onTap: () => _selectTab(ShellCubit.explore),
+        label: 'Storage',
+        icon: AppIcons.warehouse,
+        color: AppColors.teal,
+        onTap: () {
+          setState(() => _serviceType = ServiceType.storage);
+          _openCreate(serviceType: ServiceType.storage);
+        },
+      ),
+      _QuickAction(
+        label: 'Bike Courier',
+        icon: AppIcons.twoWheeler,
+        color: AppColors.amber,
+        onTap: () {
+          setState(() => _serviceType = ServiceType.bike);
+          _openCreate(serviceType: ServiceType.bike);
+        },
       ),
     ];
 
-    return Row(
-      children: [
-        for (var i = 0; i < actions.length; i++) ...[
-          if (i > 0) SizedBox(width: context.w(10)),
-          Expanded(child: _QuickActionTile(action: actions[i])),
-        ],
-      ],
+    return SizedBox(
+      height: context.h(100),
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: EdgeInsets.symmetric(horizontal: context.w(4)),
+        itemCount: actions.length,
+        separatorBuilder: (_, _) => SizedBox(width: context.w(10)),
+        itemBuilder: (_, index) => SizedBox(
+          width: context.w(84),
+          child: _QuickActionTile(action: actions[index]),
+        ),
+      ),
     );
   }
 
@@ -464,30 +489,32 @@ class _QuickActionTile extends StatelessWidget {
         onTap: action.onTap,
         borderRadius: BorderRadius.circular(context.sp(20)),
         child: Container(
-          padding: EdgeInsets.symmetric(vertical: context.h(14), horizontal: context.w(6)),
+          padding: EdgeInsets.symmetric(vertical: context.h(12), horizontal: context.w(6)),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(context.sp(20)),
             border: Border.all(color: c.outline),
           ),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                width: context.w(44),
-                height: context.h(44),
+                width: context.w(40),
+                height: context.h(40),
                 decoration: BoxDecoration(
-                  color: action.color.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(context.sp(15)),
+                  color: c.surfaceElevated,
+                  borderRadius: BorderRadius.circular(context.sp(14)),
+                  border: Border.all(color: c.outline),
                 ),
-                child: Icon(action.icon, size: context.sp(22), color: action.color),
+                child: Icon(action.icon, size: context.sp(20), color: action.color),
               ),
-              SizedBox(height: context.h(9)),
+              SizedBox(height: context.h(7)),
               Text(
                 action.label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: context.sp(12),
+                  fontSize: context.sp(11.5),
                   fontWeight: AppFontWeights.semiBold,
                   color: c.textPrimary,
                 ),

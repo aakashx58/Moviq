@@ -1,8 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_font_weights.dart';
 import 'app_colors.dart';
-import 'app_font_weights.dart';
 
 /// Moviq theme — clean, minimal and dark-first (matches the UI reference).
 abstract final class AppTheme {
@@ -17,7 +17,6 @@ abstract final class AppTheme {
       secondary: AppColors.brandLight,
       onSecondary: AppColors.ink,
       surface: AppColors.background,
-      onSurface: AppColors.textPrimary,
       error: AppColors.danger,
       onError: AppColors.commonWhite,
       outline: AppColors.outline,
@@ -29,13 +28,11 @@ abstract final class AppTheme {
     tokens: MoviqColors.light,
     scheme: const ColorScheme.light(
       primary: AppColors.brandDeep,
-      onPrimary: AppColors.commonWhite,
       secondary: AppColors.brand,
       onSecondary: AppColors.ink,
       surface: AppColors.lightBackground,
       onSurface: AppColors.lightTextPrimary,
       error: AppColors.danger,
-      onError: AppColors.commonWhite,
       outline: AppColors.lightOutline,
     ),
   );

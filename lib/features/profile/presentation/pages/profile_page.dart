@@ -1,13 +1,12 @@
-import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/app_constants.dart';
+import '../../../../core/constants/app_font_weights.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/route_constants.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_font_weights.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/theme_cubit.dart';
 import '../../../../core/utils/responsive.dart';
@@ -443,7 +442,7 @@ class _ProfilePageState extends State<ProfilePage> {
                           SizedBox(height: context.h(20)),
                           BrandButton(
                             label: user.isGuest ? 'Exit guest session' : 'Log out',
-                            variant: BrandButtonVariant.outline,
+                            variant: BrandButtonVariant.danger,
                             icon: AppIcons.logout,
                             onPressed: () => _confirmLogout(context, user),
                           ),
@@ -517,17 +516,29 @@ class _ProfileHeader extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  user.isGuest ? 'Guest user' : user.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: AppTheme.fontFamily,
-                    fontSize: context.sp(19),
-                    fontWeight: AppFontWeights.bold,
-                    letterSpacing: -0.4,
-                    color: c.textPrimary,
-                  ),
+                Row(
+                  children: [
+                    Text(
+                      user.isGuest ? 'Guest user' : user.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontFamily: AppTheme.fontFamily,
+                        fontSize: context.sp(19),
+                        fontWeight: AppFontWeights.bold,
+                        letterSpacing: -0.4,
+                        color: c.textPrimary,
+                      ),
+                    ),
+                    if (!user.isGuest) ...[
+                      SizedBox(width: context.w(6)),
+                      Icon(
+                        Icons.verified_rounded,
+                        size: context.sp(16),
+                        color: AppColors.green,
+                      ),
+                    ],
+                  ],
                 ),
                 SizedBox(height: context.h(4)),
                 Text(
@@ -557,10 +568,11 @@ class _ProfileHeader extends StatelessWidget {
             ),
           ),
           SizedBox(width: context.w(8)),
-          StatusBadge(
-            label: user.isGuest ? 'Guest' : 'Verified',
-            color: user.isGuest ? AppColors.amber : AppColors.green,
-          ),
+          if (user.isGuest)
+            StatusBadge(
+              label: 'Guest',
+              color: AppColors.amber,
+            ),
         ],
       ),
     );
@@ -710,7 +722,14 @@ class _ToggleRow extends StatelessWidget {
                 ),
               ),
               SizedBox(width: context.w(6)),
-              CupertinoSwitch(value: value, onChanged: onChanged, thumbColor: c.toggleActive),
+              Switch(
+                value: value,
+                onChanged: onChanged,
+                activeThumbColor: c.toggleActive,
+                activeTrackColor: c.toggleActive.withValues(alpha: 0.3),
+                inactiveThumbColor: c.textMuted,
+                inactiveTrackColor: c.outline,
+              ),
             ],
           ),
         ),

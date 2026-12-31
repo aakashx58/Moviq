@@ -82,18 +82,18 @@ The feature layout from the `flutter-enterprise` skill is preserved; features th
 
 ## 2. Technology Stack
 
-| Category | Technology | Version | Purpose |
-|----------|-----------|---------|---------|
-| Framework | Flutter | 3.50.3 (Dart 3.14+) | UI toolkit |
-| UI package | `material_ui` | ^1.1.0 | Material 3 widgets for this Flutter release (replaces `package:flutter/material.dart`) |
-| State Management | `flutter_bloc` (Cubit) | ^9.1.4 | UI state, immutable states with `equatable` ^3.0.0 |
-| Dependency Injection | `get_it` | ^9.3.0 | Service locator (`sl`) |
-| Routing | Flutter `Navigator` + named routes | SDK | `Routes` constants + `AppRouter.onGenerateRoute` |
-| Data (current) | In-memory demo data sources | — | Runs with no backend |
-| Fonts | Plus Jakarta Sans (static TTF 400–700) | bundled | Typography (`AppTheme.fontFamily`) |
-| Testing | `flutter_test` | SDK | Widget, unit and Cubit tests |
-| Linting | `flutter_lints` | ^6.0.0 | Static analysis |
-| Model generation | None | — | Hand-written models, Equatable states, no `build_runner` |
+| Category             | Technology                             | Version             | Purpose                                                                                |
+| -------------------- | -------------------------------------- | ------------------- | -------------------------------------------------------------------------------------- |
+| Framework            | Flutter                                | 3.50.3 (Dart 3.14+) | UI toolkit                                                                             |
+| UI package           | `material_ui`                          | ^1.1.0              | Material 3 widgets for this Flutter release (replaces `package:flutter/material.dart`) |
+| State Management     | `flutter_bloc` (Cubit)                 | ^9.1.4              | UI state, immutable states with `equatable` ^3.0.0                                     |
+| Dependency Injection | `get_it`                               | ^9.3.0              | Service locator (`sl`)                                                                 |
+| Routing              | Flutter `Navigator` + named routes     | SDK                 | `Routes` constants + `AppRouter.onGenerateRoute`                                       |
+| Data (current)       | In-memory demo data sources            | —                   | Runs with no backend                                                                   |
+| Fonts                | Plus Jakarta Sans (static TTF 400–700) | bundled             | Typography (`AppTheme.fontFamily`)                                                     |
+| Testing              | `flutter_test`                         | SDK                 | Widget, unit and Cubit tests                                                           |
+| Linting              | `flutter_lints`                        | ^6.0.0              | Static analysis                                                                        |
+| Model generation     | None                                   | —                   | Hand-written models, Equatable states, no `build_runner`                               |
 
 **Not yet adopted (planned for backend integration):** `dio` for HTTP, `flutter_secure_storage` for tokens, `hive`/`shared_preferences` for offline cache and preferences.
 
@@ -130,9 +130,9 @@ Returns Model → Entity → UseCase → Cubit emits new State → BlocBuilder r
 
 ### 3.3 Demo Data Sources
 
-| Source | Seeded behaviour |
-|--------|------------------|
-| `AuthLocalDataSourceImpl` | One seeded account (`demo@moviq.com` / `moviq123`, Ada Obi, +234 801 555 0100); registration appends to an in-memory map (duplicate email rejected); guest user via `AuthUser.guest()` |
+| Source                         | Seeded behaviour                                                                                                                                                                                                                                                                                                                |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AuthLocalDataSourceImpl`      | One seeded account (`admin@moviq.com` / `password@123`, Moviq Admin, +234 801 555 0100); registration appends to an in-memory map (duplicate email rejected); guest user via `AuthUser.guest()`                                                                                                                                 |
 | `ShipmentRemoteDataSourceImpl` | Six seeded shipments (`MVQ-8F2K1A`, `MVQ-3T9X2B`, `MVQ-6D4M7C`, `MVQ-1P8R5D`, `MVQ-9W3E6F`, `MVQ-5C2Y8G`) with timeline events relative to `DateTime.now()`; create prepends a new shipment with a generated tracking number and an initial `Order placed` event; cancel strips pending timeline events and appends `Cancelled` |
 
 > Despite its name, `ShipmentRemoteDataSourceImpl` is currently an in-memory implementation of the `ShipmentRemoteDataSource` contract. Swapping in a Dio-backed implementation later requires no changes above the data layer.
@@ -143,12 +143,12 @@ Returns Model → Entity → UseCase → Cubit emits new State → BlocBuilder r
 
 Moviq uses **Bloc / Cubit only** (`flutter_bloc`). There is no Provider/Riverpod/GetX state code.
 
-| Cubit | Scope | State | Responsibilities |
-|-------|-------|-------|------------------|
-| `ThemeCubit` | App singleton (GetIt, `BlocProvider.value`) | `ThemeMode` | Dark (default) / light toggle from Profile settings |
-| `AuthCubit` | App singleton | sealed `AuthState`: `AuthInitial`, `AuthLoading`, `AuthAuthenticated(AuthUser)`, `AuthUnauthenticated`, `AuthError(String)` | Restore session, login, register, continue as guest, logout |
-| `ShipmentCubit` | App singleton | `ShipmentState` (Equatable): `isLoading`, `isSubmitting`, `shipments`, `filter`, `query`, `errorMessage` + derived counters/filtered list | Load, filter (`ShipmentsFilter`), search, create, cancel |
-| `ShellCubit` | Per `MainShellPage` | selected tab index (0–3) | Bottom navigation across Home / Explore / Orders / Chats |
+| Cubit           | Scope                                       | State                                                                                                                                     | Responsibilities                                            |
+| --------------- | ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `ThemeCubit`    | App singleton (GetIt, `BlocProvider.value`) | `ThemeMode`                                                                                                                               | Dark (default) / light toggle from Profile settings         |
+| `AuthCubit`     | App singleton                               | sealed `AuthState`: `AuthInitial`, `AuthLoading`, `AuthAuthenticated(AuthUser)`, `AuthUnauthenticated`, `AuthError(String)`               | Restore session, login, register, continue as guest, logout |
+| `ShipmentCubit` | App singleton                               | `ShipmentState` (Equatable): `isLoading`, `isSubmitting`, `shipments`, `filter`, `query`, `errorMessage` + derived counters/filtered list | Load, filter (`ShipmentsFilter`), search, create, cancel    |
+| `ShellCubit`    | Per `MainShellPage`                         | selected tab index (0–3)                                                                                                                  | Bottom navigation across Home / Explore / Orders / Chats    |
 
 Pattern used in Cubits:
 
@@ -215,15 +215,15 @@ Future<void> configureDependencies() async {
 
 Named routes are declared in `lib/core/constants/route_constants.dart` (`Routes`) and resolved by `AppRouter.onGenerateRoute` in `lib/core/routing/app_router.dart`.
 
-| Route constant | Path | Screen | Arguments |
-|----------------|------|--------|-----------|
-| `Routes.onboarding` (initial) | `/` | `OnboardingPage` | — |
-| `Routes.login` | `/login` | `LoginPage` | — |
-| `Routes.register` | `/register` | `RegisterPage` | — |
-| `Routes.shell` | `/shell` | `MainShellPage` (Home / Explore / Orders / Chats) | — |
-| `Routes.createShipment` | `/shipments/create` | `CreateShipmentPage` | `CreateShipmentArgs?` (prefill origin, destination, service type) |
-| `Routes.shipmentDetail` | `/shipments/detail` | `ShipmentDetailPage` | `String` shipment id |
-| `Routes.profile` | `/profile` | `ProfilePage` | — |
+| Route constant                | Path                | Screen                                            | Arguments                                                         |
+| ----------------------------- | ------------------- | ------------------------------------------------- | ----------------------------------------------------------------- |
+| `Routes.onboarding` (initial) | `/`                 | `OnboardingPage`                                  | —                                                                 |
+| `Routes.login`                | `/login`            | `LoginPage`                                       | —                                                                 |
+| `Routes.register`             | `/register`         | `RegisterPage`                                    | —                                                                 |
+| `Routes.shell`                | `/shell`            | `MainShellPage` (Home / Explore / Orders / Chats) | —                                                                 |
+| `Routes.createShipment`       | `/shipments/create` | `CreateShipmentPage`                              | `CreateShipmentArgs?` (prefill origin, destination, service type) |
+| `Routes.shipmentDetail`       | `/shipments/detail` | `ShipmentDetailPage`                              | `String` shipment id                                              |
+| `Routes.profile`              | `/profile`          | `ProfilePage`                                     | —                                                                 |
 
 Unknown routes fall back to onboarding. `ShellCubit` handles tab changes inside `MainShellPage` using an `IndexedStack` so each tab keeps its state. `go_router` is not used at this time.
 
@@ -253,13 +253,13 @@ Unknown routes fall back to onboarding. `ShellCubit` handles tab changes inside 
 
 ### 8.2 Pricing (`ShipmentPricing.estimate`)
 
-| Service | Base ($) | Per kg ($) |
-|---------|----------|------------|
-| Delivery | 3,500 | 350 |
-| Pickup | 3,000 | 300 |
-| Freight | 12,000 | 150 |
-| Storage | 5,000 | 100 |
-| Bike | 1,800 | 500 |
+| Service  | Base ($) | Per kg ($) |
+| -------- | -------- | ---------- |
+| Delivery | 3,500    | 350        |
+| Pickup   | 3,000    | 300        |
+| Freight  | 12,000   | 150        |
+| Storage  | 5,000    | 100        |
+| Bike     | 1,800    | 500        |
 
 `price = base + perKg × weightKg`, with non-finite or `<= 0` weights treated as `0`. Pure Dart, unit-tested in `test/features/shipments/shipment_pricing_test.dart`.
 
@@ -275,19 +275,19 @@ The demo data sources mirror the contracts below so a Dio-backed implementation 
 
 ### 9.1 Endpoints
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | /api/v1/auth/login | User login |
-| POST | /api/v1/auth/register | User registration |
-| POST | /api/v1/auth/logout | User logout |
-| POST | /api/v1/auth/password-reset | Password reset |
-| GET | /api/v1/shipments | List shipments |
-| POST | /api/v1/shipments | Create shipment |
-| GET | /api/v1/shipments/:id | Get shipment detail |
-| PATCH | /api/v1/shipments/:id | Update shipment |
-| DELETE | /api/v1/shipments/:id | Cancel shipment |
-| GET | /api/v1/tracking/:id | Get tracking info |
-| GET | /api/v1/dashboard/stats | Dashboard statistics |
+| Method | Endpoint                    | Description          |
+| ------ | --------------------------- | -------------------- |
+| POST   | /api/v1/auth/login          | User login           |
+| POST   | /api/v1/auth/register       | User registration    |
+| POST   | /api/v1/auth/logout         | User logout          |
+| POST   | /api/v1/auth/password-reset | Password reset       |
+| GET    | /api/v1/shipments           | List shipments       |
+| POST   | /api/v1/shipments           | Create shipment      |
+| GET    | /api/v1/shipments/:id       | Get shipment detail  |
+| PATCH  | /api/v1/shipments/:id       | Update shipment      |
+| DELETE | /api/v1/shipments/:id       | Cancel shipment      |
+| GET    | /api/v1/tracking/:id        | Get tracking info    |
+| GET    | /api/v1/dashboard/stats     | Dashboard statistics |
 
 ### 9.2 Authentication & Response Format
 
@@ -318,23 +318,23 @@ The demo data sources mirror the contracts below so a Dio-backed implementation 
 
 ### 12.1 Current test suite (14 tests)
 
-| File | Type | Coverage |
-|------|------|----------|
-| `test/widget_test.dart` | Widget | Onboarding brand/entry actions; guest home dashboard; demo login → orders → status filter; shipment detail + tracking history |
-| `test/core/utils/formatters_test.dart` | Unit | Naira currency, date and 12-hour time formatting |
-| `test/features/shipments/shipment_pricing_test.dart` | Unit | Delivery pricing rule, invalid weights |
-| `test/features/shipments/shipment_cubit_test.dart` | Cubit | Load + counters, filter/search, create prepends, cancel updates in place, load failure message |
+| File                                                 | Type   | Coverage                                                                                                                      |
+| ---------------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| `test/widget_test.dart`                              | Widget | Onboarding brand/entry actions; guest home dashboard; demo login → orders → status filter; shipment detail + tracking history |
+| `test/core/utils/formatters_test.dart`               | Unit   | Naira currency, date and 12-hour time formatting                                                                              |
+| `test/features/shipments/shipment_pricing_test.dart` | Unit   | Delivery pricing rule, invalid weights                                                                                        |
+| `test/features/shipments/shipment_cubit_test.dart`   | Cubit  | Load + counters, filter/search, create prepends, cancel updates in place, load failure message                                |
 
 Widget tests build the real `MoviqApp` with freshly registered GetIt dependencies; `sl.reset()` runs between tests.
 
 ### 12.2 Planned
 
-| Test Type | Layer | Tool | Coverage Target |
-|-----------|-------|------|-----------------|
-| Unit | Domain (use cases, entities, rules) | `flutter_test` | 80%+ |
-| Cubit | Presentation state | `flutter_test` (+ `bloc_test` optional) | Key transitions |
-| Widget | Presentation flows | `flutter_test` | 70%+ |
-| Integration | End-to-end critical paths | `integration_test` | Critical paths |
+| Test Type   | Layer                               | Tool                                    | Coverage Target |
+| ----------- | ----------------------------------- | --------------------------------------- | --------------- |
+| Unit        | Domain (use cases, entities, rules) | `flutter_test`                          | 80%+            |
+| Cubit       | Presentation state                  | `flutter_test` (+ `bloc_test` optional) | Key transitions |
+| Widget      | Presentation flows                  | `flutter_test`                          | 70%+            |
+| Integration | End-to-end critical paths           | `integration_test`                      | Critical paths  |
 
 Additional coverage to add: `AuthCubit` and auth use cases, `ShellCubit`, create-shipment validation, data source/model mapping, light theme rendering.
 
@@ -424,5 +424,5 @@ flutter:
   assets:
     - assets/images/
   fonts:
-    - family: PlusJakartaSans   # 400 / 500 / 600 / 700
+    - family: PlusJakartaSans # 400 / 500 / 600 / 700
 ```

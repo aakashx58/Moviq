@@ -1,10 +1,10 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_font_weights.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/route_constants.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_font_weights.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/moviq_app_bar.dart';
@@ -21,7 +21,6 @@ class ServicesPage extends StatelessWidget {
       price: r'$3,500',
       eta: 'Today',
       icon: AppIcons.localShipping,
-      color: AppColors.pink,
       serviceType: ServiceType.delivery,
     ),
     _ServiceItem(
@@ -30,7 +29,6 @@ class ServicesPage extends StatelessWidget {
       price: r'$3,000',
       eta: 'Within 8 hrs',
       icon: AppIcons.inventory2,
-      color: AppColors.purple,
       serviceType: ServiceType.pickup,
     ),
     _ServiceItem(
@@ -39,7 +37,6 @@ class ServicesPage extends StatelessWidget {
       price: r'$1,800',
       eta: '2–3 hrs',
       icon: AppIcons.twoWheeler,
-      color: AppColors.amber,
       serviceType: ServiceType.bike,
     ),
     _ServiceItem(
@@ -48,7 +45,6 @@ class ServicesPage extends StatelessWidget {
       price: r'$12,000',
       eta: '2–3 days',
       icon: AppIcons.localShippingOutline,
-      color: AppColors.blue,
       serviceType: ServiceType.freight,
     ),
     _ServiceItem(
@@ -57,7 +53,6 @@ class ServicesPage extends StatelessWidget {
       price: r'$5,000',
       eta: 'Weekly',
       icon: AppIcons.warehouse,
-      color: AppColors.teal,
       serviceType: ServiceType.storage,
     ),
     _ServiceItem(
@@ -66,7 +61,6 @@ class ServicesPage extends StatelessWidget {
       price: r'$1,200',
       eta: 'Same day',
       icon: AppIcons.inventory2Outline,
-      color: AppColors.green,
       serviceType: ServiceType.delivery,
     ),
     _ServiceItem(
@@ -75,7 +69,6 @@ class ServicesPage extends StatelessWidget {
       price: r'$9,000',
       eta: '1–2 days',
       icon: AppIcons.route,
-      color: AppColors.magenta,
       serviceType: ServiceType.delivery,
     ),
     _ServiceItem(
@@ -84,7 +77,6 @@ class ServicesPage extends StatelessWidget {
       price: r'$4,500',
       eta: 'Daily',
       icon: AppIcons.storefront,
-      color: AppColors.pink,
       serviceType: ServiceType.pickup,
     ),
   ];
@@ -94,7 +86,7 @@ class ServicesPage extends StatelessWidget {
     final c = context.moviq;
 
     return Scaffold(
-      appBar: MoviqAppBar(title: 'All Services'),
+      appBar: const MoviqAppBar(title: 'All Services'),
       body: SafeArea(
         child: CustomScrollView(
           slivers: [
@@ -148,7 +140,6 @@ class _ServiceItem {
     required this.price,
     required this.eta,
     required this.icon,
-    required this.color,
     required this.serviceType,
   });
 
@@ -157,7 +148,6 @@ class _ServiceItem {
   final String price;
   final String eta;
   final IconData icon;
-  final Color color;
   final dynamic serviceType;
 }
 
@@ -193,10 +183,11 @@ class _ServiceCard extends StatelessWidget {
                 width: context.w(44),
                 height: context.h(44),
                 decoration: BoxDecoration(
-                  color: item.color.withValues(alpha: 0.15),
+                  color: c.surfaceElevated,
                   borderRadius: BorderRadius.circular(context.sp(14)),
+                  border: Border.all(color: c.outline),
                 ),
-                child: Icon(item.icon, size: context.sp(22), color: item.color),
+                child: Icon(item.icon, size: context.sp(22), color: c.textSecondary),
               ),
               SizedBox(height: context.h(12)),
               Text(

@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_font_weights.dart';
 import '../constants/app_icons.dart';
 import '../theme/app_colors.dart';
-import '../theme/app_font_weights.dart';
 import '../theme/app_theme.dart';
 import '../utils/responsive.dart';
 
@@ -19,13 +19,15 @@ class AppTextField extends StatefulWidget {
     this.textInputAction,
     this.textCapitalization = TextCapitalization.none,
     this.obscureText = false,
-    this.maxLines,
+    this.maxLines = 1,
     this.validator,
     this.onFieldSubmitted,
     this.onChanged,
     this.suffixText,
     this.suffixStyle,
     this.enabled = true,
+    this.readOnly = false,
+    this.onTap,
   });
 
   final TextEditingController? controller;
@@ -37,13 +39,15 @@ class AppTextField extends StatefulWidget {
   final TextInputAction? textInputAction;
   final TextCapitalization textCapitalization;
   final bool obscureText;
-  final int? maxLines;
+  final int maxLines;
   final String? Function(String?)? validator;
   final void Function(String)? onFieldSubmitted;
   final void Function(String)? onChanged;
   final String? suffixText;
   final TextStyle? suffixStyle;
   final bool enabled;
+  final bool readOnly;
+  final VoidCallback? onTap;
 
   @override
   State<AppTextField> createState() => _AppTextFieldState();
@@ -88,6 +92,8 @@ class _AppTextFieldState extends State<AppTextField> {
               onChanged: widget.onChanged,
               onFieldSubmitted: widget.onFieldSubmitted,
               enabled: widget.enabled,
+              readOnly: widget.readOnly,
+              onTap: widget.onTap,
               style: TextStyle(
                 fontFamily: AppTheme.fontFamily,
                 fontSize: context.sp(14),

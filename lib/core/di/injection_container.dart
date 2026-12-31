@@ -43,6 +43,7 @@ Future<void> configureDependencies() async {
       sl<RegisterUseCase>(),
       sl<LogoutUseCase>(),
       sl<GetCurrentUserUseCase>(),
+      sl<LocationService>(),
     ),
   );
 

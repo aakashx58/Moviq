@@ -1,6 +1,6 @@
 # Moviq
 
-**Everything moves with Moviq.** 
+**Everything moves with Moviq.**
 
 A clean, minimal, enterprise-grade Flutter logistics app built with feature-based clean architecture, Bloc/Cubit state management and a dark-first design system derived from the Moviq brand.
 
@@ -24,11 +24,11 @@ What you can do in the app today:
 
 ### Demo credentials
 
-| Field | Value |
-|-------|-------|
-| Email | `demo@moviq.com` |
-| Password | `moviq123` |
-| Name | Ada Obi |
+| Field    | Value             |
+| -------- | ----------------- |
+| Email    | `admin@moviq.com` |
+| Password | `password@123`    |
+| Name     | Moviq Admin       |
 
 Guest mode is available from onboarding and from the login screen. New registrations are stored in memory for the lifetime of the app process.
 
@@ -36,18 +36,18 @@ Guest mode is available from onboarding and from the login screen. New registrat
 
 ## Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| Framework | Flutter 3.50+ / Dart 3.14+ |
-| UI toolkit | `material_ui` (Material 3 widgets for the current Flutter SDK) |
-| Architecture | Clean Architecture + feature-based modular structure |
-| State management | **Bloc / Cubit** (`flutter_bloc` 9.x) — no codegen, sealed/Equatable states |
+| Layer                | Technology                                                                        |
+| -------------------- | --------------------------------------------------------------------------------- |
+| Framework            | Flutter 3.50+ / Dart 3.14+                                                        |
+| UI toolkit           | `material_ui` (Material 3 widgets for the current Flutter SDK)                    |
+| Architecture         | Clean Architecture + feature-based modular structure                              |
+| State management     | **Bloc / Cubit** (`flutter_bloc` 9.x) — no codegen, sealed/Equatable states       |
 | Dependency injection | **GetIt** (`sl` service locator, wired in `lib/core/di/injection_container.dart`) |
-| Routing | Named routes + `onGenerateRoute` (`lib/core/routing/app_router.dart`) |
-| Data | In-memory demo data sources (no network or database required) |
-| Fonts | Plus Jakarta Sans (bundled static weights 400–700) |
-| Testing | `flutter_test` (widget, unit and Cubit tests) |
-| Linting | `flutter_lints` via `analysis_options.yaml` |
+| Routing              | Named routes + `onGenerateRoute` (`lib/core/routing/app_router.dart`)             |
+| Data                 | In-memory demo data sources (no network or database required)                     |
+| Fonts                | Plus Jakarta Sans (bundled static weights 400–700)                                |
+| Testing              | `flutter_test` (widget, unit and Cubit tests)                                     |
+| Linting              | `flutter_lints` via `analysis_options.yaml`                                       |
 
 No `build_runner` / code generation is used: models are hand-written and states use Equatable.
 
@@ -102,17 +102,17 @@ Each feature follows `data/` → `domain/` ← `presentation/`; dependencies poi
 
 The palette is sampled from the logo and the dark UI reference in `docs/design/ui-reference.jpg`.
 
-| Token | Dark value | Use |
-|-------|-----------|-----|
-| Primary | `#FD8D1B` | Brand orange, primary actions, accents |
-| Amber | `#FBA52A` | Secondary brand accent |
-| Deep orange | `#EF6714` | Gradient end / pressed accent |
-| Canvas | `#0A0A0B` | App background (dark) |
-| Surface | `#141416` | Cards and sheets |
-| Surface elevated | `#1C1C1F` | Raised cards, inputs |
-| Surface high | `#27272B` | Selected pills, chips |
-| Outline | `#2E2E33` | Borders and dividers |
-| Success / Teal / Danger | `#90DF60` / `#13C682` / `#FF5A5F` | Status semantics |
+| Token                   | Dark value                        | Use                                    |
+| ----------------------- | --------------------------------- | -------------------------------------- |
+| Primary                 | `#FD8D1B`                         | Brand orange, primary actions, accents |
+| Amber                   | `#FBA52A`                         | Secondary brand accent                 |
+| Deep orange             | `#EF6714`                         | Gradient end / pressed accent          |
+| Canvas                  | `#0A0A0B`                         | App background (dark)                  |
+| Surface                 | `#141416`                         | Cards and sheets                       |
+| Surface elevated        | `#1C1C1F`                         | Raised cards, inputs                   |
+| Surface high            | `#27272B`                         | Selected pills, chips                  |
+| Outline                 | `#2E2E33`                         | Borders and dividers                   |
+| Success / Teal / Danger | `#90DF60` / `#13C682` / `#FF5A5F` | Status semantics                       |
 
 - `MoviqColors extends ThemeExtension<MoviqColors>` exposes semantic tokens through `context.moviq`; both dark and light themes are wired in `AppTheme`.
 - Dark is the default appearance; the user can switch to light from **Profile → Dark appearance** (`ThemeCubit`).
@@ -164,34 +164,34 @@ python tool/generate_brand_assets.py   # requires Pillow
 
 ## Features
 
-| Area | Status | Notes |
-|------|--------|-------|
-| Onboarding | Done | Animated cargo pattern, brand entrance, language pill |
-| Auth (demo) | Done | Login, register, guest mode, logout, simulated latency; password reset pending |
-| Home dashboard | Done | Location header, search, quick actions, pickup/delivery tabs, route card, active shipments |
-| Explore | Done | Search, categories, promo banner, responsive grid |
-| Orders / Shipments | Done | List, status filter chips, search, detail, create with live estimate, cancel |
-| Tracking | Partial | Timeline in shipment detail; live map + push updates pending |
-| Chats | Demo | Local support thread with optimistic send |
+| Area               | Status  | Notes                                                                                       |
+| ------------------ | ------- | ------------------------------------------------------------------------------------------- |
+| Onboarding         | Done    | Animated cargo pattern, brand entrance, language pill                                       |
+| Auth (demo)        | Done    | Login, register, guest mode, logout, simulated latency; password reset pending              |
+| Home dashboard     | Done    | Location header, search, quick actions, pickup/delivery tabs, route card, active shipments  |
+| Explore            | Done    | Search, categories, promo banner, responsive grid                                           |
+| Orders / Shipments | Done    | List, status filter chips, search, detail, create with live estimate, cancel                |
+| Tracking           | Partial | Timeline in shipment detail; live map + push updates pending                                |
+| Chats              | Demo    | Local support thread with optimistic send                                                   |
 | Profile & settings | Partial | Stats, dark/light toggle, notification switch, info sheets, logout; profile editing pending |
 
 ### Pricing rule
 
 `ShipmentPricing.estimate(type, weightKg)` in `lib/features/shipments/domain/shipment_pricing.dart`:
 
-| Service | Base ($) | Per kg ($) |
-|---------|----------|------------|
-| Delivery | 3,500 | 350 |
-| Pickup | 3,000 | 300 |
-| Freight | 12,000 | 150 |
-| Storage | 5,000 | 100 |
-| Bike | 1,800 | 500 |
+| Service  | Base ($) | Per kg ($) |
+| -------- | -------- | ---------- |
+| Delivery | 3,500    | 350        |
+| Pickup   | 3,000    | 300        |
+| Freight  | 12,000   | 150        |
+| Storage  | 5,000    | 100        |
+| Bike     | 1,800    | 500        |
 
 Invalid weights (non-finite or ≤ 0) are treated as 0 kg.
 
 ### Demo seed data
 
-- Seeded account: Ada Obi (`demo@moviq.com` / `moviq123`).
+- Seeded account: Moviq Admin (`admin@moviq.com` / `password@123`).
 - Six seeded shipments (`MVQ-8F2K1A`, `MVQ-3T9X2B`, `MVQ-6D4M7C`, `MVQ-1P8R5D`, `MVQ-9W3E6F`, `MVQ-5C2Y8G`) covering delivered, in-transit, pending, cancelled and freight/bike services, each with timeline events relative to "now".
 - Cancelling a shipment removes pending timeline events and appends a `Cancelled` entry.
 

@@ -7,7 +7,7 @@ class AuthUser extends Equatable {
     required this.name,
     required this.email,
     this.phone = '',
-    this.location = 'Lagos, Nigeria',
+    this.location = 'Set your location',
     this.isGuest = false,
   });
 
@@ -16,7 +16,7 @@ class AuthUser extends Equatable {
       name = 'Guest',
       email = '',
       phone = '',
-      location = 'Lagos, Nigeria',
+      location = 'Set your location',
       isGuest = true;
 
   final String id;
@@ -31,6 +31,24 @@ class AuthUser extends Equatable {
     if (parts.isEmpty) return 'M';
     if (parts.length == 1) return parts.first.substring(0, 1).toUpperCase();
     return (parts.first.substring(0, 1) + parts[1].substring(0, 1)).toUpperCase();
+  }
+
+  AuthUser copyWith({
+    String? id,
+    String? name,
+    String? email,
+    String? phone,
+    String? location,
+    bool? isGuest,
+  }) {
+    return AuthUser(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      email: email ?? this.email,
+      phone: phone ?? this.phone,
+      location: location ?? this.location,
+      isGuest: isGuest ?? this.isGuest,
+    );
   }
 
   @override

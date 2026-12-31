@@ -155,7 +155,7 @@ void main() {
           serviceType: ServiceType.delivery,
           origin: 'Ikeja, Lagos',
           destination: 'Wuse II, Abuja',
-          recipientName: 'Ada Obi',
+          recipientName: 'Moviq Admin',
           recipientPhone: '+234 801 555 0100',
           weightKg: 2,
         ),

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../theme/app_font_weights.dart';
+import '../constants/app_font_weights.dart';
 import '../theme/app_theme.dart';
 
 /// Small pill showing a colored dot + label (shipment status, tags, etc.).

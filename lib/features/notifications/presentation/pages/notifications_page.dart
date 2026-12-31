@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_animations.dart';
+import '../../../../core/constants/app_font_weights.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_font_weights.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/moviq_app_bar.dart';
@@ -10,31 +11,63 @@ import '../../domain/entities/app_notification.dart';
 
 /// Notifications screen. Shows the notification list, or an empty state when
 /// there is nothing to show.
-class NotificationsPage extends StatelessWidget {
+class NotificationsPage extends StatefulWidget {
   const NotificationsPage({super.key, this.notifications = const []});
 
   final List<AppNotification> notifications;
 
   @override
+  State<NotificationsPage> createState() => _NotificationsPageState();
+}
+
+class _NotificationsPageState extends State<NotificationsPage> {
+  Future<void> _refresh() async {
+    await Future.delayed(AppAnimations.durationNormal);
+    if (mounted) setState(() {});
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final c = context.moviq;
+    final notifications = widget.notifications;
+
     return Scaffold(
       appBar: const MoviqAppBar(title: 'Notifications'),
       body: notifications.isEmpty
-          ? const EmptyState(
-              icon: AppIcons.notificationsOff,
-              title: 'No notifications',
-              message:
-                  'You are all caught up. We will let you know when something '
-                  'happens with your shipments.',
+          ? RefreshIndicator(
+              onRefresh: _refresh,
+              color: c.brand,
+              displacement: 40,
+              child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                child: SizedBox(
+                  height:
+                      MediaQuery.of(context).size.height -
+                      kToolbarHeight -
+                      MediaQuery.of(context).padding.top,
+                  child: const EmptyState(
+                    icon: AppIcons.notificationsOff,
+                    title: 'No notifications',
+                    message:
+                        'You are all caught up. We will let you know when something '
+                        'happens with your shipments.',
+                  ),
+                ),
+              ),
             )
-          : SafeArea(
-              bottom: false,
-              child: ListView.separated(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-                itemCount: notifications.length,
-                separatorBuilder: (_, _) => const SizedBox(height: 12),
-                itemBuilder: (context, index) =>
-                    _NotificationCard(notification: notifications[index]),
+          : RefreshIndicator(
+              onRefresh: _refresh,
+              color: c.brand,
+              displacement: 40,
+              child: SafeArea(
+                bottom: false,
+                child: ListView.separated(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+                  itemCount: notifications.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 12),
+                  itemBuilder: (context, index) =>
+                      _NotificationCard(notification: notifications[index]),
+                ),
               ),
             ),
     );

@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../constants/app_assets.dart';
 import '../constants/app_constants.dart';
+import '../constants/app_font_weights.dart';
 import '../theme/app_colors.dart';
-import '../theme/app_font_weights.dart';
 import '../theme/app_theme.dart';
 
 /// The Moviq brand mark — `assets/images/logo.png` framed with brand radius.
@@ -22,7 +23,7 @@ class MoviqLogo extends StatelessWidget {
     final image = ClipRRect(
       borderRadius: borderRadius,
       child: Image.asset(
-        AppConstants.logoAsset,
+        AppAssets.logo,
         width: size,
         height: size,
         fit: BoxFit.cover,
