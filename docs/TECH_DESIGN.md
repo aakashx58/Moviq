@@ -253,7 +253,7 @@ Unknown routes fall back to onboarding. `ShellCubit` handles tab changes inside 
 
 ### 8.2 Pricing (`ShipmentPricing.estimate`)
 
-| Service | Base (₦) | Per kg (₦) |
+| Service | Base ($) | Per kg ($) |
 |---------|----------|------------|
 | Delivery | 3,500 | 350 |
 | Pickup | 3,000 | 300 |
@@ -265,7 +265,7 @@ Unknown routes fall back to onboarding. `ShellCubit` handles tab changes inside 
 
 ### 8.3 Formatting
 
-`Formatters` (`lib/core/utils/formatters.dart`): naira currency (`₦4,200`), short date (`29 Dec 2026`) and 12-hour time (`2:05 PM`).
+`Formatters` (`lib/core/utils/formatters.dart`): dollar currency (`$4,200`), short date (`29 Dec 2026`) and 12-hour time (`2:05 PM`).
 
 ---
 

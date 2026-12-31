@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
+import '../../features/explore/presentation/pages/services_page.dart';
 import '../../features/notifications/presentation/pages/notifications_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
@@ -35,6 +36,10 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: Routes.notifications,
       builder: (context, state) => const NotificationsPage(),
+    ),
+    GoRoute(
+      path: Routes.services,
+      builder: (context, state) => const ServicesPage(),
     ),
     GoRoute(
       path: Routes.createShipment,

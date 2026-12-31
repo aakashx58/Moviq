@@ -36,86 +36,153 @@ class _ExplorePageState extends State<ExplorePage> {
     'Products',
   ];
 
-  static const List<_ExploreItem> _items = [
-    _ExploreItem(
+  static final List<_ExploreItem> _items = [
+    const _ExploreItem(
       title: 'Same-day Delivery',
       subtitle: 'Door-to-door across Lagos',
-      price: 'From ₦3,500',
+      price: r'From $3,500',
       eta: 'Today',
       icon: AppIcons.localShipping,
       color: AppColors.pink,
       category: 'Delivery',
       serviceType: ServiceType.delivery,
     ),
-    _ExploreItem(
+    const _ExploreItem(
       title: 'Package Pickup',
       subtitle: 'We collect right at your door',
-      price: 'From ₦3,000',
+      price: r'From $3,000',
       eta: 'Within 8 hrs',
       icon: AppIcons.inventory2,
       color: AppColors.purple,
       category: 'Pickup',
       serviceType: ServiceType.pickup,
     ),
-    _ExploreItem(
+    const _ExploreItem(
       title: 'Bike Courier',
       subtitle: 'Small parcels, fast lanes',
-      price: 'From ₦1,800',
+      price: r'From $1,800',
       eta: '2–3 hrs',
       icon: AppIcons.twoWheeler,
       color: AppColors.amber,
       category: 'Delivery',
       serviceType: ServiceType.bike,
     ),
-    _ExploreItem(
+    const _ExploreItem(
       title: 'Bulk Freight',
       subtitle: 'Pallets and heavy cargo',
-      price: 'From ₦12,000',
+      price: r'From $12,000',
       eta: '2–3 days',
       icon: AppIcons.localShippingOutline,
       color: AppColors.blue,
       category: 'Freight',
       serviceType: ServiceType.freight,
     ),
-    _ExploreItem(
+    const _ExploreItem(
       title: 'Warehousing',
       subtitle: 'Store safely, move anytime',
-      price: 'From ₦5,000',
+      price: r'From $5,000',
       eta: 'Weekly',
       icon: AppIcons.warehouse,
       color: AppColors.teal,
       category: 'Storage',
       serviceType: ServiceType.storage,
     ),
-    _ExploreItem(
+    const _ExploreItem(
       title: 'Packing Supplies',
       subtitle: 'Boxes, tape and labels',
-      price: 'From ₦1,200',
+      price: r'From $1,200',
       eta: 'Same day',
       icon: AppIcons.inventory2Outline,
       color: AppColors.green,
       category: 'Products',
       serviceType: ServiceType.delivery,
     ),
-    _ExploreItem(
+    const _ExploreItem(
       title: 'Interstate Delivery',
       subtitle: 'Lagos to anywhere in Nigeria',
-      price: 'From ₦9,000',
+      price: r'From $9,000',
       eta: '1–2 days',
       icon: AppIcons.route,
       color: AppColors.magenta,
       category: 'Delivery',
       serviceType: ServiceType.delivery,
     ),
-    _ExploreItem(
+    const _ExploreItem(
       title: 'Business Pickup',
       subtitle: 'Scheduled daily collections',
-      price: 'From ₦4,500',
+      price: r'From $4,500',
       eta: 'Daily',
       icon: AppIcons.storefront,
       color: AppColors.pink,
       category: 'Pickup',
       serviceType: ServiceType.pickup,
+    ),
+  ];
+
+  static final List<_ServiceItem> _allServiceItems = [
+    const _ServiceItem(
+      title: 'Same-day Delivery',
+      subtitle: 'Door-to-door across Lagos',
+      price: r'From $3,500',
+      eta: 'Today',
+      icon: AppIcons.localShipping,
+      color: AppColors.pink,
+    ),
+    const _ServiceItem(
+      title: 'Package Pickup',
+      subtitle: 'We collect right at your door',
+      price: r'From $3,000',
+      eta: 'Within 8 hrs',
+      icon: AppIcons.inventory2,
+      color: AppColors.purple,
+    ),
+    const _ServiceItem(
+      title: 'Bike Courier',
+      subtitle: 'Small parcels, fast lanes',
+      price: r'From $1,800',
+      eta: '2–3 hrs',
+      icon: AppIcons.twoWheeler,
+      color: AppColors.amber,
+    ),
+    const _ServiceItem(
+      title: 'Bulk Freight',
+      subtitle: 'Pallets and heavy cargo',
+      price: r'From $12,000',
+      eta: '2–3 days',
+      icon: AppIcons.localShippingOutline,
+      color: AppColors.blue,
+    ),
+    const _ServiceItem(
+      title: 'Warehousing',
+      subtitle: 'Store safely, move anytime',
+      price: r'From $5,000',
+      eta: 'Weekly',
+      icon: AppIcons.warehouse,
+      color: AppColors.teal,
+    ),
+    const _ServiceItem(
+      title: 'Packing Supplies',
+      subtitle: 'Boxes, tape and labels',
+      price: r'From $1,200',
+      eta: 'Same day',
+      icon: AppIcons.inventory2Outline,
+      color: AppColors.green,
+    ),
+    const _ServiceItem(
+      title: 'Interstate Delivery',
+      subtitle: 'Lagos to anywhere in Nigeria',
+      price: r'From $9,000',
+      eta: '1–2 days',
+      icon: AppIcons.route,
+      color: AppColors.magenta,
+    ),
+    const _ServiceItem(
+      title: 'Business Pickup',
+      subtitle: 'Scheduled daily collections',
+      price: r'From $4,500',
+      eta: 'Daily',
+      icon: AppIcons.storefront,
+      color: AppColors.pink,
     ),
   ];
 
@@ -166,7 +233,7 @@ class _ExplorePageState extends State<ExplorePage> {
               context.w(20),
               0,
             ),
-            sliver: SliverToBoxAdapter(child: _SearchBar(c)),
+            sliver: SliverToBoxAdapter(child: _searchBar(c)),
           ),
           SliverPadding(
             padding: EdgeInsets.fromLTRB(
@@ -175,11 +242,11 @@ class _ExplorePageState extends State<ExplorePage> {
               context.w(20),
               context.h(14),
             ),
-            sliver: const SectionHeader(title: 'Quick actions'),
+            sliver: const SliverToBoxAdapter(child: SectionHeader(title: 'Quick actions')),
           ),
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
-            sliver: SliverToBoxAdapter(child: _QuickActions()),
+            sliver: SliverToBoxAdapter(child: _quickActions()),
           ),
           SliverPadding(
             padding: EdgeInsets.fromLTRB(
@@ -188,11 +255,17 @@ class _ExplorePageState extends State<ExplorePage> {
               context.w(20),
               0,
             ),
-            sliver: const SectionHeader(title: 'Services'),
+            sliver: SliverToBoxAdapter(
+              child: SectionHeader(
+                title: 'Services',
+                actionLabel: 'See all',
+                onAction: () => context.push(Routes.services),
+              ),
+            ),
           ),
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
-            sliver: SliverToBoxAdapter(child: _ServiceItems()),
+            sliver: SliverToBoxAdapter(child: _serviceItems()),
           ),
           if (items.isEmpty)
             SliverFillRemaining(
@@ -251,13 +324,13 @@ class _ExplorePageState extends State<ExplorePage> {
                 ),
               ),
             ),
-          SizedBox(height: context.h(24)),
+          SliverToBoxAdapter(child: SizedBox(height: context.h(24))),
         ],
       ),
     );
   }
 
-  Widget _SearchBar(MoviqColors c) {
+  Widget _searchBar(MoviqColors c) {
     return Material(
       color: c.surface,
       borderRadius: BorderRadius.circular(context.sp(18)),
@@ -314,7 +387,7 @@ class _ExplorePageState extends State<ExplorePage> {
     );
   }
 
-  Widget _QuickActions() {
+  Widget _quickActions() {
     final actions = <_QuickAction>[
       _QuickAction(
         label: 'Delivery',
@@ -363,85 +436,24 @@ class _ExplorePageState extends State<ExplorePage> {
     context.read<ShellCubit>().select(ShellCubit.explore);
   }
 
-  Widget _ServiceItems() {
-    final items = <_ServiceItem>[
-      const _ServiceItem(
-        title: 'Same-day Delivery',
-        subtitle: 'Door-to-door across Lagos',
-        price: 'From ₦3,500',
-        eta: 'Today',
-        icon: AppIcons.localShipping,
-        color: AppColors.pink,
-      ),
-      const _ServiceItem(
-        title: 'Package Pickup',
-        subtitle: 'We collect right at your door',
-        price: 'From ₦3,000',
-        eta: 'Within 8 hrs',
-        icon: AppIcons.inventory2,
-        color: AppColors.purple,
-      ),
-      const _ServiceItem(
-        title: 'Bike Courier',
-        subtitle: 'Small parcels, fast lanes',
-        price: 'From ₦1,800',
-        eta: '2–3 hrs',
-        icon: AppIcons.twoWheeler,
-        color: AppColors.amber,
-      ),
-      const _ServiceItem(
-        title: 'Bulk Freight',
-        subtitle: 'Pallets and heavy cargo',
-        price: 'From ₦12,000',
-        eta: '2–3 days',
-        icon: AppIcons.localShippingOutline,
-        color: AppColors.blue,
-      ),
-      const _ServiceItem(
-        title: 'Warehousing',
-        subtitle: 'Store safely, move anytime',
-        price: 'From ₦5,000',
-        eta: 'Weekly',
-        icon: AppIcons.warehouse,
-        color: AppColors.teal,
-      ),
-      const _ServiceItem(
-        title: 'Packing Supplies',
-        subtitle: 'Boxes, tape and labels',
-        price: 'From ₦1,200',
-        eta: 'Same day',
-        icon: AppIcons.inventory2Outline,
-        color: AppColors.green,
-      ),
-      const _ServiceItem(
-        title: 'Interstate Delivery',
-        subtitle: 'Lagos to anywhere in Nigeria',
-        price: 'From ₦9,000',
-        eta: '1–2 days',
-        icon: AppIcons.route,
-        color: AppColors.magenta,
-      ),
-      const _ServiceItem(
-        title: 'Business Pickup',
-        subtitle: 'Scheduled daily collections',
-        price: 'From ₦4,500',
-        eta: 'Daily',
-        icon: AppIcons.storefront,
-        color: AppColors.pink,
-      ),
-    ];
+  Widget _serviceItems() {
+    final featuredItems = _allServiceItems.take(4).toList();
+    const itemWidth = 150.0;
 
-    return GridView.builder(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        crossAxisSpacing: context.w(12),
-        mainAxisSpacing: context.h(12),
-        childAspectRatio: 0.82,
+    return SizedBox(
+      height: context.h(210),
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        padding: EdgeInsets.symmetric(horizontal: context.w(4)),
+        itemCount: featuredItems.length,
+        itemBuilder: (_, index) => Padding(
+          padding: EdgeInsets.only(right: index == featuredItems.length - 1 ? 0 : context.w(12)),
+          child: SizedBox(
+            width: context.w(itemWidth),
+            child: _ServiceCard(item: featuredItems[index]),
+          ),
+        ),
       ),
-      itemCount: items.length,
-      itemBuilder: (_, index) => _ServiceCard(item: items[index]),
     );
   }
 }
@@ -593,18 +605,24 @@ class _ServiceCard extends StatelessWidget {
           const Spacer(),
           Row(
             children: [
-              Text(
-                item.price,
-                style: TextStyle(
-                  fontFamily: AppTheme.fontFamily,
-                  fontSize: context.sp(13),
-                  fontWeight: AppFontWeights.bold,
-                  color: c.textPrimary,
+              Expanded(
+                child: Text(
+                  item.price,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: AppTheme.fontFamily,
+                    fontSize: context.sp(13),
+                    fontWeight: AppFontWeights.bold,
+                    color: c.textPrimary,
+                  ),
                 ),
               ),
-              const Spacer(),
+              const SizedBox(width: 8),
               Text(
                 item.eta,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
                   fontSize: context.sp(11),
