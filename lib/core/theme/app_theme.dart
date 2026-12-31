@@ -102,6 +102,7 @@ abstract final class AppTheme {
         );
 
     return base.copyWith(
+      platform: TargetPlatform.iOS,
       textTheme: textTheme,
       primaryColor: tokens.brand,
       dividerColor: tokens.outline,

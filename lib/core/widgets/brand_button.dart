@@ -102,23 +102,42 @@ class BrandButton extends StatelessWidget {
                 child: CircularProgressIndicator(strokeWidth: 2.2, color: foreground),
               )
             else if (icon != null)
-              Icon(icon, size: context.sp(19), color: foreground),
-            if (isLoading || icon != null) SizedBox(width: context.w(10)),
-            Expanded(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontFamily: AppTheme.fontFamily,
-                  fontSize: context.sp(15),
-                  fontWeight: AppFontWeights.semiBold,
-                  letterSpacing: -0.1,
-                  color: foreground,
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(icon, size: context.sp(19), color: foreground),
+                  SizedBox(width: context.w(8)),
+                  Flexible(
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontFamily: AppTheme.fontFamily,
+                        fontSize: context.sp(15),
+                        fontWeight: AppFontWeights.semiBold,
+                        letterSpacing: -0.1,
+                        color: foreground,
+                      ),
+                    ),
+                  ),
+                ],
+              )
+            else
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: AppTheme.fontFamily,
+                    fontSize: context.sp(15),
+                    fontWeight: AppFontWeights.semiBold,
+                    letterSpacing: -0.1,
+                    color: foreground,
+                  ),
                 ),
               ),
-            ),
           ],
         ),
       ),

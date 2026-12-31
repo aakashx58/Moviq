@@ -281,11 +281,11 @@ class _FilterChip extends StatelessWidget {
           ),
           child: Text(
             label,
+            textAlign: TextAlign.center,
             style: TextStyle(
               fontFamily: AppTheme.fontFamily,
               fontSize: context.sp(12.5),
               fontWeight: AppFontWeights.semiBold,
-              height: 1.2,
               color: active ? c.onBrand : c.textSecondary,
             ),
           ),

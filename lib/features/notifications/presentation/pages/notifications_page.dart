@@ -12,9 +12,9 @@ import '../../domain/entities/app_notification.dart';
 /// Notifications screen. Shows the notification list, or an empty state when
 /// there is nothing to show.
 class NotificationsPage extends StatefulWidget {
-  const NotificationsPage({super.key, this.notifications = const []});
+  const NotificationsPage({super.key, this.notifications});
 
-  final List<AppNotification> notifications;
+  final List<AppNotification>? notifications;
 
   @override
   State<NotificationsPage> createState() => _NotificationsPageState();
@@ -26,10 +26,70 @@ class _NotificationsPageState extends State<NotificationsPage> {
     if (mounted) setState(() {});
   }
 
+  /// Default fake notifications for demo purposes.
+  static final List<AppNotification> _demoNotifications = [
+    const AppNotification(
+      id: '1',
+      title: 'Shipment Delivered',
+      message: 'Your package has been delivered to 123 Victoria Island, Lagos.',
+      time: '2 min ago',
+      icon: AppIcons.check,
+    ),
+    const AppNotification(
+      id: '2',
+      title: 'Shipment Out for Delivery',
+      message: 'Your package is out for delivery. Expected arrival by 4:00 PM today.',
+      time: '15 min ago',
+      icon: AppIcons.localShipping,
+    ),
+    const AppNotification(
+      id: '3',
+      title: 'Driver Assigned',
+      message: 'Samuel Adebayo has been assigned to pick up your package.',
+      time: '1 hour ago',
+      icon: AppIcons.person,
+    ),
+    const AppNotification(
+      id: '4',
+      title: 'Pickup Scheduled',
+      message: 'Your pickup has been scheduled for tomorrow at 10:00 AM.',
+      time: '3 hours ago',
+      icon: AppIcons.event,
+    ),
+    const AppNotification(
+      id: '5',
+      title: 'Payment Received',
+      message: 'Payment of ₦12,500 received for shipment #MVQ-7894.',
+      time: 'Yesterday',
+      icon: AppIcons.shoppingBag,
+    ),
+    const AppNotification(
+      id: '6',
+      title: 'Delivery Delayed',
+      message: 'Your delivery has been delayed due to traffic. New ETA: 6:30 PM.',
+      time: 'Yesterday',
+      icon: AppIcons.errorOutline,
+    ),
+    const AppNotification(
+      id: '7',
+      title: 'New Promo Available',
+      message: 'Get 20% off your next shipment with code MOVIQ20.',
+      time: '2 days ago',
+      icon: AppIcons.shoppingBagOutline,
+    ),
+    const AppNotification(
+      id: '8',
+      title: 'Driver Arrived',
+      message: 'Driver is at the pickup location. Please hand over the package.',
+      time: '3 days ago',
+      icon: AppIcons.person,
+    ),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final c = context.moviq;
-    final notifications = widget.notifications;
+    final notifications = widget.notifications ?? _demoNotifications;
 
     return Scaffold(
       appBar: const MoviqAppBar(title: 'Notifications'),
@@ -41,8 +101,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
               child: SingleChildScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 child: SizedBox(
-                  height:
-                      MediaQuery.of(context).size.height -
+                  height: MediaQuery.of(context).size.height -
                       kToolbarHeight -
                       MediaQuery.of(context).padding.top,
                   child: const EmptyState(

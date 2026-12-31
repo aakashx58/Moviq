@@ -569,7 +569,7 @@ class _ProfileHeader extends StatelessWidget {
           ),
           SizedBox(width: context.w(8)),
           if (user.isGuest)
-            StatusBadge(
+            const StatusBadge(
               label: 'Guest',
               color: AppColors.amber,
             ),

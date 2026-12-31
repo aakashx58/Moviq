@@ -62,8 +62,13 @@ class LocationService {
 
       if (placemarks.isNotEmpty) {
         final place = placemarks.first;
-        // Build city name from available components
-        final city = place.locality ?? place.subAdministrativeArea ?? place.administrativeArea ?? '';
+        // Build city name from available components - try multiple fields
+        final city = place.locality 
+            ?? place.subAdministrativeArea 
+            ?? place.administrativeArea 
+            ?? place.subLocality 
+            ?? place.thoroughfare 
+            ?? '';
         final country = place.country ?? '';
 
         if (city.isNotEmpty && country.isNotEmpty) {
