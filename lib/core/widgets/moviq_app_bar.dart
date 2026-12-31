@@ -8,12 +8,7 @@ import 'moviq_icon_button.dart';
 
 /// Minimal top bar with the Moviq rounded-square back button.
 class MoviqAppBar extends StatelessWidget implements PreferredSizeWidget {
-  const MoviqAppBar({
-    super.key,
-    this.title,
-    this.actions = const [],
-    this.showBack = true,
-  });
+  const MoviqAppBar({super.key, this.title, this.actions = const [], this.showBack = true});
 
   final String? title;
   final List<Widget> actions;

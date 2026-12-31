@@ -144,8 +144,7 @@ class _ChatThreadPageState extends State<ChatThreadPage> {
                       context.h(12),
                     ),
                     itemCount: _messages.length,
-                    itemBuilder: (context, index) =>
-                        _MessageBubble(message: _messages[index]),
+                    itemBuilder: (context, index) => _MessageBubble(message: _messages[index]),
                   ),
                 ),
                 Padding(
@@ -242,18 +241,11 @@ class _MessageBubble extends StatelessWidget {
       child: Padding(
         padding: EdgeInsets.only(bottom: context.h(12)),
         child: Column(
-          crossAxisAlignment: isMe
-              ? CrossAxisAlignment.end
-              : CrossAxisAlignment.start,
+          crossAxisAlignment: isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
           children: [
             Container(
-              constraints: BoxConstraints(
-                maxWidth: MediaQuery.sizeOf(context).width * 0.76,
-              ),
-              padding: EdgeInsets.symmetric(
-                horizontal: context.w(14),
-                vertical: context.h(11),
-              ),
+              constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * 0.76),
+              padding: EdgeInsets.symmetric(horizontal: context.w(14), vertical: context.h(11)),
               decoration: BoxDecoration(
                 color: isMe ? c.brand : c.surfaceElevated,
                 borderRadius: BorderRadius.only(

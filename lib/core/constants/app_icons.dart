@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-
 /// Central place for all icon constants used across the app.
 /// Avoids using Icons.* directly in pages/widgets.
 class AppIcons {
@@ -84,6 +83,4 @@ class AppIcons {
   static const IconData event = Icons.event_outlined;
   static const IconData arrowUpward = Icons.arrow_upward_rounded;
   static const IconData filterAltOff = Icons.filter_alt_off_rounded;
-
-
 }

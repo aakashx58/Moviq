@@ -1,4 +1,5 @@
 import 'dart:developer';
+
 import 'package:flutter/foundation.dart';
 
 /// Log levels supported by [AppLogger].
@@ -66,7 +67,8 @@ class AppLogger {
     if (levelIndex < thresholdIndex) return;
 
     final now = DateTime.now();
-    final time = '${now.hour.toString().padLeft(2, '0')}:'
+    final time =
+        '${now.hour.toString().padLeft(2, '0')}:'
         '${now.minute.toString().padLeft(2, '0')}:'
         '${now.second.toString().padLeft(2, '0')}.'
         '${now.millisecond.toString().padLeft(3, '0')}';

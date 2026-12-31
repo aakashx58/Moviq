@@ -9,36 +9,36 @@ abstract final class AppTheme {
   static const String fontFamily = 'PlusJakartaSans';
 
   static ThemeData get dark => _build(
-        brightness: Brightness.dark,
-        tokens: MoviqColors.dark,
-        scheme: const ColorScheme.dark(
-          primary: AppColors.brand,
-          onPrimary: AppColors.ink,
-          secondary: AppColors.brandLight,
-          onSecondary: AppColors.ink,
-          surface: AppColors.background,
-          onSurface: AppColors.textPrimary,
-          error: AppColors.danger,
-          onError: AppColors.commonWhite,
-          outline: AppColors.outline,
-        ),
-      );
+    brightness: Brightness.dark,
+    tokens: MoviqColors.dark,
+    scheme: const ColorScheme.dark(
+      primary: AppColors.brand,
+      onPrimary: AppColors.ink,
+      secondary: AppColors.brandLight,
+      onSecondary: AppColors.ink,
+      surface: AppColors.background,
+      onSurface: AppColors.textPrimary,
+      error: AppColors.danger,
+      onError: AppColors.commonWhite,
+      outline: AppColors.outline,
+    ),
+  );
 
   static ThemeData get light => _build(
-        brightness: Brightness.light,
-        tokens: MoviqColors.light,
-        scheme: const ColorScheme.light(
-          primary: AppColors.brandDeep,
-          onPrimary: AppColors.commonWhite,
-          secondary: AppColors.brand,
-          onSecondary: AppColors.ink,
-          surface: AppColors.lightBackground,
-          onSurface: AppColors.lightTextPrimary,
-          error: AppColors.danger,
-          onError: AppColors.commonWhite,
-          outline: AppColors.lightOutline,
-        ),
-      );
+    brightness: Brightness.light,
+    tokens: MoviqColors.light,
+    scheme: const ColorScheme.light(
+      primary: AppColors.brandDeep,
+      onPrimary: AppColors.commonWhite,
+      secondary: AppColors.brand,
+      onSecondary: AppColors.ink,
+      surface: AppColors.lightBackground,
+      onSurface: AppColors.lightTextPrimary,
+      error: AppColors.danger,
+      onError: AppColors.commonWhite,
+      outline: AppColors.lightOutline,
+    ),
+  );
 
   static ThemeData _build({
     required Brightness brightness,
@@ -145,9 +145,7 @@ abstract final class AppTheme {
           foregroundColor: tokens.primaryButtonForeground,
           elevation: 0,
           shadowColor: AppColors.commonTransparent,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
           padding: const EdgeInsets.symmetric(vertical: 16),
           textStyle: const TextStyle(
             fontFamily: fontFamily,
@@ -161,9 +159,7 @@ abstract final class AppTheme {
         style: OutlinedButton.styleFrom(
           foregroundColor: tokens.secondaryButtonForeground,
           side: BorderSide(color: tokens.outline),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
           padding: const EdgeInsets.symmetric(vertical: 16),
           textStyle: const TextStyle(
             fontFamily: fontFamily,
@@ -176,9 +172,7 @@ abstract final class AppTheme {
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: tokens.brand,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
           textStyle: const TextStyle(
             fontFamily: fontFamily,
             fontSize: 14,
@@ -222,8 +216,7 @@ abstract final class AppTheme {
           fontSize: 12,
           fontWeight: AppFontWeights.medium,
         ),
-        contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         border: _border(tokens.outline),
         enabledBorder: _border(tokens.outline),
         focusedBorder: _border(tokens.brand, width: 1.6),

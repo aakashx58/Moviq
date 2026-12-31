@@ -4,11 +4,7 @@ import '../../../../core/theme/app_colors.dart';
 
 /// One chat message in a conversation thread.
 class ChatMessage {
-  const ChatMessage({
-    required this.text,
-    required this.isMe,
-    required this.time,
-  });
+  const ChatMessage({required this.text, required this.isMe, required this.time});
 
   final String text;
   final bool isMe;
@@ -46,19 +42,10 @@ const List<ChatConversation> demoConversations = [
     color: AppColors.brand,
     unread: 2,
     messages: [
+      ChatMessage(text: 'Hi there 👋 How can we help you move today?', isMe: false, time: '09:12'),
+      ChatMessage(text: 'Where is my Lekki delivery right now?', isMe: true, time: '09:14'),
       ChatMessage(
-        text: 'Hi there 👋 How can we help you move today?',
-        isMe: false,
-        time: '09:12',
-      ),
-      ChatMessage(
-        text: 'Where is my Lekki delivery right now?',
-        isMe: true,
-        time: '09:14',
-      ),
-      ChatMessage(
-        text:
-            'Your parcel MVQ-3T9X2B is out for delivery and should arrive within 2 hours.',
+        text: 'Your parcel MVQ-3T9X2B is out for delivery and should arrive within 2 hours.',
         isMe: false,
         time: '09:15',
       ),
@@ -78,16 +65,8 @@ const List<ChatConversation> demoConversations = [
         isMe: false,
         time: '08:42',
       ),
-      ChatMessage(
-        text: 'Great — the package is with the front desk.',
-        isMe: true,
-        time: '08:45',
-      ),
-      ChatMessage(
-        text: 'I am at the pickup point now.',
-        isMe: false,
-        time: '08:58',
-      ),
+      ChatMessage(text: 'Great — the package is with the front desk.', isMe: true, time: '08:45'),
+      ChatMessage(text: 'I am at the pickup point now.', isMe: false, time: '08:58'),
     ],
   ),
   ChatConversation(
@@ -97,11 +76,7 @@ const List<ChatConversation> demoConversations = [
     time: '1h',
     color: AppColors.teal,
     messages: [
-      ChatMessage(
-        text: 'Pickup confirmed for 2:30 PM at Ikeja Hub.',
-        isMe: false,
-        time: '07:30',
-      ),
+      ChatMessage(text: 'Pickup confirmed for 2:30 PM at Ikeja Hub.', isMe: false, time: '07:30'),
       ChatMessage(text: 'Noted, thanks!', isMe: true, time: '07:36'),
     ],
   ),
@@ -112,11 +87,7 @@ const List<ChatConversation> demoConversations = [
     time: 'Yesterday',
     color: AppColors.purple,
     messages: [
-      ChatMessage(
-        text: 'Hi, is the delivery still coming today?',
-        isMe: false,
-        time: '17:02',
-      ),
+      ChatMessage(text: 'Hi, is the delivery still coming today?', isMe: false, time: '17:02'),
       ChatMessage(
         text: 'Yes, the rider is on the way to Lekki Phase 1.',
         isMe: true,

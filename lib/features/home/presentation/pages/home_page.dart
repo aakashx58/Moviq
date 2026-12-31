@@ -111,8 +111,7 @@ class _HomePageState extends State<HomePage> {
 
   Widget _header(BuildContext context, MoviqColors c) {
     return BlocSelector<AuthCubit, AuthState, AuthUser>(
-      selector: (state) =>
-          state is AuthAuthenticated ? state.user : const AuthUser.guest(),
+      selector: (state) => state is AuthAuthenticated ? state.user : const AuthUser.guest(),
       builder: (context, user) {
         return Row(
           children: [
@@ -213,11 +212,7 @@ class _HomePageState extends State<HomePage> {
             alignment: PlaceholderAlignment.middle,
             child: Padding(
               padding: EdgeInsets.symmetric(horizontal: 3),
-              child: Icon(
-                AppIcons.viewInAr,
-                size: 29,
-                color: AppColors.green,
-              ),
+              child: Icon(AppIcons.viewInAr, size: 29, color: AppColors.green),
             ),
           ),
           const TextSpan(text: '\n'),
@@ -385,11 +380,7 @@ class _HomePageState extends State<HomePage> {
                   borderRadius: BorderRadius.circular(100),
                   border: Border.all(color: c.background, width: 3),
                 ),
-                child: const Icon(
-                  AppIcons.localShipping,
-                  size: 14,
-                  color: AppColors.green,
-                ),
+                child: const Icon(AppIcons.localShipping, size: 14, color: AppColors.green),
               ),
             ),
           ],
@@ -420,10 +411,7 @@ class _HomePageState extends State<HomePage> {
               child: SizedBox(
                 width: context.w(22),
                 height: context.h(22),
-                child: CircularProgressIndicator(
-                  strokeWidth: 2.2,
-                  color: context.moviq.brand,
-                ),
+                child: CircularProgressIndicator(strokeWidth: 2.2, color: context.moviq.brand),
               ),
             ),
           );
@@ -443,9 +431,7 @@ class _HomePageState extends State<HomePage> {
             for (final shipment in active.take(2)) ...[
               ShipmentCard(
                 shipment: shipment,
-                onTap: () => context.push(
-                      '${Routes.shipmentDetail}/${shipment.id}',
-                    ),
+                onTap: () => context.push('${Routes.shipmentDetail}/${shipment.id}'),
               ),
               SizedBox(height: context.h(12)),
             ],
@@ -523,11 +509,7 @@ class _QuickActionTile extends StatelessWidget {
 }
 
 class _ModeTab extends StatelessWidget {
-  const _ModeTab({
-    required this.label,
-    required this.active,
-    required this.onTap,
-  });
+  const _ModeTab({required this.label, required this.active, required this.onTap});
 
   final String label;
   final bool active;

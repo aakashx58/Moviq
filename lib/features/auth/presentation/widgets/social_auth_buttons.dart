@@ -22,9 +22,8 @@ class SocialAuthButtons extends StatelessWidget {
   final String dividerLabel;
 
   void _defaultPressed(BuildContext context, String provider) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('$provider sign-in is coming soon.')),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text('$provider sign-in is coming soon.')));
   }
 
   @override
@@ -61,13 +60,8 @@ class SocialAuthButtons extends StatelessWidget {
           foreground: buttonForeground,
           background: buttonBackground,
           outline: c.outline,
-          icon: Image.asset(
-            AppConstants.googleAsset,
-            width: context.w(24),
-            height: context.h(24),
-          ),
-          onPressed:
-              onGooglePressed ?? () => _defaultPressed(context, 'Google'),
+          icon: Image.asset(AppConstants.googleAsset, width: context.w(24), height: context.h(24)),
+          onPressed: onGooglePressed ?? () => _defaultPressed(context, 'Google'),
         ),
         SizedBox(height: context.h(12)),
         _SocialButton(
@@ -75,13 +69,8 @@ class SocialAuthButtons extends StatelessWidget {
           foreground: buttonForeground,
           background: buttonBackground,
           outline: c.outline,
-          icon: Image.asset(
-            AppConstants.appleAsset,
-            width: context.w(24),
-            height: context.h(24),
-          ),
-          onPressed:
-              onApplePressed ?? () => _defaultPressed(context, 'Apple'),
+          icon: Image.asset(AppConstants.appleAsset, width: context.w(24), height: context.h(24)),
+          onPressed: onApplePressed ?? () => _defaultPressed(context, 'Apple'),
         ),
       ],
     );
@@ -123,11 +112,7 @@ class _SocialButton extends StatelessWidget {
             ),
             child: Row(
               children: [
-                SizedBox(
-                  width: context.w(24),
-                  height: context.h(24),
-                  child: icon,
-                ),
+                SizedBox(width: context.w(24), height: context.h(24), child: icon),
                 SizedBox(width: context.w(14)),
                 Expanded(
                   child: Text(

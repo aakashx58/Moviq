@@ -102,20 +102,14 @@ class _AppTextFieldState extends State<AppTextField> {
                   fontWeight: AppFontWeights.medium,
                 ),
                 prefixIcon: widget.prefixIcon != null
-                    ? Icon(
-                        widget.prefixIcon,
-                        size: context.sp(20),
-                        color: c.textMuted,
-                      )
+                    ? Icon(widget.prefixIcon, size: context.sp(20), color: c.textMuted)
                     : null,
                 suffixIcon: widget.obscureText
                     ? IconButton(
                         onPressed: () => setState(() => _obscure = !_obscure),
                         tooltip: _obscure ? 'Show password' : 'Hide password',
                         icon: Icon(
-                          _obscure
-                              ? AppIcons.visibilityOff
-                              : AppIcons.visibility,
+                          _obscure ? AppIcons.visibilityOff : AppIcons.visibility,
                           size: context.sp(20),
                           color: c.textMuted,
                         ),
@@ -138,11 +132,7 @@ class _AppTextFieldState extends State<AppTextField> {
                 enabledBorder: _border(context, c.outline),
                 focusedBorder: _border(context, c.brand, width: 1.6),
                 errorBorder: _border(context, AppColors.danger),
-                focusedErrorBorder: _border(
-                  context,
-                  AppColors.danger,
-                  width: 1.6,
-                ),
+                focusedErrorBorder: _border(context, AppColors.danger, width: 1.6),
                 filled: true,
                 fillColor: c.surface,
               ),
@@ -153,11 +143,7 @@ class _AppTextFieldState extends State<AppTextField> {
     );
   }
 
-  OutlineInputBorder _border(
-    BuildContext context,
-    Color color, {
-    double width = 1,
-  }) {
+  OutlineInputBorder _border(BuildContext context, Color color, {double width = 1}) {
     return OutlineInputBorder(
       borderRadius: BorderRadius.circular(context.sp(18)),
       borderSide: BorderSide(color: color, width: width),

@@ -69,19 +69,11 @@ class _OrdersPageState extends State<OrdersPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: EdgeInsets.fromLTRB(
-                  context.w(20),
-                  context.h(12),
-                  context.w(20),
-                  0,
-                ),
+                padding: EdgeInsets.fromLTRB(context.w(20), context.h(12), context.w(20), 0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'My Orders',
-                      style: Theme.of(context).textTheme.headlineMedium,
-                    ),
+                    Text('My Orders', style: Theme.of(context).textTheme.headlineMedium),
                     SizedBox(height: context.h(6)),
                     Text(
                       'Every shipment, one clean view.',
@@ -104,11 +96,7 @@ class _OrdersPageState extends State<OrdersPage> {
                       ),
                       decoration: InputDecoration(
                         hintText: 'Search tracking number, city or recipient',
-                        prefixIcon: Icon(
-                          AppIcons.search,
-                          size: context.sp(20),
-                          color: c.textMuted,
-                        ),
+                        prefixIcon: Icon(AppIcons.search, size: context.sp(20), color: c.textMuted),
                         border: _border(c.outline),
                         enabledBorder: _border(c.outline),
                         focusedBorder: _border(c.brand, width: 1.6),
@@ -169,9 +157,7 @@ class _OrdersPageState extends State<OrdersPage> {
     final c = context.moviq;
 
     if (state.isLoading && state.shipments.isEmpty) {
-      return Center(
-        child: CircularProgressIndicator(color: c.brand),
-      );
+      return Center(child: CircularProgressIndicator(color: c.brand));
     }
 
     if (state.errorMessage != null && state.shipments.isEmpty) {
@@ -205,12 +191,8 @@ class _OrdersPageState extends State<OrdersPage> {
         children: [
           SizedBox(height: context.h(40)),
           EmptyState(
-            icon: hasAnyShipments
-                ? AppIcons.filterAltOff
-                : AppIcons.receiptLong,
-            title: hasAnyShipments
-                ? 'No matching shipments'
-                : 'No shipments yet',
+            icon: hasAnyShipments ? AppIcons.filterAltOff : AppIcons.receiptLong,
+            title: hasAnyShipments ? 'No matching shipments' : 'No shipments yet',
             message: hasAnyShipments
                 ? 'Try a different filter or search term.'
                 : 'Create a delivery or pickup and it will show up here.',
@@ -235,21 +217,14 @@ class _OrdersPageState extends State<OrdersPage> {
       separatorBuilder: (_, _) => SizedBox(height: context.h(12)),
       itemBuilder: (context, index) {
         final shipment = filtered[index];
-        return ShipmentCard(
-          shipment: shipment,
-          onTap: () => _openDetails(shipment),
-        );
+        return ShipmentCard(shipment: shipment, onTap: () => _openDetails(shipment));
       },
     );
   }
 }
 
 class _FilterChip extends StatelessWidget {
-  const _FilterChip({
-    required this.label,
-    required this.active,
-    required this.onTap,
-  });
+  const _FilterChip({required this.label, required this.active, required this.onTap});
 
   final String label;
   final bool active;
@@ -266,10 +241,7 @@ class _FilterChip extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(100),
         child: Container(
-          padding: EdgeInsets.symmetric(
-            horizontal: context.w(16),
-            vertical: context.h(10),
-          ),
+          padding: EdgeInsets.symmetric(horizontal: context.w(16), vertical: context.h(10)),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(100),
             border: Border.all(color: active ? c.brand : c.outline),

@@ -2,10 +2,7 @@ import '../../../../core/errors/failures.dart';
 
 /// Local auth store contract.
 abstract interface class AuthLocalDataSource {
-  Future<Map<String, String>> login({
-    required String email,
-    required String password,
-  });
+  Future<Map<String, String>> login({required String email, required String password});
 
   Future<Map<String, String>> register({
     required String name,
@@ -38,10 +35,7 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
   static const Duration _latency = Duration(milliseconds: 350);
 
   @override
-  Future<Map<String, String>> login({
-    required String email,
-    required String password,
-  }) async {
+  Future<Map<String, String>> login({required String email, required String password}) async {
     await Future<void>.delayed(_latency);
     final key = email.trim().toLowerCase();
     final account = _accounts[key];
@@ -50,11 +44,7 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
         'Incorrect email or password. Try the demo account if you are just exploring.',
       );
     }
-    _session = {
-      'email': key,
-      'name': account['name']!,
-      'phone': account['phone']!,
-    };
+    _session = {'email': key, 'name': account['name']!, 'phone': account['phone']!};
     return Map<String, String>.unmodifiable(_session!);
   }
 
@@ -70,16 +60,8 @@ class AuthLocalDataSourceImpl implements AuthLocalDataSource {
     if (_accounts.containsKey(key)) {
       throw const AuthFailure('An account with this email already exists.');
     }
-    _accounts[key] = {
-      'name': name.trim(),
-      'phone': phone.trim(),
-      'password': password,
-    };
-    _session = {
-      'email': key,
-      'name': name.trim(),
-      'phone': phone.trim(),
-    };
+    _accounts[key] = {'name': name.trim(), 'phone': phone.trim(), 'password': password};
+    _session = {'email': key, 'name': name.trim(), 'phone': phone.trim()};
     return Map<String, String>.unmodifiable(_session!);
   }
 

@@ -30,12 +30,7 @@ class AuthLayout extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(
-            context.w(24),
-            context.h(8),
-            context.w(24),
-            context.h(32),
-          ),
+          padding: EdgeInsets.fromLTRB(context.w(24), context.h(8), context.w(24), context.h(32)),
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 460),
@@ -57,10 +52,7 @@ class AuthLayout extends StatelessWidget {
                     ],
                   ),
                   SizedBox(height: context.h(36)),
-                  Text(
-                    title,
-                    style: Theme.of(context).textTheme.headlineMedium,
-                  ),
+                  Text(title, style: Theme.of(context).textTheme.headlineMedium),
                   SizedBox(height: context.h(10)),
                   Text(
                     subtitle,
@@ -74,10 +66,7 @@ class AuthLayout extends StatelessWidget {
                   ),
                   SizedBox(height: context.h(28)),
                   child,
-                  if (footer != null) ...[
-                    SizedBox(height: context.h(24)),
-                    footer!,
-                  ],
+                  if (footer != null) ...[SizedBox(height: context.h(24)), footer!],
                 ],
               ),
             ),
@@ -146,10 +135,7 @@ class AuthErrorBanner extends StatelessWidget {
     final c = context.moviq;
 
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: context.w(14),
-        vertical: context.h(12),
-      ),
+      padding: EdgeInsets.symmetric(horizontal: context.w(14), vertical: context.h(12)),
       decoration: BoxDecoration(
         color: AppColors.danger.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(context.sp(12)),
@@ -157,11 +143,7 @@ class AuthErrorBanner extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(
-            AppIcons.errorOutline,
-            size: context.sp(18),
-            color: AppColors.danger,
-          ),
+          Icon(AppIcons.errorOutline, size: context.sp(18), color: AppColors.danger),
           SizedBox(width: context.w(10)),
           Expanded(
             child: Text(

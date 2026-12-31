@@ -15,16 +15,11 @@ class ShipmentRepositoryImpl implements ShipmentRepository {
   Future<List<Shipment>> getShipments() async {
     try {
       final raw = await _remote.fetchShipments();
-      return raw
-          .map(ShipmentModel.fromJson)
-          .map((model) => model.toEntity())
-          .toList();
+      return raw.map(ShipmentModel.fromJson).map((model) => model.toEntity()).toList();
     } on Failure {
       rethrow;
     } catch (_) {
-      throw const ServerFailure(
-        'Could not load your shipments. Please try again.',
-      );
+      throw const ServerFailure('Could not load your shipments. Please try again.');
     }
   }
 
@@ -55,9 +50,7 @@ class ShipmentRepositoryImpl implements ShipmentRepository {
     } on Failure {
       rethrow;
     } catch (_) {
-      throw const ServerFailure(
-        'Could not create the shipment. Please try again.',
-      );
+      throw const ServerFailure('Could not create the shipment. Please try again.');
     }
   }
 
@@ -69,9 +62,7 @@ class ShipmentRepositoryImpl implements ShipmentRepository {
     } on Failure {
       rethrow;
     } catch (_) {
-      throw const ServerFailure(
-        'Could not cancel the shipment. Please try again.',
-      );
+      throw const ServerFailure('Could not cancel the shipment. Please try again.');
     }
   }
 }

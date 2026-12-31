@@ -1,38 +1,30 @@
 import 'package:equatable/equatable.dart';
 
-enum ShipmentStatus {
-  pending,
-  pickedUp,
-  inTransit,
-  outForDelivery,
-  delivered,
-  cancelled,
-}
+enum ShipmentStatus { pending, pickedUp, inTransit, outForDelivery, delivered, cancelled }
 
 extension ShipmentStatusX on ShipmentStatus {
   String get label => switch (this) {
-        ShipmentStatus.pending => 'Pending',
-        ShipmentStatus.pickedUp => 'Picked up',
-        ShipmentStatus.inTransit => 'In transit',
-        ShipmentStatus.outForDelivery => 'Out for delivery',
-        ShipmentStatus.delivered => 'Delivered',
-        ShipmentStatus.cancelled => 'Cancelled',
-      };
+    ShipmentStatus.pending => 'Pending',
+    ShipmentStatus.pickedUp => 'Picked up',
+    ShipmentStatus.inTransit => 'In transit',
+    ShipmentStatus.outForDelivery => 'Out for delivery',
+    ShipmentStatus.delivered => 'Delivered',
+    ShipmentStatus.cancelled => 'Cancelled',
+  };
 
-  bool get isActive =>
-      this != ShipmentStatus.delivered && this != ShipmentStatus.cancelled;
+  bool get isActive => this != ShipmentStatus.delivered && this != ShipmentStatus.cancelled;
 }
 
 enum ServiceType { delivery, pickup, freight, storage, bike }
 
 extension ServiceTypeX on ServiceType {
   String get label => switch (this) {
-        ServiceType.delivery => 'Delivery',
-        ServiceType.pickup => 'Pickup',
-        ServiceType.freight => 'Freight',
-        ServiceType.storage => 'Storage',
-        ServiceType.bike => 'Bike courier',
-      };
+    ServiceType.delivery => 'Delivery',
+    ServiceType.pickup => 'Pickup',
+    ServiceType.freight => 'Freight',
+    ServiceType.storage => 'Storage',
+    ServiceType.bike => 'Bike courier',
+  };
 }
 
 /// One step in the shipment journey.
@@ -93,20 +85,20 @@ class Shipment extends Equatable {
 
   @override
   List<Object?> get props => [
-        id,
-        trackingNumber,
-        serviceType,
-        status,
-        origin,
-        destination,
-        recipientName,
-        recipientPhone,
-        weightKg,
-        price,
-        createdAt,
-        estimatedDelivery,
-        timeline,
-        notes,
-        currentLocation,
-      ];
+    id,
+    trackingNumber,
+    serviceType,
+    status,
+    origin,
+    destination,
+    recipientName,
+    recipientPhone,
+    weightKg,
+    price,
+    createdAt,
+    estimatedDelivery,
+    timeline,
+    notes,
+    currentLocation,
+  ];
 }

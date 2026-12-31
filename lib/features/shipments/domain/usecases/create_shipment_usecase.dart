@@ -7,6 +7,5 @@ class CreateShipmentUseCase {
 
   final ShipmentRepository _repository;
 
-  Future<Shipment> call(CreateShipmentParams params) =>
-      _repository.createShipment(params);
+  Future<Shipment> call(CreateShipmentParams params) => _repository.createShipment(params);
 }

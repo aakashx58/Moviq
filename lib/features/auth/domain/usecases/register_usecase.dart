@@ -12,11 +12,6 @@ class RegisterUseCase {
     required String phone,
     required String password,
   }) {
-    return _repository.register(
-      name: name,
-      email: email,
-      phone: phone,
-      password: password,
-    );
+    return _repository.register(name: name, email: email, phone: phone, password: password);
   }
 }

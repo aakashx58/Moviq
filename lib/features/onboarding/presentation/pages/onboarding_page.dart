@@ -26,9 +26,7 @@ class OnboardingPage extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          Positioned.fill(
-            child: _CargoPattern(color: c.textPrimary),
-          ),
+          Positioned.fill(child: _CargoPattern(color: c.textPrimary)),
           Positioned(
             top: context.h(-150),
             left: context.w(-60),
@@ -61,17 +59,11 @@ class OnboardingPage extends StatelessWidget {
                   constraints: const BoxConstraints(maxWidth: 480),
                   child: Column(
                     children: [
-                      const Row(
-                        children: [
-                          MoviqWordmark(), Spacer(), _LanguagePill(),
-                        ],
-                      ),
+                      const Row(children: [MoviqWordmark(), Spacer(), _LanguagePill()]),
                       SizedBox(height: context.h(36)),
                       const _Entrance(
                         delay: 0,
-                        child: Center(
-                          child: MoviqLogo(size: 216, radius: 50, showGlow: true),
-                        ),
+                        child: Center(child: MoviqLogo(size: 216, radius: 50, showGlow: true)),
                       ),
                       SizedBox(height: context.h(40)),
                       _Entrance(
@@ -145,10 +137,7 @@ class _LanguagePill extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = context.moviq;
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: context.w(12),
-        vertical: context.h(9),
-      ),
+      padding: EdgeInsets.symmetric(horizontal: context.w(12), vertical: context.h(9)),
       decoration: BoxDecoration(
         color: c.surface,
         borderRadius: BorderRadius.circular(100),
@@ -188,18 +177,14 @@ class _Entrance extends StatefulWidget {
   State<_Entrance> createState() => _EntranceState();
 }
 
-class _EntranceState extends State<_Entrance>
-    with SingleTickerProviderStateMixin {
+class _EntranceState extends State<_Entrance> with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
   late final Animation<double> _animation;
 
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 760),
-    );
+    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 760));
     _animation = CurvedAnimation(
       parent: _controller,
       curve: Interval(widget.delay, 1, curve: Curves.easeOutCubic),

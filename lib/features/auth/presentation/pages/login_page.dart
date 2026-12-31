@@ -40,9 +40,9 @@ class _LoginPageState extends State<LoginPage> {
     FocusScope.of(context).unfocus();
     if (!(_formKey.currentState?.validate() ?? false)) return;
     context.read<AuthCubit>().login(
-          email: _emailController.text.trim(),
-          password: _passwordController.text,
-        );
+      email: _emailController.text.trim(),
+      password: _passwordController.text,
+    );
   }
 
   void _fillDemo() {
@@ -107,11 +107,7 @@ class _LoginPageState extends State<LoginPage> {
                   child: TextButton(
                     onPressed: () {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text(
-                            'Password reset link sent to your email.',
-                          ),
-                        ),
+                        const SnackBar(content: Text('Password reset link sent to your email.')),
                       );
                     },
                     child: Text(
@@ -126,11 +122,7 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                 ),
                 SizedBox(height: context.h(8)),
-                BrandButton(
-                  label: 'Log In',
-                  isLoading: isLoading,
-                  onPressed: _submit,
-                ),
+                BrandButton(label: 'Log In', isLoading: isLoading, onPressed: _submit),
                 SizedBox(height: context.h(20)),
                 const SocialAuthButtons(),
                 SizedBox(height: context.h(20)),
@@ -138,9 +130,7 @@ class _LoginPageState extends State<LoginPage> {
                   label: 'Explore as guest',
                   variant: BrandButtonVariant.surface,
                   icon: AppIcons.exploreOutline,
-                  onPressed: isLoading
-                      ? null
-                      : () => context.read<AuthCubit>().continueAsGuest(),
+                  onPressed: isLoading ? null : () => context.read<AuthCubit>().continueAsGuest(),
                 ),
                 SizedBox(height: context.h(20)),
                 _DemoAccountCard(onTap: _fillDemo),

@@ -62,9 +62,7 @@ class BrandButton extends StatelessWidget {
       case BrandButtonVariant.surface:
         background = isDark ? const Color(0xFF1F1F23) : AppColors.surface;
         foreground = isDark ? const Color(0xFFB9B9BF) : AppColors.commonWhite;
-        border = BorderSide(
-          color: isDark ? c.outline : AppColors.commonTransparent,
-        );
+        border = BorderSide(color: isDark ? c.outline : AppColors.commonTransparent);
       case BrandButtonVariant.outline:
         background = AppColors.commonTransparent;
         foreground = c.textPrimary;
@@ -75,9 +73,7 @@ class BrandButton extends StatelessWidget {
         border = BorderSide(color: AppColors.danger.withValues(alpha: 0.28));
     }
 
-    final effectiveOnPressed = (isLoading || onPressed == null)
-        ? null
-        : onPressed;
+    final effectiveOnPressed = (isLoading || onPressed == null) ? null : onPressed;
 
     return SizedBox(
       height: context.h(height),
@@ -103,10 +99,7 @@ class BrandButton extends StatelessWidget {
               SizedBox(
                 width: context.w(18),
                 height: context.h(18),
-                child: CircularProgressIndicator(
-                  strokeWidth: 2.2,
-                  color: foreground,
-                ),
+                child: CircularProgressIndicator(strokeWidth: 2.2, color: foreground),
               )
             else if (icon != null)
               Icon(icon, size: context.sp(19), color: foreground),

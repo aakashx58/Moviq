@@ -16,31 +16,13 @@ import '../constants/route_constants.dart';
 final GoRouter appRouter = GoRouter(
   initialLocation: Routes.onboarding,
   routes: <RouteBase>[
-    GoRoute(
-      path: Routes.onboarding,
-      builder: (context, state) => const OnboardingPage(),
-    ),
+    GoRoute(path: Routes.onboarding, builder: (context, state) => const OnboardingPage()),
     GoRoute(path: Routes.login, builder: (context, state) => const LoginPage()),
-    GoRoute(
-      path: Routes.register,
-      builder: (context, state) => const RegisterPage(),
-    ),
-    GoRoute(
-      path: Routes.shell,
-      builder: (context, state) => const MainShellPage(),
-    ),
-    GoRoute(
-      path: Routes.profile,
-      builder: (context, state) => const ProfilePage(),
-    ),
-    GoRoute(
-      path: Routes.notifications,
-      builder: (context, state) => const NotificationsPage(),
-    ),
-    GoRoute(
-      path: Routes.services,
-      builder: (context, state) => const ServicesPage(),
-    ),
+    GoRoute(path: Routes.register, builder: (context, state) => const RegisterPage()),
+    GoRoute(path: Routes.shell, builder: (context, state) => const MainShellPage()),
+    GoRoute(path: Routes.profile, builder: (context, state) => const ProfilePage()),
+    GoRoute(path: Routes.notifications, builder: (context, state) => const NotificationsPage()),
+    GoRoute(path: Routes.services, builder: (context, state) => const ServicesPage()),
     GoRoute(
       path: Routes.createShipment,
       builder: (context, state) {
@@ -51,9 +33,7 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: '${Routes.shipmentDetail}/:shipmentId',
       builder: (context, state) {
-        return ShipmentDetailPage(
-          shipmentId: state.pathParameters['shipmentId']!,
-        );
+        return ShipmentDetailPage(shipmentId: state.pathParameters['shipmentId']!);
       },
     ),
   ],

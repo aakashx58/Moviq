@@ -12,12 +12,12 @@ class AuthUser extends Equatable {
   });
 
   const AuthUser.guest()
-      : id = 'guest',
-        name = 'Guest',
-        email = '',
-        phone = '',
-        location = 'Lagos, Nigeria',
-        isGuest = true;
+    : id = 'guest',
+      name = 'Guest',
+      email = '',
+      phone = '',
+      location = 'Lagos, Nigeria',
+      isGuest = true;
 
   final String id;
   final String name;
@@ -27,15 +27,10 @@ class AuthUser extends Equatable {
   final bool isGuest;
 
   String get initials {
-    final parts = name
-        .trim()
-        .split(RegExp(r'\s+'))
-        .where((part) => part.isNotEmpty)
-        .toList();
+    final parts = name.trim().split(RegExp(r'\s+')).where((part) => part.isNotEmpty).toList();
     if (parts.isEmpty) return 'M';
     if (parts.length == 1) return parts.first.substring(0, 1).toUpperCase();
-    return (parts.first.substring(0, 1) + parts[1].substring(0, 1))
-        .toUpperCase();
+    return (parts.first.substring(0, 1) + parts[1].substring(0, 1)).toUpperCase();
   }
 
   @override

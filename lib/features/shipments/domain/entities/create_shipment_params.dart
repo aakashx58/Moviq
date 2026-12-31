@@ -24,12 +24,12 @@ class CreateShipmentParams extends Equatable {
 
   @override
   List<Object?> get props => [
-        serviceType,
-        origin,
-        destination,
-        recipientName,
-        recipientPhone,
-        weightKg,
-        notes,
-      ];
+    serviceType,
+    origin,
+    destination,
+    recipientName,
+    recipientPhone,
+    weightKg,
+    notes,
+  ];
 }
