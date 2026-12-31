@@ -229,10 +229,8 @@ class MoviqColors extends ThemeExtension<MoviqColors> {
       // Card
       cardSurface: cardSurface ?? this.cardSurface,
       // Button
-      primaryButtonForeground:
-          primaryButtonForeground ?? this.primaryButtonForeground,
-      secondaryButtonForeground:
-          secondaryButtonForeground ?? this.secondaryButtonForeground,
+      primaryButtonForeground: primaryButtonForeground ?? this.primaryButtonForeground,
+      secondaryButtonForeground: secondaryButtonForeground ?? this.secondaryButtonForeground,
       dangerButtonForeground: dangerButtonForeground ?? this.dangerButtonForeground,
     );
   }
@@ -271,17 +269,12 @@ class MoviqColors extends ThemeExtension<MoviqColors> {
         other.secondaryButtonForeground,
         t,
       )!,
-      dangerButtonForeground: Color.lerp(
-        dangerButtonForeground,
-        other.dangerButtonForeground,
-        t,
-      )!,
+      dangerButtonForeground: Color.lerp(dangerButtonForeground, other.dangerButtonForeground, t)!,
     );
   }
 }
 
 extension MoviqThemeX on BuildContext {
   /// Semantic Moviq color tokens for the active theme.
-  MoviqColors get moviq =>
-      Theme.of(this).extension<MoviqColors>() ?? MoviqColors.dark;
+  MoviqColors get moviq => Theme.of(this).extension<MoviqColors>() ?? MoviqColors.dark;
 }

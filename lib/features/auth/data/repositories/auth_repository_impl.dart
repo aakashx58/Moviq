@@ -9,19 +9,14 @@ class AuthRepositoryImpl implements AuthRepository {
   final AuthLocalDataSource _local;
 
   @override
-  Future<AuthUser> login({
-    required String email,
-    required String password,
-  }) async {
+  Future<AuthUser> login({required String email, required String password}) async {
     try {
       final data = await _local.login(email: email, password: password);
       return _toEntity(data);
     } on Failure {
       rethrow;
     } catch (_) {
-      throw const AuthFailure(
-        'Could not sign you in right now. Please try again.',
-      );
+      throw const AuthFailure('Could not sign you in right now. Please try again.');
     }
   }
 
@@ -43,9 +38,7 @@ class AuthRepositoryImpl implements AuthRepository {
     } on Failure {
       rethrow;
     } catch (_) {
-      throw const AuthFailure(
-        'Could not create your account right now. Please try again.',
-      );
+      throw const AuthFailure('Could not create your account right now. Please try again.');
     }
   }
 

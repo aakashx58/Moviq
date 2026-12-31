@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/route_constants.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/responsive.dart';
 import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/app_text_field.dart';
@@ -40,16 +39,15 @@ class _RegisterPageState extends State<RegisterPage> {
     FocusScope.of(context).unfocus();
     if (!(_formKey.currentState?.validate() ?? false)) return;
     context.read<AuthCubit>().register(
-          name: _nameController.text.trim(),
-          email: _emailController.text.trim(),
-          phone: _phoneController.text.trim(),
-          password: _passwordController.text,
-        );
+      name: _nameController.text.trim(),
+      email: _emailController.text.trim(),
+      phone: _phoneController.text.trim(),
+      password: _passwordController.text,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-
     return BlocConsumer<AuthCubit, AuthState>(
       listener: (context, state) {
         if (state is AuthAuthenticated) {
@@ -84,8 +82,7 @@ class _RegisterPageState extends State<RegisterPage> {
                   prefixIcon: AppIcons.person,
                   textCapitalization: TextCapitalization.words,
                   textInputAction: TextInputAction.next,
-                  validator: (value) =>
-                      Validators.required(value, field: 'Full name'),
+                  validator: (value) => Validators.required(value, field: 'Full name'),
                 ),
                 SizedBox(height: context.h(16)),
                 AppTextField(
@@ -120,11 +117,7 @@ class _RegisterPageState extends State<RegisterPage> {
                   onFieldSubmitted: (_) => _submit(),
                 ),
                 SizedBox(height: context.h(24)),
-                BrandButton(
-                  label: 'Create Account',
-                  isLoading: isLoading,
-                  onPressed: _submit,
-                ),
+                BrandButton(label: 'Create Account', isLoading: isLoading, onPressed: _submit),
               ],
             ),
           ),

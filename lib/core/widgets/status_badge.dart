@@ -5,12 +5,7 @@ import '../theme/app_theme.dart';
 
 /// Small pill showing a colored dot + label (shipment status, tags, etc.).
 class StatusBadge extends StatelessWidget {
-  const StatusBadge({
-    super.key,
-    required this.label,
-    required this.color,
-    this.icon,
-  });
+  const StatusBadge({super.key, required this.label, required this.color, this.icon});
 
   final String label;
   final Color color;

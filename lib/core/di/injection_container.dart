@@ -32,9 +32,7 @@ Future<void> configureDependencies() async {
 
   // ------------------------------------------------------------------ Auth
   sl.registerLazySingleton<AuthLocalDataSource>(AuthLocalDataSourceImpl.new);
-  sl.registerLazySingleton<AuthRepository>(
-    () => AuthRepositoryImpl(sl<AuthLocalDataSource>()),
-  );
+  sl.registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(sl<AuthLocalDataSource>()));
   sl.registerFactory(() => LoginUseCase(sl<AuthRepository>()));
   sl.registerFactory(() => RegisterUseCase(sl<AuthRepository>()));
   sl.registerFactory(() => LogoutUseCase(sl<AuthRepository>()));
@@ -49,9 +47,7 @@ Future<void> configureDependencies() async {
   );
 
   // ------------------------------------------------------------- Shipments
-  sl.registerLazySingleton<ShipmentRemoteDataSource>(
-    ShipmentRemoteDataSourceImpl.new,
-  );
+  sl.registerLazySingleton<ShipmentRemoteDataSource>(ShipmentRemoteDataSourceImpl.new);
   sl.registerLazySingleton<ShipmentRepository>(
     () => ShipmentRepositoryImpl(sl<ShipmentRemoteDataSource>()),
   );

@@ -10,12 +10,8 @@ import 'auth_state.dart';
 
 /// Owns the authentication session for the whole app.
 class AuthCubit extends Cubit<AuthState> {
-  AuthCubit(
-    this._login,
-    this._register,
-    this._logout,
-    this._currentUser,
-  ) : super(const AuthInitial());
+  AuthCubit(this._login, this._register, this._logout, this._currentUser)
+    : super(const AuthInitial());
 
   final LoginUseCase _login;
   final RegisterUseCase _register;
@@ -27,10 +23,7 @@ class AuthCubit extends Cubit<AuthState> {
     return current is AuthAuthenticated ? current.user : null;
   }
 
-  Future<void> login({
-    required String email,
-    required String password,
-  }) async {
+  Future<void> login({required String email, required String password}) async {
     if (state is AuthLoading) return;
     emit(const AuthLoading());
     try {
@@ -39,9 +32,7 @@ class AuthCubit extends Cubit<AuthState> {
     } on Failure catch (failure) {
       emit(AuthError(failure.message));
     } catch (_) {
-      emit(
-        const AuthError('Could not sign you in right now. Please try again.'),
-      );
+      emit(const AuthError('Could not sign you in right now. Please try again.'));
     }
   }
 
@@ -54,21 +45,12 @@ class AuthCubit extends Cubit<AuthState> {
     if (state is AuthLoading) return;
     emit(const AuthLoading());
     try {
-      final user = await _register(
-        name: name,
-        email: email,
-        phone: phone,
-        password: password,
-      );
+      final user = await _register(name: name, email: email, phone: phone, password: password);
       emit(AuthAuthenticated(user));
     } on Failure catch (failure) {
       emit(AuthError(failure.message));
     } catch (_) {
-      emit(
-        const AuthError(
-          'Could not create your account right now. Please try again.',
-        ),
-      );
+      emit(const AuthError('Could not create your account right now. Please try again.'));
     }
   }
 
@@ -78,9 +60,7 @@ class AuthCubit extends Cubit<AuthState> {
 
   Future<void> restoreSession() async {
     final user = await _currentUser();
-    emit(
-      user == null ? const AuthUnauthenticated() : AuthAuthenticated(user),
-    );
+    emit(user == null ? const AuthUnauthenticated() : AuthAuthenticated(user));
   }
 
   Future<void> logout() async {

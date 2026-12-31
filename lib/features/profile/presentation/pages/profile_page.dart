@@ -47,15 +47,8 @@ class _ProfilePageState extends State<ProfilePage> {
         return AlertDialog(
           backgroundColor: c.surfaceElevated,
           surfaceTintColor: AppColors.commonTransparent,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(context.sp(24)),
-          ),
-          titlePadding: EdgeInsets.fromLTRB(
-            context.w(22),
-            context.h(22),
-            context.w(22),
-            0,
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.sp(24))),
+          titlePadding: EdgeInsets.fromLTRB(context.w(22), context.h(22), context.w(22), 0),
           contentPadding: EdgeInsets.fromLTRB(
             context.w(22),
             context.h(10),
@@ -130,16 +123,12 @@ class _ProfilePageState extends State<ProfilePage> {
       builder: (sheetContext) {
         final c = sheetContext.moviq;
         return Padding(
-          padding: EdgeInsets.only(
-            bottom: MediaQuery.viewInsetsOf(sheetContext).bottom,
-          ),
+          padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(sheetContext).bottom),
           child: Container(
             width: double.infinity,
             decoration: BoxDecoration(
               color: c.surfaceElevated,
-              borderRadius: BorderRadius.vertical(
-                top: Radius.circular(context.sp(28)),
-              ),
+              borderRadius: BorderRadius.vertical(top: Radius.circular(context.sp(28))),
               border: Border.all(color: c.outline),
             ),
             child: SafeArea(
@@ -173,16 +162,12 @@ class _ProfilePageState extends State<ProfilePage> {
           SizedBox(height: context.h(14)),
           if (user.isGuest)
             const _SheetBody(
-              text:
-                  'You are exploring Moviq as a guest. Sign in to manage your personal details and sync your shipments.',
+              text: 'You are exploring Moviq as a guest. Sign in to manage your personal details and sync your shipments.',
             )
           else ...[
             _InfoRow(label: 'Name', value: user.name),
             _InfoRow(label: 'Email', value: user.email),
-            _InfoRow(
-              label: 'Phone',
-              value: user.phone.isEmpty ? 'Not provided' : user.phone,
-            ),
+            _InfoRow(label: 'Phone', value: user.phone.isEmpty ? 'Not provided' : user.phone),
             _InfoRow(label: 'Location', value: user.location, isLast: true),
           ],
           SizedBox(height: context.h(18)),
@@ -217,10 +202,7 @@ class _ProfilePageState extends State<ProfilePage> {
           ),
           SizedBox(height: context.h(16)),
           Container(
-            padding: EdgeInsets.symmetric(
-              horizontal: context.w(14),
-              vertical: context.h(13),
-            ),
+            padding: EdgeInsets.symmetric(horizontal: context.w(14), vertical: context.h(13)),
             decoration: BoxDecoration(
               color: c.surface,
               borderRadius: BorderRadius.circular(context.sp(16)),
@@ -269,10 +251,7 @@ class _ProfilePageState extends State<ProfilePage> {
           SizedBox(height: context.h(22)),
           const MoviqLogo(size: 76, radius: 22, showGlow: true),
           SizedBox(height: context.h(16)),
-          Text(
-            AppConstants.appName,
-            style: Theme.of(context).textTheme.headlineMedium,
-          ),
+          Text(AppConstants.appName, style: Theme.of(context).textTheme.headlineMedium),
           SizedBox(height: context.h(6)),
           Text(
             AppConstants.tagline,
@@ -320,9 +299,7 @@ class _ProfilePageState extends State<ProfilePage> {
       appBar: const MoviqAppBar(title: 'Profile'),
       body: BlocBuilder<AuthCubit, AuthState>(
         builder: (context, authState) {
-          final user = authState is AuthAuthenticated
-              ? authState.user
-              : const AuthUser.guest();
+          final user = authState is AuthAuthenticated ? authState.user : const AuthUser.guest();
 
           return SingleChildScrollView(
             padding: EdgeInsets.fromLTRB(context.w(20), context.h(4), context.w(20), context.h(32)),
@@ -338,24 +315,15 @@ class _ProfilePageState extends State<ProfilePage> {
                       builder: (context, state) => Row(
                         children: [
                           Expanded(
-                            child: _StatCard(
-                              label: 'Total',
-                              value: '${state.totalCount}',
-                            ),
+                            child: _StatCard(label: 'Total', value: '${state.totalCount}'),
                           ),
                           SizedBox(width: context.w(10)),
                           Expanded(
-                            child: _StatCard(
-                              label: 'Active',
-                              value: '${state.activeCount}',
-                            ),
+                            child: _StatCard(label: 'Active', value: '${state.activeCount}'),
                           ),
                           SizedBox(width: context.w(10)),
                           Expanded(
-                            child: _StatCard(
-                              label: 'Delivered',
-                              value: '${state.deliveredCount}',
-                            ),
+                            child: _StatCard(label: 'Delivered', value: '${state.deliveredCount}'),
                           ),
                         ],
                       ),
@@ -383,8 +351,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                   ? 'Moviq signature dark theme'
                                   : 'Light theme enabled',
                               value: isDark,
-                              onChanged: (_) =>
-                                  context.read<ThemeCubit>().toggle(),
+                              onChanged: (_) => context.read<ThemeCubit>().toggle(),
                             );
                           },
                         ),
@@ -393,8 +360,7 @@ class _ProfilePageState extends State<ProfilePage> {
                           title: 'Notifications',
                           subtitle: 'Shipment updates and rider messages',
                           value: _notificationsEnabled,
-                          onChanged: (value) =>
-                              setState(() => _notificationsEnabled = value),
+                          onChanged: (value) => setState(() => _notificationsEnabled = value),
                         ),
                         _ActionRow(
                           icon: AppIcons.person,
@@ -470,10 +436,7 @@ class _ProfileHeader extends StatelessWidget {
             decoration: BoxDecoration(
               color: c.brandSoft,
               shape: BoxShape.circle,
-              border: Border.all(
-                color: c.brand.withValues(alpha: 0.4),
-                width: 1.5,
-              ),
+              border: Border.all(color: c.brand.withValues(alpha: 0.4), width: 1.5),
             ),
             child: Text(
               user.initials,
@@ -504,9 +467,7 @@ class _ProfileHeader extends StatelessWidget {
                 ),
                 SizedBox(height: context.h(4)),
                 Text(
-                  user.isGuest
-                      ? 'Explore Moviq without an account'
-                      : user.email,
+                  user.isGuest ? 'Explore Moviq without an account' : user.email,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -685,11 +646,7 @@ class _ToggleRow extends StatelessWidget {
                 ),
               ),
               SizedBox(width: context.w(6)),
-              CupertinoSwitch(
-                value: value,
-                onChanged: onChanged,
-                thumbColor: c.toggleActive,
-              ),
+              CupertinoSwitch(value: value, onChanged: onChanged, thumbColor: c.toggleActive),
             ],
           ),
         ),
@@ -721,7 +678,12 @@ class _ActionRow extends StatelessWidget {
         InkWell(
           onTap: onTap,
           child: Padding(
-            padding: EdgeInsets.fromLTRB(context.w(16), context.h(14), context.w(14), context.h(14)),
+            padding: EdgeInsets.fromLTRB(
+              context.w(16),
+              context.h(14),
+              context.w(14),
+              context.h(14),
+            ),
             child: Row(
               children: [
                 _RowIcon(icon: icon),
@@ -742,14 +704,7 @@ class _ActionRow extends StatelessWidget {
             ),
           ),
         ),
-        if (!isLast)
-          Divider(
-            height: 1,
-            thickness: 1,
-            color: c.outline,
-            indent: 16,
-            endIndent: 16,
-          ),
+        if (!isLast) Divider(height: 1, thickness: 1, color: c.outline, indent: 16, endIndent: 16),
       ],
     );
   }
@@ -812,11 +767,7 @@ class _SheetBody extends StatelessWidget {
 }
 
 class _InfoRow extends StatelessWidget {
-  const _InfoRow({
-    required this.label,
-    required this.value,
-    this.isLast = false,
-  });
+  const _InfoRow({required this.label, required this.value, this.isLast = false});
 
   final String label;
   final String value;
@@ -829,9 +780,7 @@ class _InfoRow extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(vertical: context.h(13)),
       decoration: BoxDecoration(
-        border: isLast
-            ? null
-            : Border(bottom: BorderSide(color: c.outline)),
+        border: isLast ? null : Border(bottom: BorderSide(color: c.outline)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,

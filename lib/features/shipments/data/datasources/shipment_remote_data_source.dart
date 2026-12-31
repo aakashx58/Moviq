@@ -29,18 +29,12 @@ class ShipmentRemoteDataSourceImpl implements ShipmentRemoteDataSource {
   Future<List<Map<String, dynamic>>> fetchShipments() async {
     await Future<void>.delayed(_latency);
     final list = _shipments.values.map(_copy).toList()
-      ..sort(
-        (a, b) => (b['createdAt'] as String).compareTo(
-          a['createdAt'] as String,
-        ),
-      );
+      ..sort((a, b) => (b['createdAt'] as String).compareTo(a['createdAt'] as String));
     return list;
   }
 
   @override
-  Future<Map<String, dynamic>> createShipment(
-    Map<String, dynamic> payload,
-  ) async {
+  Future<Map<String, dynamic>> createShipment(Map<String, dynamic> payload) async {
     await Future<void>.delayed(_latency);
     final now = DateTime.now();
     final id = 'mvq-${++_sequence}-${now.microsecondsSinceEpoch}';
@@ -65,11 +59,7 @@ class ShipmentRemoteDataSourceImpl implements ShipmentRemoteDataSource {
       'currentLocation': origin,
       'notes': payload['notes'] ?? '',
       'timeline': [
-        _event(
-          'Order placed',
-          'We received your request',
-          now,
-        ),
+        _event('Order placed', 'We received your request', now),
         _event(
           'Picked up',
           'A courier collects the package',
@@ -88,12 +78,7 @@ class ShipmentRemoteDataSourceImpl implements ShipmentRemoteDataSource {
           eta.subtract(const Duration(hours: 2)),
           done: false,
         ),
-        _event(
-          'Delivered',
-          'Package handed to the recipient',
-          eta,
-          done: false,
-        ),
+        _event('Delivered', 'Package handed to the recipient', eta, done: false),
       ],
     };
 
@@ -115,17 +100,12 @@ class ShipmentRemoteDataSourceImpl implements ShipmentRemoteDataSource {
     shipment['status'] = 'cancelled';
 
     // Drop pending steps and append the cancellation event.
-    final timeline = (shipment['timeline'] as List)
-        .map((event) => Map<String, dynamic>.from(event as Map))
-        .where((event) => event['done'] == true)
-        .toList()
-      ..add(
-        _event(
-          'Cancelled',
-          'This shipment was cancelled',
-          DateTime.now(),
-        ),
-      );
+    final timeline =
+        (shipment['timeline'] as List)
+            .map((event) => Map<String, dynamic>.from(event as Map))
+            .where((event) => event['done'] == true)
+            .toList()
+          ..add(_event('Cancelled', 'This shipment was cancelled', DateTime.now()));
 
     shipment['timeline'] = timeline;
     return _copy(shipment);
@@ -198,11 +178,7 @@ class ShipmentRemoteDataSourceImpl implements ShipmentRemoteDataSource {
       eta: now.add(const Duration(hours: 2)),
       currentLocation: 'Lekki Toll Gate, Lagos',
       timeline: [
-        _event(
-          'Order placed',
-          'We received your request',
-          now.subtract(const Duration(hours: 7)),
-        ),
+        _event('Order placed', 'We received your request', now.subtract(const Duration(hours: 7))),
         _event(
           'Picked up',
           'Courier collected the package in Yaba',
@@ -243,11 +219,7 @@ class ShipmentRemoteDataSourceImpl implements ShipmentRemoteDataSource {
       currentLocation: 'Victoria Island, Lagos',
       notes: 'Fragile — handle with care.',
       timeline: [
-        _event(
-          'Order placed',
-          'We received your request',
-          now.subtract(const Duration(hours: 4)),
-        ),
+        _event('Order placed', 'We received your request', now.subtract(const Duration(hours: 4))),
         _event(
           'Picked up',
           'Courier is on the way to the hub',
@@ -289,11 +261,7 @@ class ShipmentRemoteDataSourceImpl implements ShipmentRemoteDataSource {
       eta: now.subtract(const Duration(days: 2)),
       currentLocation: 'Bodija, Ibadan',
       timeline: [
-        _event(
-          'Order placed',
-          'We received your request',
-          now.subtract(const Duration(days: 4)),
-        ),
+        _event('Order placed', 'We received your request', now.subtract(const Duration(days: 4))),
         _event(
           'Picked up',
           'Courier collected the package in Surulere',
@@ -309,11 +277,7 @@ class ShipmentRemoteDataSourceImpl implements ShipmentRemoteDataSource {
           'Courier is heading to Bodija',
           now.subtract(const Duration(days: 2, hours: 2)),
         ),
-        _event(
-          'Delivered',
-          'Signed for by Tunde Bakare',
-          now.subtract(const Duration(days: 2)),
-        ),
+        _event('Delivered', 'Signed for by Tunde Bakare', now.subtract(const Duration(days: 2))),
       ],
     );
 
@@ -390,11 +354,7 @@ class ShipmentRemoteDataSourceImpl implements ShipmentRemoteDataSource {
           'Courier collected the package in Gbagada',
           now.subtract(const Duration(days: 2, minutes: 30)),
         ),
-        _event(
-          'Cancelled',
-          'Cancelled by the customer',
-          now.subtract(const Duration(days: 2)),
-        ),
+        _event('Cancelled', 'Cancelled by the customer', now.subtract(const Duration(days: 2))),
       ],
     );
   }
@@ -435,12 +395,7 @@ class ShipmentRemoteDataSourceImpl implements ShipmentRemoteDataSource {
     };
   }
 
-  Map<String, dynamic> _event(
-    String title,
-    String description,
-    DateTime time, {
-    bool done = true,
-  }) {
+  Map<String, dynamic> _event(String title, String description, DateTime time, {bool done = true}) {
     return {
       'title': title,
       'description': description,
@@ -458,24 +413,20 @@ class ShipmentRemoteDataSourceImpl implements ShipmentRemoteDataSource {
     };
   }
 
-  bool _isActive(String status) =>
-      status != 'delivered' && status != 'cancelled';
+  bool _isActive(String status) => status != 'delivered' && status != 'cancelled';
 
   Duration _etaFor(String serviceType) => switch (serviceType) {
-        'bike' => const Duration(hours: 3),
-        'pickup' => const Duration(hours: 8),
-        'freight' => const Duration(days: 3),
-        'storage' => const Duration(days: 14),
-        _ => const Duration(days: 1),
-      };
+    'bike' => const Duration(hours: 3),
+    'pickup' => const Duration(hours: 8),
+    'freight' => const Duration(days: 3),
+    'storage' => const Duration(days: 14),
+    _ => const Duration(days: 1),
+  };
 
   String _nextTrackingNumber() {
     const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     final random = Random(_sequence + DateTime.now().millisecond);
-    final code = List.generate(
-      6,
-      (_) => alphabet[random.nextInt(alphabet.length)],
-    ).join();
+    final code = List.generate(6, (_) => alphabet[random.nextInt(alphabet.length)]).join();
     return 'MVQ-$code';
   }
 }

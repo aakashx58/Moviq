@@ -6,11 +6,11 @@ enum ShipmentsFilter { all, active, delivered, cancelled }
 
 extension ShipmentsFilterX on ShipmentsFilter {
   String get label => switch (this) {
-        ShipmentsFilter.all => 'All',
-        ShipmentsFilter.active => 'Active',
-        ShipmentsFilter.delivered => 'Delivered',
-        ShipmentsFilter.cancelled => 'Cancelled',
-      };
+    ShipmentsFilter.all => 'All',
+    ShipmentsFilter.active => 'Active',
+    ShipmentsFilter.delivered => 'Delivered',
+    ShipmentsFilter.cancelled => 'Cancelled',
+  };
 }
 
 class ShipmentState extends Equatable {
@@ -30,15 +30,12 @@ class ShipmentState extends Equatable {
   final String query;
   final String? errorMessage;
 
-  List<Shipment> get activeShipments =>
-      shipments.where((shipment) => shipment.isActive).toList();
+  List<Shipment> get activeShipments => shipments.where((shipment) => shipment.isActive).toList();
 
-  int get activeCount =>
-      shipments.where((shipment) => shipment.isActive).length;
+  int get activeCount => shipments.where((shipment) => shipment.isActive).length;
 
-  int get deliveredCount => shipments
-      .where((shipment) => shipment.status == ShipmentStatus.delivered)
-      .length;
+  int get deliveredCount =>
+      shipments.where((shipment) => shipment.status == ShipmentStatus.delivered).length;
 
   int get totalCount => shipments.length;
 
@@ -49,10 +46,8 @@ class ShipmentState extends Equatable {
       final matchesFilter = switch (filter) {
         ShipmentsFilter.all => true,
         ShipmentsFilter.active => shipment.isActive,
-        ShipmentsFilter.delivered =>
-          shipment.status == ShipmentStatus.delivered,
-        ShipmentsFilter.cancelled =>
-          shipment.status == ShipmentStatus.cancelled,
+        ShipmentsFilter.delivered => shipment.status == ShipmentStatus.delivered,
+        ShipmentsFilter.cancelled => shipment.status == ShipmentStatus.cancelled,
       };
       if (!matchesFilter) return false;
       if (q.isEmpty) return true;
@@ -83,12 +78,5 @@ class ShipmentState extends Equatable {
   }
 
   @override
-  List<Object?> get props => [
-        isLoading,
-        isSubmitting,
-        shipments,
-        filter,
-        query,
-        errorMessage,
-      ];
+  List<Object?> get props => [isLoading, isSubmitting, shipments, filter, query, errorMessage];
 }

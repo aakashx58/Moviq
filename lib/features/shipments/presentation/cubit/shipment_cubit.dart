@@ -10,11 +10,8 @@ import 'shipment_state.dart';
 
 /// App-wide shipments state: list, filter, search, create and cancel.
 class ShipmentCubit extends Cubit<ShipmentState> {
-  ShipmentCubit(
-    this._getShipments,
-    this._createShipment,
-    this._cancelShipment,
-  ) : super(const ShipmentState());
+  ShipmentCubit(this._getShipments, this._createShipment, this._cancelShipment)
+    : super(const ShipmentState());
 
   final GetShipmentsUseCase _getShipments;
   final CreateShipmentUseCase _createShipment;
@@ -36,13 +33,7 @@ class ShipmentCubit extends Cubit<ShipmentState> {
     try {
       final shipments = await _getShipments();
       _hasLoadedOnce = true;
-      emit(
-        state.copyWith(
-          isLoading: false,
-          shipments: shipments,
-          clearError: true,
-        ),
-      );
+      emit(state.copyWith(isLoading: false, shipments: shipments, clearError: true));
     } on Failure catch (failure) {
       emit(state.copyWith(isLoading: false, errorMessage: failure.message));
     } catch (_) {
@@ -100,16 +91,9 @@ class ShipmentCubit extends Cubit<ShipmentState> {
     try {
       final updated = await _cancelShipment(id);
       final updatedList = [
-        for (final shipment in state.shipments)
-          shipment.id == id ? updated : shipment,
+        for (final shipment in state.shipments) shipment.id == id ? updated : shipment,
       ];
-      emit(
-        state.copyWith(
-          isSubmitting: false,
-          shipments: updatedList,
-          clearError: true,
-        ),
-      );
+      emit(state.copyWith(isSubmitting: false, shipments: updatedList, clearError: true));
       return true;
     } on Failure catch (failure) {
       emit(state.copyWith(isSubmitting: false, errorMessage: failure.message));

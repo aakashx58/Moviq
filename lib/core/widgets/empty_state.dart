@@ -62,10 +62,7 @@ class EmptyState extends StatelessWidget {
                 color: c.textSecondary,
               ),
             ),
-            if (action != null) ...[
-              SizedBox(height: context.h(20)),
-              action!,
-            ],
+            if (action != null) ...[SizedBox(height: context.h(20)), action!],
           ],
         ),
       ),

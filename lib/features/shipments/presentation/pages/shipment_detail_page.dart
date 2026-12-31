@@ -53,10 +53,7 @@ class ShipmentDetailPage extends StatelessWidget {
             );
           }
 
-          return _DetailView(
-            shipment: shipment,
-            isSubmitting: state.isSubmitting,
-          );
+          return _DetailView(shipment: shipment, isSubmitting: state.isSubmitting);
         },
       ),
     );
@@ -80,15 +77,8 @@ class _DetailView extends StatelessWidget {
         return AlertDialog(
           backgroundColor: c.surfaceElevated,
           surfaceTintColor: AppColors.commonTransparent,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(context.sp(24)),
-          ),
-          titlePadding: EdgeInsets.fromLTRB(
-            context.w(22),
-            context.h(22),
-            context.w(22),
-            0,
-          ),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.sp(24))),
+          titlePadding: EdgeInsets.fromLTRB(context.w(22), context.h(22), context.w(22), 0),
           contentPadding: EdgeInsets.fromLTRB(
             context.w(22),
             context.h(10),
@@ -155,8 +145,7 @@ class _DetailView extends StatelessWidget {
         content: Text(
           ok
               ? 'Shipment ${shipment.trackingNumber} cancelled.'
-              : cubit.state.errorMessage ??
-                    'Could not cancel the shipment. Please try again.',
+              : cubit.state.errorMessage ?? 'Could not cancel the shipment. Please try again.',
         ),
       ),
     );
@@ -169,12 +158,7 @@ class _DetailView extends StatelessWidget {
     final statusTint = statusColor(shipment.status);
 
     return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(
-        context.w(20),
-        context.h(4),
-        context.w(20),
-        context.h(32),
-      ),
+      padding: EdgeInsets.fromLTRB(context.w(20), context.h(4), context.w(20), context.h(32)),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 560),
@@ -249,10 +233,7 @@ class _DetailView extends StatelessWidget {
                     SizedBox(height: context.h(16)),
                     Row(
                       children: [
-                        StatusBadge(
-                          label: shipment.status.label,
-                          color: statusTint,
-                        ),
+                        StatusBadge(label: shipment.status.label, color: statusTint),
                         const Spacer(),
                         Text(
                           'Updated ${Formatters.relative(shipment.timeline.isEmpty ? shipment.createdAt : shipment.timeline.last.time)}',
@@ -305,12 +286,10 @@ class _DetailView extends StatelessWidget {
                     _RoutePoint(
                       label: 'Drop-off',
                       location: shipment.destination,
-                      subtitle:
-                          '${shipment.recipientName} · ${shipment.recipientPhone}',
+                      subtitle: '${shipment.recipientName} · ${shipment.recipientPhone}',
                       dotColor: AppColors.green,
                     ),
-                    if (shipment.currentLocation.isNotEmpty &&
-                        shipment.isActive) ...[
+                    if (shipment.currentLocation.isNotEmpty && shipment.isActive) ...[
                       SizedBox(height: context.h(16)),
                       Container(
                         padding: EdgeInsets.symmetric(
@@ -323,11 +302,7 @@ class _DetailView extends StatelessWidget {
                         ),
                         child: Row(
                           children: [
-                            Icon(
-                              AppIcons.nearMe,
-                              size: context.sp(15),
-                              color: c.brand,
-                            ),
+                            Icon(AppIcons.nearMe, size: context.sp(15), color: c.brand),
                             SizedBox(width: context.w(8)),
                             Expanded(
                               child: Text(
@@ -439,9 +414,7 @@ class _DetailView extends StatelessWidget {
                   variant: BrandButtonVariant.danger,
                   icon: AppIcons.close,
                   isLoading: isSubmitting,
-                  onPressed: isSubmitting
-                      ? null
-                      : () => _cancelShipment(context),
+                  onPressed: isSubmitting ? null : () => _cancelShipment(context),
                 ),
             ],
           ),
@@ -551,11 +524,7 @@ class _RoutePoint extends StatelessWidget {
 }
 
 class _InfoTile extends StatelessWidget {
-  const _InfoTile({
-    required this.label,
-    required this.value,
-    required this.icon,
-  });
+  const _InfoTile({required this.label, required this.value, required this.icon});
 
   final String label;
   final String value;

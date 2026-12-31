@@ -18,9 +18,7 @@ class LocationService {
     // Test if location services are enabled.
     serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
-      throw Exception(
-        'Location services are disabled. Please enable location services.',
-      );
+      throw Exception('Location services are disabled. Please enable location services.');
     }
 
     permission = await Geolocator.checkPermission();
@@ -38,15 +36,12 @@ class LocationService {
       );
     }
 
-    return await Geolocator.getCurrentPosition(
-      desiredAccuracy: LocationAccuracy.high,
-    );
+    return await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
   }
 
   /// Checks whether location permission has already been granted.
   Future<bool> hasPermission() async {
     final permission = await Geolocator.checkPermission();
-    return permission == LocationPermission.whileInUse ||
-        permission == LocationPermission.always;
+    return permission == LocationPermission.whileInUse || permission == LocationPermission.always;
   }
 }

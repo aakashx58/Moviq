@@ -59,22 +59,22 @@ class ShipmentModel {
   final String currentLocation;
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'trackingNumber': trackingNumber,
-        'serviceType': serviceType,
-        'status': status,
-        'origin': origin,
-        'destination': destination,
-        'recipientName': recipientName,
-        'recipientPhone': recipientPhone,
-        'weightKg': weightKg,
-        'price': price,
-        'createdAt': createdAt.toIso8601String(),
-        'estimatedDelivery': estimatedDelivery.toIso8601String(),
-        'timeline': timeline,
-        'notes': notes,
-        'currentLocation': currentLocation,
-      };
+    'id': id,
+    'trackingNumber': trackingNumber,
+    'serviceType': serviceType,
+    'status': status,
+    'origin': origin,
+    'destination': destination,
+    'recipientName': recipientName,
+    'recipientPhone': recipientPhone,
+    'weightKg': weightKg,
+    'price': price,
+    'createdAt': createdAt.toIso8601String(),
+    'estimatedDelivery': estimatedDelivery.toIso8601String(),
+    'timeline': timeline,
+    'notes': notes,
+    'currentLocation': currentLocation,
+  };
 
   Shipment toEntity() {
     return Shipment(

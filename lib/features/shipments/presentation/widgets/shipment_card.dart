@@ -81,20 +81,13 @@ class ShipmentCard extends StatelessWidget {
                     ),
                   ),
                   SizedBox(width: context.w(8)),
-                  StatusBadge(
-                    label: shipment.status.label,
-                    color: statusColor(shipment.status),
-                  ),
+                  StatusBadge(label: shipment.status.label, color: statusColor(shipment.status)),
                 ],
               ),
               SizedBox(height: context.h(14)),
               Row(
                 children: [
-                  Icon(
-                    AppIcons.route,
-                    size: context.sp(16),
-                    color: c.textMuted,
-                  ),
+                  Icon(AppIcons.route, size: context.sp(16), color: c.textMuted),
                   SizedBox(width: context.w(8)),
                   Expanded(
                     child: Text(

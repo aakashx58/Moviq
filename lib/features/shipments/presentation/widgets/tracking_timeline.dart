@@ -29,11 +29,7 @@ class TrackingTimeline extends StatelessWidget {
 }
 
 class _TimelineRow extends StatelessWidget {
-  const _TimelineRow({
-    required this.event,
-    required this.isLast,
-    required this.nextDone,
-  });
+  const _TimelineRow({required this.event, required this.isLast, required this.nextDone});
 
   final ShipmentEvent event;
   final bool isLast;
@@ -59,20 +55,14 @@ class _TimelineRow extends StatelessWidget {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: event.done ? c.brand : AppColors.commonTransparent,
-                      border: Border.all(
-                        color: event.done ? c.brand : c.outline,
-                        width: 2,
-                      ),
+                      border: Border.all(color: event.done ? c.brand : c.outline, width: 2),
                     ),
                     child: event.done
                         ? Center(
                             child: Container(
                               width: context.sp(6),
                               height: context.sp(6),
-                              decoration: BoxDecoration(
-                                color: c.onBrand,
-                                shape: BoxShape.circle,
-                              ),
+                              decoration: BoxDecoration(color: c.onBrand, shape: BoxShape.circle),
                             ),
                           )
                         : null,
@@ -84,9 +74,7 @@ class _TimelineRow extends StatelessWidget {
                       width: context.w(2),
                       margin: EdgeInsets.symmetric(vertical: context.h(5)),
                       decoration: BoxDecoration(
-                        color: event.done && nextDone
-                            ? c.brand.withValues(alpha: 0.45)
-                            : c.outline,
+                        color: event.done && nextDone ? c.brand.withValues(alpha: 0.45) : c.outline,
                         borderRadius: BorderRadius.circular(context.sp(2)),
                       ),
                     ),

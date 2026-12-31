@@ -15,6 +15,10 @@ analyzer:
     - android/**
     - ios/**
 
+  strong-mode:
+    implicit-casts: false
+    implicit-dynamic: false
+
 linter:
   # The lint rules applied to this project can be customized in the
   # section below to disable rules from the `package:flutter_lints/flutter.yaml`
@@ -27,12 +31,80 @@ linter:
   # `// ignore_for_file: name_of_lint` syntax on the line or in the file
   # producing the lint.
   rules:
-    # avoid_print: false  # Uncomment to disable the `avoid_print` rule
-    # prefer_single_quotes: true  # Uncomment to enable the `prefer_single_quotes` rule
+    # Formatting & Style - Const
     prefer_const_constructors: true
     prefer_const_literals_to_create_immutables: true
     prefer_const_declarations: true
-    directives_ordering: true
+    prefer_const_constructors_in_immutables: true
+    prefer_final_fields: true
+    prefer_final_locals: true
+    prefer_final_in_for_each: true
 
-# Additional information about this file can be found at
-# https://dart.dev/guides/language/analysis-options
+    # Formatting - spacing & brackets
+    prefer_single_quotes: true
+    avoid_unnecessary_containers: true
+    sized_box_for_whitespace: true
+    unnecessary_parenthesis: true
+    unnecessary_brace_in_string_interps: true
+    unnecessary_string_interpolations: true
+    unnecessary_raw_strings: false
+    unnecessary_string_escapes: true
+    unnecessary_lambdas: true
+    avoid_escaping_inner_quotes: true
+    prefer_adjacent_string_concatenation: true
+    prefer_collection_literals: true
+    prefer_spread_collections: true
+    prefer_if_null_operators: true
+    prefer_null_aware_operators: true
+    prefer_conditional_assignment: true
+
+    # Code organization
+    directives_ordering: true
+    sort_constructors_first: true
+    sort_pub_dependencies: true
+    sort_unnamed_constructors_first: true
+    prefer_relative_imports: true
+    avoid_relative_lib_imports: true
+
+    # Imports & exports
+    library_prefixes: true
+
+    # Type safety
+    always_specify_types: false
+    type_init_formals: true
+    prefer_typing_uninitialized_variables: true
+    avoid_dynamic_calls: false
+
+    # Widgets & Flutter specific
+    use_key_in_widget_constructors: true
+
+    # Naming
+    camel_case_types: true
+    camel_case_extensions: true
+    library_names: true
+    file_names: true
+    constant_identifier_names: false
+    non_constant_identifier_names: true
+
+    # Performance
+    prefer_is_not_empty: true
+    prefer_is_not_operator: true
+    prefer_inlined_adds: true
+    avoid_redundant_argument_values: true
+
+    # Documentation
+    public_member_api_docs: false
+    empty_catches: true
+    empty_constructor_bodies: true
+    empty_statements: true
+    unnecessary_statements: true
+
+    # Error prevention
+    unawaited_futures: true
+    avoid_web_libraries_in_flutter: true
+    no_leading_underscores_for_library_prefixes: true
+    no_leading_underscores_for_local_identifiers: true
+
+    # Material design
+    use_decorated_box: true
+    use_super_parameters: true

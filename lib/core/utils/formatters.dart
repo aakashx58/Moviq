@@ -15,8 +15,7 @@ abstract final class Formatters {
     'Dec',
   ];
 
-  static String date(DateTime value) =>
-      '${value.day} ${_months[value.month - 1]} ${value.year}';
+  static String date(DateTime value) => '${value.day} ${_months[value.month - 1]} ${value.year}';
 
   static String time(DateTime value) {
     final hour = value.hour % 12 == 0 ? 12 : value.hour % 12;

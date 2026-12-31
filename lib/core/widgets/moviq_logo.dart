@@ -7,12 +7,7 @@ import '../theme/app_theme.dart';
 
 /// The Moviq brand mark — `assets/images/logo.png` framed with brand radius.
 class MoviqLogo extends StatelessWidget {
-  const MoviqLogo({
-    super.key,
-    this.size = 44,
-    this.radius,
-    this.showGlow = false,
-  });
+  const MoviqLogo({super.key, this.size = 44, this.radius, this.showGlow = false});
 
   final double size;
 
@@ -37,7 +32,7 @@ class MoviqLogo extends StatelessWidget {
 
     if (!showGlow) return image;
 
-    return Container(
+    return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: borderRadius,
         boxShadow: [

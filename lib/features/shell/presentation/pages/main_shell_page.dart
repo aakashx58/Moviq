@@ -14,22 +14,14 @@ class MainShellPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<ShellCubit>(
-      create: (_) => ShellCubit(),
-      child: const _ShellView(),
-    );
+    return BlocProvider<ShellCubit>(create: (_) => ShellCubit(), child: const _ShellView());
   }
 }
 
 class _ShellView extends StatefulWidget {
   const _ShellView();
 
-  static const List<Widget> _pages = [
-    HomePage(),
-    ExplorePage(),
-    OrdersPage(),
-    ChatsPage(),
-  ];
+  static const List<Widget> _pages = [HomePage(), ExplorePage(), OrdersPage(), ChatsPage()];
 
   @override
   State<_ShellView> createState() => _ShellViewState();
@@ -45,11 +37,7 @@ class _ShellViewState extends State<_ShellView> {
         setState(() => _index = index.clamp(0, ShellCubit.tabCount - 1));
       },
       child: Scaffold(
-        body: IndexedStack(
-          key: ValueKey(_index),
-          index: _index,
-          children: _ShellView._pages,
-        ),
+        body: IndexedStack(key: ValueKey(_index), index: _index, children: _ShellView._pages),
         bottomNavigationBar: MoviqNavBar(
           index: _index,
           onTap: (i) => context.read<ShellCubit>().select(i),

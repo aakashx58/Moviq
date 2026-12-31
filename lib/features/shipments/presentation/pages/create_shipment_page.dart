@@ -104,9 +104,7 @@ class _CreateShipmentPageState extends State<CreateShipmentPage> {
 
     context.go('${Routes.shipmentDetail}/${created.id}');
     messenger.showSnackBar(
-      SnackBar(
-        content: Text('${created.trackingNumber} is on its way.'),
-      ),
+      SnackBar(content: Text('${created.trackingNumber} is on its way.')),
     );
   }
 
@@ -150,8 +148,9 @@ class _CreateShipmentPageState extends State<CreateShipmentPage> {
                       ),
                     ),
                     SizedBox(height: context.h(18)),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    Wrap(
+                      spacing: 8, // horizontal gap between chips
+                      runSpacing: 8, // vertical gap between rows
                       children: [
                         for (final type in ServiceType.values)
                           _ServiceChip(

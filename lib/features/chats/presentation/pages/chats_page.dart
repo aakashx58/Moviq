@@ -38,13 +38,11 @@ class ChatsPage extends StatelessWidget {
                   conversation: demoConversations[i],
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
-                      builder: (_) =>
-                          ChatThreadPage(conversation: demoConversations[i]),
+                      builder: (_) => ChatThreadPage(conversation: demoConversations[i]),
                     ),
                   ),
                 ),
-                if (i != demoConversations.length - 1)
-                  const SizedBox(height: 10),
+                if (i != demoConversations.length - 1) const SizedBox(height: 10),
               ],
             ],
           ),
