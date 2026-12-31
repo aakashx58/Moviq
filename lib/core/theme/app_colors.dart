@@ -25,12 +25,12 @@ abstract final class AppColors {
   static const Color textSecondary = Color(0xFFA1A1A8);
   static const Color textMuted = Color(0xFF6E6E76);
 
-  // Light canvas.
-  static const Color lightBackground = Color(0xFFF7F5F2);
+  // Light canvas - clean white instead of cream.
+  static const Color lightBackground = Color(0xFFF7F7F7);
   static const Color lightSurface = Color(0xFFFFFFFF);
-  static const Color lightSurfaceElevated = Color(0xFFF0EDE9);
-  static const Color lightSurfaceHigh = Color(0xFFE7E2DB);
-  static const Color lightOutline = Color(0xFFE3DDD5);
+  static const Color lightSurfaceElevated = Color(0xFFF8F8F8);
+  static const Color lightSurfaceHigh = Color(0xFFF0F0F0);
+  static const Color lightOutline = Color(0xFFE0E0E0);
   static const Color lightTextPrimary = Color(0xFF141416);
   static const Color lightTextSecondary = Color(0xFF5F5F6B);
   static const Color lightTextMuted = Color(0xFF8F8F9A);
@@ -49,7 +49,7 @@ abstract final class AppColors {
   static const Color dialogSurface = Color(0xFF1C1C1F);
   static const Color dialogBorder = Color(0xFF2E2E33);
   static const Color lightDialogSurface = Color(0xFFFFFFFF);
-  static const Color lightDialogBorder = Color(0xFFE3DDD5);
+  static const Color lightDialogBorder = Color(0xFFE0E0E0);
 
   // Toggle colors.
   static const Color toggleActive = Color(0xFFFD8D1B);

@@ -65,6 +65,8 @@ class _CreateShipmentPageState extends State<CreateShipmentPage> {
 
   double get _weight => double.tryParse(_weightController.text.trim()) ?? 0;
 
+  double get _estimate => ShipmentPricing.estimate(_serviceType, _weight);
+
   Future<void> _submit() async {
     FocusScope.of(context).unfocus();
     if (!(_formKey.currentState?.validate() ?? false)) return;
@@ -111,141 +113,142 @@ class _CreateShipmentPageState extends State<CreateShipmentPage> {
   @override
   Widget build(BuildContext context) {
     final c = context.moviq;
-    final estimate = ShipmentPricing.estimate(_serviceType, _weight);
 
     return Scaffold(
       appBar: const MoviqAppBar(title: 'New shipment'),
       body: SafeArea(
         top: false,
-        child: SingleChildScrollView(
-          padding: EdgeInsets.fromLTRB(
-            context.w(20),
-            context.h(4),
-            context.w(20),
-            context.h(32),
-          ),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 560),
-              child: Form(
-                key: _formKey,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      'What are we moving?',
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                    SizedBox(height: context.h(6)),
-                    Text(
-                      'Pick a service, add the route and we will handle the rest.',
-                      style: TextStyle(
-                        fontFamily: AppTheme.fontFamily,
-                        fontSize: context.sp(13.5),
-                        fontWeight: AppFontWeights.medium,
-                        height: 1.5,
-                        color: c.textSecondary,
-                      ),
-                    ),
-                    SizedBox(height: context.h(18)),
-                    Wrap(
-                      spacing: 8, // horizontal gap between chips
-                      runSpacing: 8, // vertical gap between rows
-                      children: [
-                        for (final type in ServiceType.values)
-                          _ServiceChip(
-                            type: type,
-                            active: _serviceType == type,
-                            onTap: () => setState(() => _serviceType = type),
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                padding: EdgeInsets.fromLTRB(
+                  context.w(20),
+                  context.h(4),
+                  context.w(20),
+                  context.h(16),
+                ),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 560),
+                    child: Form(
+                      key: _formKey,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            'What are we moving?',
+                            style: Theme.of(context).textTheme.titleLarge,
                           ),
-                      ],
-                    ),
-                    SizedBox(height: context.h(24)),
-                    AppTextField(
-                      controller: _originController,
-                      label: 'Pickup location',
-                      hint: 'e.g. Ikeja, Lagos',
-                      prefixIcon: AppIcons.tripOrigin,
-                      textCapitalization: TextCapitalization.words,
-                      textInputAction: TextInputAction.next,
-                      validator: (value) =>
-                          Validators.required(value, field: 'Pickup location'),
-                    ),
-                    SizedBox(height: context.h(16)),
-                    AppTextField(
-                      controller: _destinationController,
-                      label: 'Drop-off location',
-                      hint: 'e.g. Wuse II, Abuja',
-                      prefixIcon: AppIcons.locationOnOutline,
-                      textCapitalization: TextCapitalization.words,
-                      textInputAction: TextInputAction.next,
-                      validator: (value) => Validators.required(
-                        value,
-                        field: 'Drop-off location',
+                          SizedBox(height: context.h(6)),
+                          Text(
+                            'Pick a service, add the route and we will handle the rest.',
+                            style: TextStyle(
+                              fontFamily: AppTheme.fontFamily,
+                              fontSize: context.sp(13.5),
+                              fontWeight: AppFontWeights.medium,
+                              height: 1.5,
+                              color: c.textSecondary,
+                            ),
+                          ),
+                          SizedBox(height: context.h(18)),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: [
+                              for (final type in ServiceType.values)
+                                _ServiceChip(
+                                  type: type,
+                                  active: _serviceType == type,
+                                  onTap: () => setState(() => _serviceType = type),
+                                ),
+                            ],
+                          ),
+                          SizedBox(height: context.h(24)),
+                          AppTextField(
+                            controller: _originController,
+                            label: 'Pickup location',
+                            hint: 'e.g. Ikeja, Lagos',
+                            prefixIcon: AppIcons.tripOrigin,
+                            textCapitalization: TextCapitalization.words,
+                            textInputAction: TextInputAction.next,
+                            validator: (value) => Validators.required(
+                              value,
+                              field: 'Pickup location',
+                            ),
+                          ),
+                          SizedBox(height: context.h(16)),
+                          AppTextField(
+                            controller: _destinationController,
+                            label: 'Drop-off location',
+                            hint: 'e.g. Wuse II, Abuja',
+                            prefixIcon: AppIcons.locationOnOutline,
+                            textCapitalization: TextCapitalization.words,
+                            textInputAction: TextInputAction.next,
+                            validator: (value) => Validators.required(
+                              value,
+                              field: 'Drop-off location',
+                            ),
+                          ),
+                          SizedBox(height: context.h(16)),
+                          AppTextField(
+                            controller: _nameController,
+                            label: 'Recipient name',
+                            hint: 'Who receives this package?',
+                            prefixIcon: AppIcons.person,
+                            textCapitalization: TextCapitalization.words,
+                            textInputAction: TextInputAction.next,
+                            validator: (value) =>
+                                Validators.required(value, field: 'Recipient name'),
+                          ),
+                          SizedBox(height: context.h(16)),
+                          AppTextField(
+                            controller: _phoneController,
+                            label: 'Recipient phone',
+                            hint: '+234 801 555 0100',
+                            prefixIcon: AppIcons.phone,
+                            keyboardType: TextInputType.phone,
+                            textInputAction: TextInputAction.next,
+                            validator: Validators.phone,
+                          ),
+                          SizedBox(height: context.h(16)),
+                          AppTextField(
+                            controller: _weightController,
+                            label: 'Package weight',
+                            hint: '1',
+                            prefixIcon: AppIcons.scale,
+                            suffixText: 'kg',
+                            keyboardType: const TextInputType.numberWithOptions(
+                              decimal: true,
+                            ),
+                            textInputAction: TextInputAction.next,
+                            validator: Validators.weight,
+                            onChanged: (_) => setState(() {}),
+                          ),
+                          SizedBox(height: context.h(16)),
+                          AppTextField(
+                            controller: _notesController,
+                            label: 'Notes (optional)',
+                            hint: 'Fragile, call on arrival…',
+                            prefixIcon: AppIcons.notes,
+                            maxLines: 3,
+                            textCapitalization: TextCapitalization.sentences,
+                          ),
+                        ],
                       ),
                     ),
-                    SizedBox(height: context.h(16)),
-                    AppTextField(
-                      controller: _nameController,
-                      label: 'Recipient name',
-                      hint: 'Who receives this package?',
-                      prefixIcon: AppIcons.person,
-                      textCapitalization: TextCapitalization.words,
-                      textInputAction: TextInputAction.next,
-                      validator: (value) =>
-                          Validators.required(value, field: 'Recipient name'),
-                    ),
-                    SizedBox(height: context.h(16)),
-                    AppTextField(
-                      controller: _phoneController,
-                      label: 'Recipient phone',
-                      hint: '+234 801 555 0100',
-                      prefixIcon: AppIcons.phone,
-                      keyboardType: TextInputType.phone,
-                      textInputAction: TextInputAction.next,
-                      validator: Validators.phone,
-                    ),
-                    SizedBox(height: context.h(16)),
-                    AppTextField(
-                      controller: _weightController,
-                      label: 'Package weight',
-                      hint: '1',
-                      prefixIcon: AppIcons.scale,
-                      suffixText: 'kg',
-                      keyboardType: const TextInputType.numberWithOptions(
-                        decimal: true,
-                      ),
-                      textInputAction: TextInputAction.next,
-                      validator: Validators.weight,
-                      onChanged: (_) => setState(() {}),
-                    ),
-                    SizedBox(height: context.h(16)),
-                    AppTextField(
-                      controller: _notesController,
-                      label: 'Notes (optional)',
-                      hint: 'Fragile, call on arrival…',
-                      prefixIcon: AppIcons.notes,
-                      maxLines: 3,
-                      textCapitalization: TextCapitalization.sentences,
-                    ),
-                    SizedBox(height: context.h(20)),
-                    _EstimateCard(
-                      estimate: estimate,
-                      serviceType: _serviceType,
-                      weightKg: _weight,
-                    ),
-                    SizedBox(height: context.h(20)),
-                    BrandButton(
-                      label: 'Confirm shipment',
-                      icon: AppIcons.check,
-                      isLoading: _submitting,
-                      onPressed: _submit,
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),
-          ),
+            _StickyBottomBar(
+              estimate: _estimate,
+              serviceType: _serviceType,
+              weightKg: _weight,
+              onConfirm: _submitting ? null : _submit,
+              isLoading: _submitting,
+            ),
+          ],
         ),
       ),
     );
@@ -309,85 +312,119 @@ class _ServiceChip extends StatelessWidget {
   }
 }
 
-class _EstimateCard extends StatelessWidget {
-  const _EstimateCard({
+class _StickyBottomBar extends StatelessWidget {
+  const _StickyBottomBar({
     required this.estimate,
     required this.serviceType,
     required this.weightKg,
+    required this.onConfirm,
+    required this.isLoading,
   });
 
   final double estimate;
   final ServiceType serviceType;
   final double weightKg;
+  final VoidCallback? onConfirm;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
     final c = context.moviq;
-    final weightLabel = weightKg <= 0
-        ? 'Add a package weight'
-        : '${serviceType.label} · ${weightKg == weightKg.roundToDouble() ? weightKg.toInt() : weightKg} kg';
 
     return Container(
-      padding: EdgeInsets.all(context.sp(16)),
+      padding: EdgeInsets.fromLTRB(
+        context.w(16),
+        context.h(10),
+        context.w(16),
+        context.h(16) + MediaQuery.of(context).padding.bottom,
+      ),
       decoration: BoxDecoration(
         color: c.surface,
-        borderRadius: BorderRadius.circular(context.sp(22)),
-        border: Border.all(color: c.outline),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'ESTIMATED COST',
-                  style: TextStyle(
-                    fontFamily: AppTheme.fontFamily,
-                    fontSize: context.sp(10.5),
-                    fontWeight: AppFontWeights.semiBold,
-                    letterSpacing: 1.1,
-                    color: c.textMuted,
-                  ),
-                ),
-                SizedBox(height: context.h(6)),
-                Text(
-                  Formatters.currency(estimate),
-                  style: TextStyle(
-                    fontFamily: AppTheme.fontFamily,
-                    fontSize: context.sp(24),
-                    fontWeight: AppFontWeights.bold,
-                    letterSpacing: -0.6,
-                    color: c.textPrimary,
-                  ),
-                ),
-                SizedBox(height: context.h(4)),
-                Text(
-                  weightLabel,
-                  style: TextStyle(
-                    fontFamily: AppTheme.fontFamily,
-                    fontSize: context.sp(12),
-                    fontWeight: AppFontWeights.medium,
-                    color: c.textMuted,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Container(
-            width: context.w(46),
-            height: context.h(46),
-            decoration: BoxDecoration(
-              color: c.brandSoft,
-              borderRadius: BorderRadius.circular(context.sp(15)),
-            ),
-            child: Icon(
-              AppIcons.receiptLong,
-              size: context.sp(22),
-              color: c.brand,
-            ),
+        border: Border(
+          top: BorderSide(color: c.outline, width: 0.5),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.commonBlack.withValues(alpha: 0.08),
+            blurRadius: 12,
+            offset: const Offset(0, -4),
           ),
         ],
+      ),
+      child: SafeArea(
+        top: false,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            // Left side: Compact estimate info
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'ESTIMATED',
+                    style: TextStyle(
+                      fontFamily: AppTheme.fontFamily,
+                      fontSize: context.sp(9.5),
+                      fontWeight: AppFontWeights.semiBold,
+                      letterSpacing: 1.0,
+                      color: c.textMuted,
+                    ),
+                  ),
+                  SizedBox(height: context.h(2)),
+                  Row(
+                    children: [
+                      Text(
+                        Formatters.currency(estimate),
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: context.sp(20),
+                          fontWeight: AppFontWeights.bold,
+                          letterSpacing: -0.5,
+                          color: c.textPrimary,
+                        ),
+                      ),
+                      SizedBox(width: context.w(10)),
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: context.w(8),
+                          vertical: context.h(3),
+                        ),
+                        decoration: BoxDecoration(
+                          color: c.brandSoft,
+                          borderRadius: BorderRadius.circular(context.sp(12)),
+                        ),
+                        child: Text(
+                          weightKg <= 0 ? 'Add weight' : '${serviceType.label} · ${weightKg == weightKg.roundToDouble() ? weightKg.toInt() : weightKg} kg',
+                          style: TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: context.sp(10.5),
+                            fontWeight: AppFontWeights.semiBold,
+                            color: c.brand,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(width: context.w(16)),
+            // Right side: Confirm button
+            SizedBox(
+              width: context.w(130),
+              child: BrandButton(
+                label: 'Confirm',
+                icon: AppIcons.check,
+                isLoading: isLoading,
+                onPressed: onConfirm,
+                height: 48,
+                expanded: true,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

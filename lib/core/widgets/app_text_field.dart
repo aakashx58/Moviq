@@ -54,7 +54,7 @@ class AppTextField extends StatefulWidget {
 }
 
 class _AppTextFieldState extends State<AppTextField> {
-  bool _obscure = false;
+  late bool _obscure = widget.obscureText;
 
   @override
   Widget build(BuildContext context) {

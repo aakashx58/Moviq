@@ -21,7 +21,7 @@ class MoviqNavBar extends StatelessWidget {
     return SafeArea(
       top: false,
       child: Padding(
-        padding: EdgeInsets.fromLTRB(context.w(20), 0, context.w(20), context.h(12)),
+        padding: EdgeInsets.fromLTRB(context.w(12), 0, context.w(12), context.h(12)),
         child: Container(
           height: context.h(70),
           decoration: BoxDecoration(

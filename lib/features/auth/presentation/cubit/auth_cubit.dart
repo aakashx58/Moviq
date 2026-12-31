@@ -61,11 +61,8 @@ class AuthCubit extends Cubit<AuthState> {
   /// Enhances user with device location if permission granted.
   Future<AuthUser> _enhanceUserWithLocation(AuthUser user) async {
     try {
-      final hasPermission = await _locationService.hasPermission();
-      if (hasPermission) {
-        final locationName = await _locationService.getCurrentLocationName();
-        return user.copyWith(location: locationName);
-      }
+      final locationName = await _locationService.getCurrentLocationName();
+      return user.copyWith(location: locationName);
     } catch (_) {
       // Location permission not granted or error - keep default
     }

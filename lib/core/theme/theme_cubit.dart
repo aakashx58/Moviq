@@ -1,10 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Holds the active [ThemeMode]. Moviq is dark-first; users can switch to the
-/// light palette from Profile → Appearance.
+/// Holds the active [ThemeMode]. Moviq follows the device theme by default;
+/// users can override from Profile → Appearance.
 class ThemeCubit extends Cubit<ThemeMode> {
-  ThemeCubit() : super(ThemeMode.dark);
+  ThemeCubit() : super(ThemeMode.system);
 
   bool get isDark => state == ThemeMode.dark;
 
