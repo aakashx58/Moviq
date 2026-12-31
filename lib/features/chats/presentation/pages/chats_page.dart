@@ -1,8 +1,12 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_icons.dart';
+import '../../../../core/constants/route_constants.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_font_weights.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/utils/responsive.dart';
 import '../models/chat_models.dart';
 import 'chat_thread_page.dart';
 
@@ -19,20 +23,55 @@ class ChatsPage extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 620),
           child: ListView(
-            padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
+            padding: EdgeInsets.fromLTRB(context.w(20), context.h(12), context.w(20), context.h(24)),
             children: [
-              Text('Chats', style: Theme.of(context).textTheme.headlineMedium),
-              const SizedBox(height: 6),
-              Text(
-                'Talk to riders, support and your warehouse.',
-                style: TextStyle(
-                  fontFamily: AppTheme.fontFamily,
-                  fontSize: 13,
-                  fontWeight: AppFontWeights.medium,
-                  color: c.textSecondary,
-                ),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('Chats', style: Theme.of(context).textTheme.headlineMedium),
+                        SizedBox(height: context.h(6)),
+                        Text(
+                          'Talk to riders, support and your warehouse.',
+                          style: TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: context.sp(13),
+                            fontWeight: AppFontWeights.medium,
+                            color: c.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(width: context.w(12)),
+                  Semantics(
+                    button: true,
+                    label: 'Notifications',
+                    child: Material(
+                      color: c.surface,
+                      borderRadius: BorderRadius.circular(context.sp(14)),
+                      child: InkWell(
+                        onTap: () => context.push(Routes.notifications),
+                        borderRadius: BorderRadius.circular(context.sp(14)),
+                        child: Container(
+                          width: context.w(44),
+                          height: context.h(44),
+                          alignment: Alignment.center,
+                          child: Icon(
+                            AppIcons.notificationsNone,
+                            size: context.sp(22),
+                            color: c.textPrimary,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 18),
+              SizedBox(height: context.h(16)),
               for (var i = 0; i < demoConversations.length; i++) ...[
                 _ConversationTile(
                   conversation: demoConversations[i],
@@ -64,21 +103,21 @@ class _ConversationTile extends StatelessWidget {
 
     return Material(
       color: c.surface,
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: BorderRadius.circular(context.sp(22)),
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(context.sp(22)),
         child: Container(
-          padding: const EdgeInsets.all(14),
+          padding: EdgeInsets.all(context.sp(14)),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(22),
+            borderRadius: BorderRadius.circular(context.sp(22)),
             border: Border.all(color: c.outline),
           ),
           child: Row(
             children: [
               Container(
-                width: 48,
-                height: 48,
+                width: context.w(48),
+                height: context.h(48),
                 alignment: Alignment.center,
                 decoration: BoxDecoration(
                   color: conversation.color.withValues(alpha: 0.16),
@@ -88,13 +127,13 @@ class _ConversationTile extends StatelessWidget {
                   conversation.initials,
                   style: TextStyle(
                     fontFamily: AppTheme.fontFamily,
-                    fontSize: 14,
+                    fontSize: context.sp(14),
                     fontWeight: AppFontWeights.bold,
                     color: conversation.color,
                   ),
                 ),
               ),
-              const SizedBox(width: 12),
+              SizedBox(width: context.w(12)),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -105,19 +144,19 @@ class _ConversationTile extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: 14,
+                        fontSize: context.sp(14),
                         fontWeight: AppFontWeights.semiBold,
                         color: c.textPrimary,
                       ),
                     ),
-                    const SizedBox(height: 4),
+                    SizedBox(height: context.h(4)),
                     Text(
                       conversation.preview,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        fontSize: 12.5,
+                        fontSize: context.sp(12.5),
                         fontWeight: AppFontWeights.medium,
                         color: c.textMuted,
                       ),
@@ -125,7 +164,7 @@ class _ConversationTile extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(width: 10),
+              SizedBox(width: context.w(10)),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
@@ -133,17 +172,17 @@ class _ConversationTile extends StatelessWidget {
                     conversation.time,
                     style: TextStyle(
                       fontFamily: AppTheme.fontFamily,
-                      fontSize: 10.5,
+                      fontSize: context.sp(10.5),
                       fontWeight: AppFontWeights.medium,
                       color: c.textMuted,
                     ),
                   ),
-                  const SizedBox(height: 6),
+                  SizedBox(height: context.h(6)),
                   if (conversation.unread > 0)
                     Container(
-                      constraints: const BoxConstraints(minWidth: 20),
-                      height: 20,
-                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                      constraints: BoxConstraints(minWidth: context.w(20)),
+                      height: context.h(20),
+                      padding: EdgeInsets.symmetric(horizontal: context.w(6)),
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
                         color: c.brand,
@@ -153,14 +192,14 @@ class _ConversationTile extends StatelessWidget {
                         '${conversation.unread}',
                         style: TextStyle(
                           fontFamily: AppTheme.fontFamily,
-                          fontSize: 10.5,
+                          fontSize: context.sp(10.5),
                           fontWeight: AppFontWeights.bold,
                           color: c.onBrand,
                         ),
                       ),
                     )
                   else
-                    const SizedBox(height: 20),
+                    SizedBox(height: context.h(20)),
                 ],
               ),
             ],

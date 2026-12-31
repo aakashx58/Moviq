@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../chats/presentation/pages/chats_page.dart';
 import '../../../explore/presentation/pages/explore_page.dart';
 import '../../../home/presentation/pages/home_page.dart';
+import '../../../profile/presentation/pages/profile_page.dart';
 import '../../../shipments/presentation/pages/orders_page.dart';
 import '../cubit/shell_cubit.dart';
 import '../widgets/moviq_nav_bar.dart';
@@ -21,7 +22,7 @@ class MainShellPage extends StatelessWidget {
 class _ShellView extends StatefulWidget {
   const _ShellView();
 
-  static const List<Widget> _pages = [HomePage(), ExplorePage(), OrdersPage(), ChatsPage()];
+  static const List<Widget> _pages = [HomePage(), ExplorePage(), OrdersPage(), ChatsPage(), ProfilePage()];
 
   @override
   State<_ShellView> createState() => _ShellViewState();

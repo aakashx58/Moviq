@@ -238,7 +238,66 @@ class _ExplorePageState extends State<ExplorePage> {
           SliverPadding(
             padding: EdgeInsets.fromLTRB(
               context.w(20),
-              context.h(10),
+              context.h(12),
+              context.w(20),
+              0,
+            ),
+            sliver: SliverToBoxAdapter(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Explore',
+                          style: Theme.of(context).textTheme.headlineMedium,
+                        ),
+                        SizedBox(height: context.h(6)),
+                        Text(
+                          'Find the perfect service for your needs.',
+                          style: TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            fontSize: context.sp(13),
+                            fontWeight: AppFontWeights.medium,
+                            color: c.textSecondary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  SizedBox(width: context.w(12)),
+                  Semantics(
+                    button: true,
+                    label: 'Notifications',
+                    child: Material(
+                      color: c.surface,
+                      borderRadius: BorderRadius.circular(context.sp(14)),
+                      child: InkWell(
+                        onTap: () => context.push(Routes.notifications),
+                        borderRadius: BorderRadius.circular(context.sp(14)),
+                        child: Container(
+                          width: context.w(44),
+                          height: context.h(44),
+                          alignment: Alignment.center,
+                          child: Icon(
+                            AppIcons.notificationsNone,
+                            size: context.sp(22),
+                            color: c.textPrimary,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          SliverPadding(
+            padding: EdgeInsets.fromLTRB(
+              context.w(20),
+              context.h(16),
               context.w(20),
               0,
             ),
@@ -343,7 +402,6 @@ class _ExplorePageState extends State<ExplorePage> {
     return AppTextField(
       controller: _searchController,
       onChanged: (value) => setState(() => _query = value),
-      label: 'Search',
       hint: 'Search services, products, providers',
       prefixIcon: AppIcons.search,
       suffixIcon: _query.isEmpty

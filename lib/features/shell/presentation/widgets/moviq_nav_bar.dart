@@ -73,6 +73,13 @@ class MoviqNavBar extends StatelessWidget {
                     active: index == 3,
                     onTap: () => onTap(3),
                   ),
+                  _NavItem(
+                    activeIcon: AppIcons.profile,
+                    icon: AppIcons.person,
+                    label: 'Profile',
+                    active: index == 4,
+                    onTap: () => onTap(4),
+                  ),
                 ],
               ),
             ),
