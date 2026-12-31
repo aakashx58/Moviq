@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_font_weights.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_font_weights.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/utils/responsive.dart';
@@ -20,7 +20,6 @@ class ShipmentCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.moviq;
-    final accent = serviceColor(shipment.serviceType);
 
     return Material(
       color: c.surface,
@@ -43,13 +42,14 @@ class ShipmentCard extends StatelessWidget {
                     width: context.w(40),
                     height: context.h(40),
                     decoration: BoxDecoration(
-                      color: accent.withValues(alpha: 0.14),
+                      color: c.surfaceElevated,
                       borderRadius: BorderRadius.circular(context.sp(13)),
+                      border: Border.all(color: c.outline),
                     ),
                     child: Icon(
                       serviceIcon(shipment.serviceType),
                       size: context.sp(20),
-                      color: accent,
+                      color: c.textSecondary,
                     ),
                   ),
                   SizedBox(width: context.w(12)),

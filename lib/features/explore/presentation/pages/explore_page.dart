@@ -2,10 +2,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_font_weights.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/route_constants.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_font_weights.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/app_text_field.dart';
@@ -127,7 +127,6 @@ class _ExplorePageState extends State<ExplorePage> {
       price: r'$3,500',
       eta: 'Today',
       icon: AppIcons.localShipping,
-      color: AppColors.pink,
       serviceType: ServiceType.delivery,
     ),
     const _ServiceItem(
@@ -136,7 +135,6 @@ class _ExplorePageState extends State<ExplorePage> {
       price: r'$3,000',
       eta: 'Within 8 hrs',
       icon: AppIcons.inventory2,
-      color: AppColors.purple,
       serviceType: ServiceType.pickup,
     ),
     const _ServiceItem(
@@ -145,7 +143,6 @@ class _ExplorePageState extends State<ExplorePage> {
       price: r'$1,800',
       eta: '2–3 hrs',
       icon: AppIcons.twoWheeler,
-      color: AppColors.amber,
       serviceType: ServiceType.bike,
     ),
     const _ServiceItem(
@@ -154,7 +151,6 @@ class _ExplorePageState extends State<ExplorePage> {
       price: r'$12,000',
       eta: '2–3 days',
       icon: AppIcons.localShippingOutline,
-      color: AppColors.blue,
       serviceType: ServiceType.freight,
     ),
     const _ServiceItem(
@@ -163,7 +159,6 @@ class _ExplorePageState extends State<ExplorePage> {
       price: r'$5,000',
       eta: 'Weekly',
       icon: AppIcons.warehouse,
-      color: AppColors.teal,
       serviceType: ServiceType.storage,
     ),
     const _ServiceItem(
@@ -172,7 +167,6 @@ class _ExplorePageState extends State<ExplorePage> {
       price: r'$1,200',
       eta: 'Same day',
       icon: AppIcons.inventory2Outline,
-      color: AppColors.green,
       serviceType: ServiceType.delivery,
     ),
     const _ServiceItem(
@@ -181,7 +175,6 @@ class _ExplorePageState extends State<ExplorePage> {
       price: r'$9,000',
       eta: '1–2 days',
       icon: AppIcons.route,
-      color: AppColors.magenta,
       serviceType: ServiceType.delivery,
     ),
     const _ServiceItem(
@@ -190,7 +183,6 @@ class _ExplorePageState extends State<ExplorePage> {
       price: r'$4,500',
       eta: 'Daily',
       icon: AppIcons.storefront,
-      color: AppColors.pink,
       serviceType: ServiceType.pickup,
     ),
   ];
@@ -429,26 +421,37 @@ class _ExplorePageState extends State<ExplorePage> {
         onTap: () => _openCreate(ServiceType.pickup),
       ),
       _QuickAction(
-        label: 'Products',
-        icon: AppIcons.shoppingBag,
-        color: AppColors.amber,
-        onTap: _selectTab,
+        label: 'Freight',
+        icon: AppIcons.localShippingOutline,
+        color: AppColors.blue,
+        onTap: () => _openCreate(ServiceType.freight),
       ),
       _QuickAction(
-        label: 'Search',
-        icon: AppIcons.search,
-        color: AppColors.blue,
-        onTap: _selectTab,
+        label: 'Storage',
+        icon: AppIcons.warehouse,
+        color: AppColors.teal,
+        onTap: () => _openCreate(ServiceType.storage),
+      ),
+      _QuickAction(
+        label: 'Bike Courier',
+        icon: AppIcons.twoWheeler,
+        color: AppColors.amber,
+        onTap: () => _openCreate(ServiceType.bike),
       ),
     ];
 
-    return Row(
-      children: [
-        for (var i = 0; i < actions.length; i++) ...[
-          if (i > 0) SizedBox(width: context.w(10)),
-          Expanded(child: _QuickActionTile(action: actions[i])),
-        ],
-      ],
+    return SizedBox(
+      height: context.h(100),
+      child: ListView.separated(
+        scrollDirection: Axis.horizontal,
+        padding: EdgeInsets.symmetric(horizontal: context.w(4)),
+        itemCount: actions.length,
+        separatorBuilder: (_, _) => SizedBox(width: context.w(10)),
+        itemBuilder: (_, index) => SizedBox(
+          width: context.w(84),
+          child: _QuickActionTile(action: actions[index]),
+        ),
+      ),
     );
   }
 
@@ -526,26 +529,27 @@ class _QuickActionTile extends StatelessWidget {
           child: Column(
             children: [
               Container(
-                width: context.w(44),
-                height: context.h(44),
+                width: context.w(40),
+                height: context.h(40),
                 decoration: BoxDecoration(
-                  color: action.color.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(context.sp(15)),
+                  color: c.surfaceElevated,
+                  borderRadius: BorderRadius.circular(context.sp(14)),
+                  border: Border.all(color: c.outline),
                 ),
                 child: Icon(
                   action.icon,
-                  size: context.sp(22),
+                  size: context.sp(20),
                   color: action.color,
                 ),
               ),
-              SizedBox(height: context.h(9)),
+              SizedBox(height: context.h(7)),
               Text(
                 action.label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
                   fontFamily: AppTheme.fontFamily,
-                  fontSize: context.sp(12),
+                  fontSize: context.sp(11.5),
                   fontWeight: AppFontWeights.semiBold,
                   color: c.textPrimary,
                 ),
@@ -565,7 +569,6 @@ class _ServiceItem {
     required this.price,
     required this.eta,
     required this.icon,
-    required this.color,
     required this.serviceType,
   });
 
@@ -574,7 +577,6 @@ class _ServiceItem {
   final String price;
   final String eta;
   final IconData icon;
-  final Color color;
   final dynamic serviceType;
 }
 
@@ -610,10 +612,11 @@ class _ServiceCard extends StatelessWidget {
                 width: context.w(44),
                 height: context.h(44),
                 decoration: BoxDecoration(
-                  color: item.color.withValues(alpha: 0.15),
+                  color: c.surfaceElevated,
                   borderRadius: BorderRadius.circular(context.sp(14)),
+                  border: Border.all(color: c.outline),
                 ),
-                child: Icon(item.icon, size: context.sp(22), color: item.color),
+                child: Icon(item.icon, size: context.sp(22), color: c.textSecondary),
               ),
               SizedBox(height: context.h(12)),
               Text(
@@ -701,10 +704,11 @@ class _CatalogItem extends StatelessWidget {
             width: context.w(44),
             height: context.h(44),
             decoration: BoxDecoration(
-              color: item.color.withValues(alpha: 0.15),
+              color: c.surfaceElevated,
               borderRadius: BorderRadius.circular(context.sp(14)),
+              border: Border.all(color: c.outline),
             ),
-            child: Icon(item.icon, size: context.sp(22), color: item.color),
+            child: Icon(item.icon, size: context.sp(22), color: c.textSecondary),
           ),
           SizedBox(width: context.w(12)),
           Expanded(

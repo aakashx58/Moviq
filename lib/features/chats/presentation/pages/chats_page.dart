@@ -1,17 +1,28 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/constants/app_animations.dart';
+import '../../../../core/constants/app_font_weights.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/constants/route_constants.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_font_weights.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/responsive.dart';
 import '../models/chat_models.dart';
 import 'chat_thread_page.dart';
 
-class ChatsPage extends StatelessWidget {
+class ChatsPage extends StatefulWidget {
   const ChatsPage({super.key});
+
+  @override
+  State<ChatsPage> createState() => _ChatsPageState();
+}
+
+class _ChatsPageState extends State<ChatsPage> {
+  Future<void> _refresh() async {
+    await Future.delayed(AppAnimations.durationNormal);
+    if (mounted) setState(() {});
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -22,68 +33,79 @@ class ChatsPage extends StatelessWidget {
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 620),
-          child: ListView(
-            padding: EdgeInsets.fromLTRB(context.w(20), context.h(12), context.w(20), context.h(24)),
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('Chats', style: Theme.of(context).textTheme.headlineMedium),
-                        SizedBox(height: context.h(6)),
-                        Text(
-                          'Talk to riders, support and your warehouse.',
-                          style: TextStyle(
-                            fontFamily: AppTheme.fontFamily,
-                            fontSize: context.sp(13),
-                            fontWeight: AppFontWeights.medium,
-                            color: c.textSecondary,
+          child: RefreshIndicator(
+            onRefresh: _refresh,
+            color: c.brand,
+            displacement: 40,
+            child: ListView(
+              padding: EdgeInsets.fromLTRB(
+                context.w(20),
+                context.h(12),
+                context.w(20),
+                context.h(24),
+              ),
+              physics: const AlwaysScrollableScrollPhysics(),
+              children: [
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('Chats', style: Theme.of(context).textTheme.headlineMedium),
+                          SizedBox(height: context.h(6)),
+                          Text(
+                            'Talk to riders, support and your warehouse.',
+                            style: TextStyle(
+                              fontFamily: AppTheme.fontFamily,
+                              fontSize: context.sp(13),
+                              fontWeight: AppFontWeights.medium,
+                              color: c.textSecondary,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                  SizedBox(width: context.w(12)),
-                  Semantics(
-                    button: true,
-                    label: 'Notifications',
-                    child: Material(
-                      color: c.surface,
-                      borderRadius: BorderRadius.circular(context.sp(14)),
-                      child: InkWell(
-                        onTap: () => context.push(Routes.notifications),
+                    SizedBox(width: context.w(12)),
+                    Semantics(
+                      button: true,
+                      label: 'Notifications',
+                      child: Material(
+                        color: c.surface,
                         borderRadius: BorderRadius.circular(context.sp(14)),
-                        child: Container(
-                          width: context.w(44),
-                          height: context.h(44),
-                          alignment: Alignment.center,
-                          child: Icon(
-                            AppIcons.notificationsNone,
-                            size: context.sp(22),
-                            color: c.textPrimary,
+                        child: InkWell(
+                          onTap: () => context.push(Routes.notifications),
+                          borderRadius: BorderRadius.circular(context.sp(14)),
+                          child: Container(
+                            width: context.w(44),
+                            height: context.h(44),
+                            alignment: Alignment.center,
+                            child: Icon(
+                              AppIcons.notificationsNone,
+                              size: context.sp(22),
+                              color: c.textPrimary,
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-              SizedBox(height: context.h(16)),
-              for (var i = 0; i < demoConversations.length; i++) ...[
-                _ConversationTile(
-                  conversation: demoConversations[i],
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => ChatThreadPage(conversation: demoConversations[i]),
+                  ],
+                ),
+                SizedBox(height: context.h(16)),
+                for (var i = 0; i < demoConversations.length; i++) ...[
+                  _ConversationTile(
+                    conversation: demoConversations[i],
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => ChatThreadPage(conversation: demoConversations[i]),
+                      ),
                     ),
                   ),
-                ),
-                if (i != demoConversations.length - 1) const SizedBox(height: 10),
+                  if (i != demoConversations.length - 1) const SizedBox(height: 10),
+                ],
               ],
-            ],
+            ),
           ),
         ),
       ),

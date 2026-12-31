@@ -1,7 +1,8 @@
+import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 
-/// Handles location permissions and reads the device's current location
-/// on both Android and iOS.
+/// Handles location permissions, reads the device's current location,
+/// and performs reverse geocoding to get human-readable address.
 class LocationService {
   LocationService._();
   static final LocationService instance = LocationService._();
@@ -39,9 +40,45 @@ class LocationService {
     return await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
   }
 
+  /// Gets the current location with human-readable city name.
+  Future<String> getCurrentLocationName() async {
+    final position = await getCurrentLocation();
+    return _getCityNameFromPosition(position);
+  }
+
   /// Checks whether location permission has already been granted.
   Future<bool> hasPermission() async {
     final permission = await Geolocator.checkPermission();
     return permission == LocationPermission.whileInUse || permission == LocationPermission.always;
+  }
+
+  /// Performs reverse geocoding to get city name from position.
+  Future<String> _getCityNameFromPosition(Position position) async {
+    try {
+      final placemarks = await placemarkFromCoordinates(
+        position.latitude,
+        position.longitude,
+      );
+
+      if (placemarks.isNotEmpty) {
+        final place = placemarks.first;
+        // Build city name from available components
+        final city = place.locality ?? place.subAdministrativeArea ?? place.administrativeArea ?? '';
+        final country = place.country ?? '';
+
+        if (city.isNotEmpty && country.isNotEmpty) {
+          return '$city, $country';
+        } else if (city.isNotEmpty) {
+          return city;
+        } else if (country.isNotEmpty) {
+          return country;
+        }
+      }
+    } catch (_) {
+      // Reverse geocoding failed
+    }
+
+    // Fallback to coordinates
+    return '${position.latitude.toStringAsFixed(4)}, ${position.longitude.toStringAsFixed(4)}';
   }
 }

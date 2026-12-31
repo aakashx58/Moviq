@@ -22,10 +22,10 @@ abstract interface class AuthLocalDataSource {
 /// presentation layers stay untouched.
 class AuthLocalDataSourceImpl implements AuthLocalDataSource {
   AuthLocalDataSourceImpl() {
-    _accounts['demo@moviq.com'] = {
-      'name': 'Ada Obi',
+    _accounts['admin@moviq.com'] = {
+      'name': 'Moviq Admin',
       'phone': '+234 801 555 0100',
-      'password': 'moviq123',
+      'password': 'password@123',
     };
   }
 

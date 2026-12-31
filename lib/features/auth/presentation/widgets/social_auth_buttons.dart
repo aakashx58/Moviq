@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/constants/app_constants.dart';
+import '../../../../core/constants/app_assets.dart';
+import '../../../../core/constants/app_font_weights.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/theme/app_font_weights.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/responsive.dart';
 
@@ -60,7 +60,7 @@ class SocialAuthButtons extends StatelessWidget {
           foreground: buttonForeground,
           background: buttonBackground,
           outline: c.outline,
-          icon: Image.asset(AppConstants.googleAsset, width: context.w(24), height: context.h(24)),
+          icon: Image.asset(AppAssets.google, width: context.w(24), height: context.h(24)),
           onPressed: onGooglePressed ?? () => _defaultPressed(context, 'Google'),
         ),
         SizedBox(height: context.h(12)),
@@ -69,7 +69,7 @@ class SocialAuthButtons extends StatelessWidget {
           foreground: buttonForeground,
           background: buttonBackground,
           outline: c.outline,
-          icon: Image.asset(AppConstants.appleAsset, width: context.w(24), height: context.h(24)),
+          icon: Image.asset(AppAssets.apple, width: context.w(24), height: context.h(24)),
           onPressed: onApplePressed ?? () => _defaultPressed(context, 'Apple'),
         ),
       ],

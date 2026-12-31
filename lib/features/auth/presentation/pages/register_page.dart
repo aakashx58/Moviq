@@ -78,7 +78,7 @@ class _RegisterPageState extends State<RegisterPage> {
                 AppTextField(
                   controller: _nameController,
                   label: 'Full name',
-                  hint: 'Ada Obi',
+                  hint: 'Moviq Admin',
                   prefixIcon: AppIcons.person,
                   textCapitalization: TextCapitalization.words,
                   textInputAction: TextInputAction.next,
