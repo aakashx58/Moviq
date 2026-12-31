@@ -8,4 +8,5 @@ abstract final class Routes {
   static const String shipmentDetail = '/shipments/detail';
   static const String profile = '/profile';
   static const String notifications = '/notifications';
+  static const String services = '/services';
 }

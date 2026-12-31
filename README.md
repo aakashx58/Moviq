@@ -179,7 +179,7 @@ python tool/generate_brand_assets.py   # requires Pillow
 
 `ShipmentPricing.estimate(type, weightKg)` in `lib/features/shipments/domain/shipment_pricing.dart`:
 
-| Service | Base (₦) | Per kg (₦) |
+| Service | Base ($) | Per kg ($) |
 |---------|----------|------------|
 | Delivery | 3,500 | 350 |
 | Pickup | 3,000 | 300 |
