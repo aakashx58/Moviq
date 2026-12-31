@@ -59,7 +59,7 @@ Shipment _shipment({
   ShipmentStatus status = ShipmentStatus.inTransit,
   DateTime? createdAt,
 }) {
-  final time = createdAt ?? DateTime(2026, 1, 1);
+  final time = createdAt ?? DateTime(2026);
   return Shipment(
     id: id,
     trackingNumber: tracking,
@@ -92,6 +92,7 @@ ShipmentCubit _buildCubit(_FakeShipmentRepository repository) {
 }
 
 void main() {
+
   group('ShipmentCubit', () {
     late _FakeShipmentRepository repository;
     late ShipmentCubit cubit;
@@ -101,7 +102,6 @@ void main() {
         _shipment(
           id: '1',
           tracking: 'MVQ-ACTIVE',
-          status: ShipmentStatus.inTransit,
         ),
         _shipment(
           id: '2',

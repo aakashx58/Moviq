@@ -12,7 +12,6 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/theme_cubit.dart';
 import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/brand_button.dart';
-import '../../../../core/widgets/moviq_app_bar.dart';
 import '../../../../core/widgets/moviq_logo.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../core/widgets/status_badge.dart';
@@ -295,114 +294,179 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget build(BuildContext context) {
     final c = context.moviq;
 
-    return Scaffold(
-      appBar: const MoviqAppBar(title: 'Profile'),
-      body: BlocBuilder<AuthCubit, AuthState>(
+    return SafeArea(
+      bottom: false,
+      child: BlocBuilder<AuthCubit, AuthState>(
         builder: (context, authState) {
           final user = authState is AuthAuthenticated ? authState.user : const AuthUser.guest();
 
           return SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(context.w(20), context.h(4), context.w(20), context.h(32)),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 560),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    _ProfileHeader(user: user),
-                    SizedBox(height: context.h(16)),
-                    BlocBuilder<ShipmentCubit, ShipmentState>(
-                      builder: (context, state) => Row(
+            physics: const AlwaysScrollableScrollPhysics(),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Header - matches Orders page style
+                Padding(
+                  padding: EdgeInsets.fromLTRB(context.w(20), context.h(12), context.w(20), 0),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Profile', style: Theme.of(context).textTheme.headlineMedium),
+                            SizedBox(height: context.h(6)),
+                            Text(
+                              'Manage your account and preferences.',
+                              style: TextStyle(
+                                fontFamily: AppTheme.fontFamily,
+                                fontSize: context.sp(13),
+                                fontWeight: AppFontWeights.medium,
+                                color: c.textSecondary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      SizedBox(width: context.w(12)),
+                      Semantics(
+                        button: true,
+                        label: 'Notifications',
+                        child: Material(
+                          color: c.surface,
+                          borderRadius: BorderRadius.circular(context.sp(14)),
+                          child: InkWell(
+                            onTap: () => context.push(Routes.notifications),
+                            borderRadius: BorderRadius.circular(context.sp(14)),
+                            child: Container(
+                              width: context.w(44),
+                              height: context.h(44),
+                              alignment: Alignment.center,
+                              child: Icon(
+                                AppIcons.notificationsNone,
+                                size: context.sp(22),
+                                color: c.textPrimary,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: context.h(16)),
+
+                // Content
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: context.w(20)),
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 560),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Expanded(
-                            child: _StatCard(label: 'Total', value: '${state.totalCount}'),
+                          _ProfileHeader(user: user),
+                          SizedBox(height: context.h(16)),
+                          BlocBuilder<ShipmentCubit, ShipmentState>(
+                            builder: (context, state) => Row(
+                              children: [
+                                Expanded(
+                                  child: _StatCard(label: 'Total', value: '${state.totalCount}'),
+                                ),
+                                SizedBox(width: context.w(10)),
+                                Expanded(
+                                  child: _StatCard(label: 'Active', value: '${state.activeCount}'),
+                                ),
+                                SizedBox(width: context.w(10)),
+                                Expanded(
+                                  child: _StatCard(
+                                    label: 'Delivered',
+                                    value: '${state.deliveredCount}',
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
-                          SizedBox(width: context.w(10)),
-                          Expanded(
-                            child: _StatCard(label: 'Active', value: '${state.activeCount}'),
+                          if (user.isGuest) ...[
+                            SizedBox(height: context.h(16)),
+                            BrandButton(
+                              label: 'Sign in to sync your moves',
+                              icon: AppIcons.login,
+                              onPressed: () => context.go(Routes.login),
+                            ),
+                          ],
+                          SizedBox(height: context.h(24)),
+                          const SectionHeader(title: 'Settings'),
+                          SizedBox(height: context.h(12)),
+                          _SettingsGroup(
+                            children: [
+                              BlocBuilder<ThemeCubit, ThemeMode>(
+                                builder: (context, mode) {
+                                  final isDark = mode == ThemeMode.dark;
+                                  return _ToggleRow(
+                                    icon: AppIcons.darkMode,
+                                    title: 'Dark appearance',
+                                    subtitle: isDark
+                                        ? 'Moviq signature dark theme'
+                                        : 'Light theme enabled',
+                                    value: isDark,
+                                    onChanged: (_) => context.read<ThemeCubit>().toggle(),
+                                  );
+                                },
+                              ),
+                              _ToggleRow(
+                                icon: AppIcons.notificationsActive,
+                                title: 'Notifications',
+                                subtitle: 'Shipment updates and rider messages',
+                                value: _notificationsEnabled,
+                                onChanged: (value) => setState(() => _notificationsEnabled = value),
+                              ),
+                              _ActionRow(
+                                icon: AppIcons.person,
+                                title: 'Personal information',
+                                onTap: () => _showPersonalInfo(context, user),
+                              ),
+                              _ActionRow(
+                                icon: AppIcons.supportAgent,
+                                title: 'Help & support',
+                                onTap: () => _showSupport(context),
+                              ),
+                              _ActionRow(
+                                icon: AppIcons.infoOutline,
+                                title: 'About Moviq',
+                                isLast: true,
+                                onTap: () => _showAbout(context),
+                              ),
+                            ],
                           ),
-                          SizedBox(width: context.w(10)),
-                          Expanded(
-                            child: _StatCard(label: 'Delivered', value: '${state.deliveredCount}'),
+                          SizedBox(height: context.h(20)),
+                          BrandButton(
+                            label: user.isGuest ? 'Exit guest session' : 'Log out',
+                            variant: BrandButtonVariant.outline,
+                            icon: AppIcons.logout,
+                            onPressed: () => _confirmLogout(context, user),
                           ),
+                          SizedBox(height: context.h(16)),
+                          Center(
+                            child: Text(
+                              'Moviq v${AppConstants.appVersion} · ${AppConstants.tagline}',
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontFamily: AppTheme.fontFamily,
+                                fontSize: context.sp(11.5),
+                                fontWeight: AppFontWeights.medium,
+                                color: c.textMuted,
+                              ),
+                            ),
+                          ),
+                          SizedBox(height: context.h(32)),
                         ],
                       ),
                     ),
-                    if (user.isGuest) ...[
-                      SizedBox(height: context.h(16)),
-                      BrandButton(
-                        label: 'Sign in to sync your moves',
-                        icon: AppIcons.login,
-                        onPressed: () => context.go(Routes.login),
-                      ),
-                    ],
-                    SizedBox(height: context.h(24)),
-                    const SectionHeader(title: 'Settings'),
-                    SizedBox(height: context.h(12)),
-                    _SettingsGroup(
-                      children: [
-                        BlocBuilder<ThemeCubit, ThemeMode>(
-                          builder: (context, mode) {
-                            final isDark = mode == ThemeMode.dark;
-                            return _ToggleRow(
-                              icon: AppIcons.darkMode,
-                              title: 'Dark appearance',
-                              subtitle: isDark
-                                  ? 'Moviq signature dark theme'
-                                  : 'Light theme enabled',
-                              value: isDark,
-                              onChanged: (_) => context.read<ThemeCubit>().toggle(),
-                            );
-                          },
-                        ),
-                        _ToggleRow(
-                          icon: AppIcons.notificationsActive,
-                          title: 'Notifications',
-                          subtitle: 'Shipment updates and rider messages',
-                          value: _notificationsEnabled,
-                          onChanged: (value) => setState(() => _notificationsEnabled = value),
-                        ),
-                        _ActionRow(
-                          icon: AppIcons.person,
-                          title: 'Personal information',
-                          onTap: () => _showPersonalInfo(context, user),
-                        ),
-                        _ActionRow(
-                          icon: AppIcons.supportAgent,
-                          title: 'Help & support',
-                          onTap: () => _showSupport(context),
-                        ),
-                        _ActionRow(
-                          icon: AppIcons.infoOutline,
-                          title: 'About Moviq',
-                          isLast: true,
-                          onTap: () => _showAbout(context),
-                        ),
-                      ],
-                    ),
-                    SizedBox(height: context.h(20)),
-                    BrandButton(
-                      label: user.isGuest ? 'Exit guest session' : 'Log out',
-                      variant: BrandButtonVariant.outline,
-                      icon: AppIcons.logout,
-                      onPressed: () => _confirmLogout(context, user),
-                    ),
-                    SizedBox(height: context.h(16)),
-                    Center(
-                      child: Text(
-                        'Moviq v${AppConstants.appVersion} · ${AppConstants.tagline}',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontFamily: AppTheme.fontFamily,
-                          fontSize: context.sp(11.5),
-                          fontWeight: AppFontWeights.medium,
-                          color: c.textMuted,
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
-              ),
+              ],
             ),
           );
         },

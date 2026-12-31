@@ -70,45 +70,78 @@ class _OrdersPageState extends State<OrdersPage> {
             children: [
               Padding(
                 padding: EdgeInsets.fromLTRB(context.w(20), context.h(12), context.w(20), 0),
-                child: Column(
+                child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('My Orders', style: Theme.of(context).textTheme.headlineMedium),
-                    SizedBox(height: context.h(6)),
-                    Text(
-                      'Every shipment, one clean view.',
-                      style: TextStyle(
-                        fontFamily: AppTheme.fontFamily,
-                        fontSize: context.sp(13),
-                        fontWeight: AppFontWeights.medium,
-                        color: c.textSecondary,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('My Orders', style: Theme.of(context).textTheme.headlineMedium),
+                          SizedBox(height: context.h(6)),
+                          Text(
+                            'Every shipment, one clean view.',
+                            style: TextStyle(
+                              fontFamily: AppTheme.fontFamily,
+                              fontSize: context.sp(13),
+                              fontWeight: AppFontWeights.medium,
+                              color: c.textSecondary,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    SizedBox(height: context.h(16)),
-                    TextField(
-                      controller: _searchController,
-                      onChanged: cubit.search,
-                      style: TextStyle(
-                        fontFamily: AppTheme.fontFamily,
-                        fontSize: context.sp(14.5),
-                        fontWeight: AppFontWeights.medium,
-                        color: c.textPrimary,
-                      ),
-                      decoration: InputDecoration(
-                        hintText: 'Search tracking number, city or recipient',
-                        prefixIcon: Icon(AppIcons.search, size: context.sp(20), color: c.textMuted),
-                        border: _border(c.outline),
-                        enabledBorder: _border(c.outline),
-                        focusedBorder: _border(c.brand, width: 1.6),
-                        contentPadding: EdgeInsets.symmetric(
-                          horizontal: context.w(16),
-                          vertical: context.h(16),
+                    SizedBox(width: context.w(12)),
+                    Semantics(
+                      button: true,
+                      label: 'Notifications',
+                      child: Material(
+                        color: c.surface,
+                        borderRadius: BorderRadius.circular(context.sp(14)),
+                        child: InkWell(
+                          onTap: () => context.push(Routes.notifications),
+                          borderRadius: BorderRadius.circular(context.sp(14)),
+                          child: Container(
+                            width: context.w(44),
+                            height: context.h(44),
+                            alignment: Alignment.center,
+                            child: Icon(
+                              AppIcons.notificationsNone,
+                              size: context.sp(22),
+                              color: c.textPrimary,
+                            ),
+                          ),
                         ),
-                        filled: true,
-                        fillColor: c.surface,
                       ),
                     ),
                   ],
+                ),
+              ),
+              SizedBox(height: context.h(16)),
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: context.w(20)),
+                child: TextField(
+                  controller: _searchController,
+                  onChanged: cubit.search,
+                  style: TextStyle(
+                    fontFamily: AppTheme.fontFamily,
+                    fontSize: context.sp(14.5),
+                    fontWeight: AppFontWeights.medium,
+                    color: c.textPrimary,
+                  ),
+                  decoration: InputDecoration(
+                    hintText: 'Search tracking number, city or recipient',
+                    prefixIcon: Icon(AppIcons.search, size: context.sp(20), color: c.textMuted),
+                    border: _border(c.outline),
+                    enabledBorder: _border(c.outline),
+                    focusedBorder: _border(c.brand, width: 1.6),
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal: context.w(16),
+                      vertical: context.h(16),
+                    ),
+                    filled: true,
+                    fillColor: c.surface,
+                  ),
                 ),
               ),
               SizedBox(height: context.h(12)),

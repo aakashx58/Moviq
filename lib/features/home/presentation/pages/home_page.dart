@@ -9,7 +9,6 @@ import '../../../../core/theme/app_font_weights.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/brand_button.dart';
-import '../../../../core/widgets/moviq_icon_button.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../auth/domain/entities/auth_user.dart';
 import '../../../auth/presentation/cubit/auth_cubit.dart';
@@ -52,10 +51,6 @@ class _HomePageState extends State<HomePage> {
   }
 
   void _selectTab(int index) => context.read<ShellCubit>().select(index);
-
-  void _openProfile() => context.push(Routes.profile);
-
-  void _openNotifications() => context.push(Routes.notifications);
 
   @override
   Widget build(BuildContext context) {
@@ -113,77 +108,74 @@ class _HomePageState extends State<HomePage> {
     return BlocSelector<AuthCubit, AuthState, AuthUser>(
       selector: (state) => state is AuthAuthenticated ? state.user : const AuthUser.guest(),
       builder: (context, user) {
-        return Row(
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'YOUR LOCATION',
-                    style: TextStyle(
-                      fontFamily: AppTheme.fontFamily,
-                      fontSize: context.sp(10),
-                      fontWeight: AppFontWeights.semiBold,
-                      letterSpacing: 1.2,
-                      color: c.textMuted,
-                    ),
-                  ),
-                  SizedBox(height: context.h(5)),
-                  Row(
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Flexible(
-                        child: Text(
-                          user.location,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontFamily: AppTheme.fontFamily,
-                            fontSize: context.sp(15),
-                            fontWeight: AppFontWeights.semiBold,
-                            letterSpacing: -0.2,
-                            color: c.textPrimary,
-                          ),
+                      Text(
+                        'YOUR LOCATION',
+                        style: TextStyle(
+                          fontFamily: AppTheme.fontFamily,
+                          fontSize: context.sp(10),
+                          fontWeight: AppFontWeights.semiBold,
+                          letterSpacing: 1.2,
+                          color: c.textMuted,
                         ),
                       ),
-                      SizedBox(width: context.w(6)),
-                      Icon(AppIcons.locationOn, size: context.sp(15), color: c.brand),
+                      SizedBox(height: context.h(5)),
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              user.location,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontFamily: AppTheme.fontFamily,
+                                fontSize: context.sp(15),
+                                fontWeight: AppFontWeights.semiBold,
+                                letterSpacing: -0.2,
+                                color: c.textPrimary,
+                              ),
+                            ),
+                          ),
+                          SizedBox(width: context.w(6)),
+                          Icon(AppIcons.locationOn, size: context.sp(15), color: c.brand),
+                        ],
+                      ),
                     ],
                   ),
-                ],
-              ),
-            ),
-            Semantics(
-              button: true,
-              label: 'Open profile',
-              child: GestureDetector(
-                onTap: _openProfile,
-                child: Container(
-                  width: context.w(44),
-                  height: context.h(44),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: c.brandSoft,
-                    borderRadius: BorderRadius.circular(context.sp(15)),
-                    border: Border.all(color: c.brand.withValues(alpha: 0.35)),
-                  ),
-                  child: Text(
-                    user.initials,
-                    style: TextStyle(
-                      fontFamily: AppTheme.fontFamily,
-                      fontSize: context.sp(14),
-                      fontWeight: AppFontWeights.bold,
-                      color: c.brand,
+                ),
+                SizedBox(width: context.w(12)),
+                Semantics(
+                  button: true,
+                  label: 'Notifications',
+                  child: Material(
+                    color: c.surface,
+                    borderRadius: BorderRadius.circular(context.sp(14)),
+                    child: InkWell(
+                      onTap: () => context.push(Routes.notifications),
+                      borderRadius: BorderRadius.circular(context.sp(14)),
+                      child: Container(
+                        width: context.w(44),
+                        height: context.h(44),
+                        alignment: Alignment.center,
+                        child: Icon(
+                          AppIcons.notificationsNone,
+                          size: context.sp(22),
+                          color: c.textPrimary,
+                        ),
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ),
-            SizedBox(width: context.w(10)),
-            MoviqIconButton(
-              icon: AppIcons.notificationsNone,
-              tooltip: 'Notifications',
-              onTap: _openNotifications,
+              ],
             ),
           ],
         );
