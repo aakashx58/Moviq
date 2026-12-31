@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/images/logo.png" alt="Moviq Logo" width="120" height="120">
+</p>
+
 # Moviq
 
 **Everything moves with Moviq.**
