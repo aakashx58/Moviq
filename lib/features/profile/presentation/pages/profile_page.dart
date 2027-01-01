@@ -11,6 +11,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/theme/theme_cubit.dart';
 import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/brand_button.dart';
+import '../../../../core/widgets/confirmation_dialog.dart';
 import '../../../../core/widgets/moviq_logo.dart';
 import '../../../../core/widgets/section_header.dart';
 import '../../../../core/widgets/status_badge.dart';
@@ -38,73 +39,16 @@ class _ProfilePageState extends State<ProfilePage> {
     final authCubit = context.read<AuthCubit>();
     final router = GoRouter.of(context);
 
-    final confirmed = await showDialog<bool>(
+    final confirmed = await ConfirmationDialog.show(
       context: context,
-      builder: (dialogContext) {
-        final c = dialogContext.moviq;
-        return AlertDialog(
-          backgroundColor: c.surfaceElevated,
-          surfaceTintColor: AppColors.commonTransparent,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.sp(24))),
-          titlePadding: EdgeInsets.fromLTRB(context.w(22), context.h(22), context.w(22), 0),
-          contentPadding: EdgeInsets.fromLTRB(
-            context.w(22),
-            context.h(10),
-            context.w(22),
-            context.h(20),
-          ),
-          title: Text(
-            user.isGuest ? 'Exit guest session?' : 'Log out of Moviq?',
-            style: TextStyle(
-              fontFamily: AppTheme.fontFamily,
-              fontSize: context.sp(18),
-              fontWeight: AppFontWeights.bold,
-              letterSpacing: -0.3,
-              color: c.textPrimary,
-            ),
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                user.isGuest
-                    ? 'You can jump back in as a guest any time.'
-                    : 'You will need to sign in again to see your shipments on this device.',
-                style: TextStyle(
-                  fontFamily: AppTheme.fontFamily,
-                  fontSize: context.sp(13.5),
-                  fontWeight: AppFontWeights.medium,
-                  height: 1.5,
-                  color: c.textSecondary,
-                ),
-              ),
-              SizedBox(height: context.h(22)),
-              Row(
-                children: [
-                  Expanded(
-                    child: BrandButton(
-                      label: 'Stay',
-                      variant: BrandButtonVariant.surface,
-                      height: context.h(48),
-                      onPressed: () => Navigator.of(dialogContext).pop(false),
-                    ),
-                  ),
-                  SizedBox(width: context.w(10)),
-                  Expanded(
-                    child: BrandButton(
-                      label: user.isGuest ? 'Exit' : 'Log out',
-                      variant: BrandButtonVariant.danger,
-                      height: context.h(48),
-                      onPressed: () => Navigator.of(dialogContext).pop(true),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        );
-      },
+      title: user.isGuest ? 'Exit guest session?' : 'Log out of Moviq?',
+      message: user.isGuest
+          ? 'You can jump back in as a guest any time.'
+          : 'You will need to sign in again to see your shipments on this device.',
+      confirmLabel: user.isGuest ? 'Exit' : 'Log out',
+      cancelLabel: 'Stay',
+      variant: ConfirmationVariant.danger,
+      icon: Icons.logout_rounded,
     );
 
     if (confirmed != true) return;

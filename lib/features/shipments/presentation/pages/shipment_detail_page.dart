@@ -8,6 +8,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/utils/responsive.dart';
 import '../../../../core/widgets/brand_button.dart';
+import '../../../../core/widgets/confirmation_dialog.dart';
 import '../../../../core/widgets/empty_state.dart';
 import '../../../../core/widgets/moviq_app_bar.dart';
 import '../../../../core/widgets/section_header.dart';
@@ -70,71 +71,15 @@ class _DetailView extends StatelessWidget {
     final cubit = context.read<ShipmentCubit>();
     final messenger = ScaffoldMessenger.of(context);
 
-    final confirmed = await showDialog<bool>(
+    final confirmed = await ConfirmationDialog.show(
       context: context,
-      builder: (dialogContext) {
-        final c = dialogContext.moviq;
-        return AlertDialog(
-          backgroundColor: c.surfaceElevated,
-          surfaceTintColor: AppColors.commonTransparent,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(context.sp(24))),
-          titlePadding: EdgeInsets.fromLTRB(context.w(22), context.h(22), context.w(22), 0),
-          contentPadding: EdgeInsets.fromLTRB(
-            context.w(22),
-            context.h(10),
-            context.w(22),
-            context.h(20),
-          ),
-          title: Text(
-            'Cancel this shipment?',
-            style: TextStyle(
-              fontFamily: AppTheme.fontFamily,
-              fontSize: context.sp(18),
-              fontWeight: AppFontWeights.bold,
-              letterSpacing: -0.3,
-              color: c.textPrimary,
-            ),
-          ),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                'This stops the delivery and notifies the courier. You cannot undo this action.',
-                style: TextStyle(
-                  fontFamily: AppTheme.fontFamily,
-                  fontSize: context.sp(13.5),
-                  fontWeight: AppFontWeights.medium,
-                  height: 1.5,
-                  color: c.textSecondary,
-                ),
-              ),
-              SizedBox(height: context.h(22)),
-              Row(
-                children: [
-                  Expanded(
-                    child: BrandButton(
-                      label: 'Keep it',
-                      variant: BrandButtonVariant.surface,
-                      height: context.h(48),
-                      onPressed: () => Navigator.of(dialogContext).pop(false),
-                    ),
-                  ),
-                  SizedBox(width: context.w(10)),
-                  Expanded(
-                    child: BrandButton(
-                      label: 'Cancel shipment',
-                      variant: BrandButtonVariant.danger,
-                      height: context.h(48),
-                      onPressed: () => Navigator.of(dialogContext).pop(true),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        );
-      },
+      title: 'Cancel this shipment?',
+      message: 'This stops the delivery and notifies the courier. You cannot undo this action.',
+      confirmLabel: 'Cancel shipment',
+      cancelLabel: 'Keep it',
+      variant: ConfirmationVariant.danger,
+      icon: Icons.delete_rounded,
+      iconColor: AppColors.danger,
     );
 
     if (confirmed != true) return;
