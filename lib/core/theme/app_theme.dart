@@ -107,17 +107,21 @@ abstract final class AppTheme {
       primaryColor: tokens.brand,
       dividerColor: tokens.outline,
       iconTheme: IconThemeData(color: tokens.textPrimary),
-      // Dialog theme — uses new dialog color tokens.
+
+      // Dialog theme
       dialogTheme: DialogThemeData(
         backgroundColor: tokens.dialogSurface,
+        surfaceTintColor: AppColors.commonTransparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24),
           side: BorderSide(color: tokens.dialogBorder),
         ),
+        elevation: 0,
         titleTextStyle: TextStyle(
           fontFamily: fontFamily,
           fontSize: 18,
           fontWeight: AppFontWeights.bold,
+          letterSpacing: -0.3,
           color: tokens.textPrimary,
         ),
         contentTextStyle: TextStyle(
@@ -127,7 +131,8 @@ abstract final class AppTheme {
           color: tokens.textSecondary,
         ),
       ),
-      // Card theme — uses new card color token.
+
+      // Card theme
       cardTheme: CardThemeData(
         color: tokens.cardSurface,
         elevation: 0,
@@ -136,7 +141,8 @@ abstract final class AppTheme {
           side: BorderSide(color: tokens.outline),
         ),
       ),
-      // Elevated button theme — primary button colors.
+
+      // Material button themes
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: tokens.brand,
@@ -144,21 +150,21 @@ abstract final class AppTheme {
           elevation: 0,
           shadowColor: AppColors.commonTransparent,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-          padding: const EdgeInsets.symmetric(vertical: 16),
+          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
           textStyle: const TextStyle(
             fontFamily: fontFamily,
             fontSize: 14.5,
             fontWeight: AppFontWeights.semiBold,
+            letterSpacing: -0.1,
           ),
         ),
       ),
-      // Outlined button theme — secondary button colors.
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: tokens.secondaryButtonForeground,
           side: BorderSide(color: tokens.outline),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-          padding: const EdgeInsets.symmetric(vertical: 16),
+          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
           textStyle: const TextStyle(
             fontFamily: fontFamily,
             fontSize: 14.5,
@@ -166,11 +172,11 @@ abstract final class AppTheme {
           ),
         ),
       ),
-      // Text button theme.
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: tokens.brand,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
           textStyle: const TextStyle(
             fontFamily: fontFamily,
             fontSize: 14,
@@ -178,6 +184,29 @@ abstract final class AppTheme {
           ),
         ),
       ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          backgroundColor: tokens.brand,
+          foregroundColor: tokens.onBrand,
+          elevation: 0,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
+          textStyle: const TextStyle(
+            fontFamily: fontFamily,
+            fontSize: 14.5,
+            fontWeight: AppFontWeights.semiBold,
+          ),
+        ),
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(
+          backgroundColor: tokens.surfaceElevated,
+          foregroundColor: tokens.textPrimary,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          padding: const EdgeInsets.all(12),
+        ),
+      ),
+
       appBarTheme: AppBarThemeData(
         backgroundColor: tokens.background,
         surfaceTintColor: AppColors.commonTransparent,
@@ -196,11 +225,42 @@ abstract final class AppTheme {
             ? SystemUiOverlayStyle.light
             : SystemUiOverlayStyle.dark,
       ),
+
       textSelectionTheme: TextSelectionThemeData(
         cursorColor: tokens.brand,
         selectionColor: tokens.brand.withValues(alpha: 0.3),
         selectionHandleColor: tokens.brand,
       ),
+
+      // Switch theme
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return tokens.toggleActive;
+          }
+          return tokens.toggleInactive;
+        }),
+        trackColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return tokens.toggleActive.withValues(alpha: 0.5);
+          }
+          return tokens.toggleInactive.withValues(alpha: 0.3);
+        }),
+        trackOutlineColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.selected)) {
+            return tokens.toggleActive;
+          }
+          return tokens.outline;
+        }),
+        thumbIcon: WidgetStateProperty.resolveWith<Icon?>((states) {
+          if (states.contains(WidgetState.selected)) {
+            return Icon(Icons.check_rounded, size: 18, color: tokens.onBrand);
+          }
+          return null;
+        }),
+        materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      ),
+
       inputDecorationTheme: InputDecorationThemeData(
         filled: true,
         fillColor: tokens.surface,
@@ -220,6 +280,35 @@ abstract final class AppTheme {
         focusedBorder: _border(tokens.brand, width: 1.6),
         errorBorder: _border(AppColors.danger),
         focusedErrorBorder: _border(AppColors.danger, width: 1.6),
+      ),
+
+      // Bottom sheet theme
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: tokens.dialogSurface,
+        shape: RoundedRectangleBorder(
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+          side: BorderSide(color: tokens.dialogBorder),
+        ),
+        elevation: 0,
+        modalBackgroundColor: tokens.dialogSurface,
+      ),
+
+      // Snack bar theme
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: tokens.surfaceElevated,
+        contentTextStyle: TextStyle(
+          fontFamily: fontFamily,
+          fontSize: 14,
+          fontWeight: AppFontWeights.medium,
+          color: tokens.textPrimary,
+        ),
+        actionTextColor: tokens.brand,
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: tokens.outline),
+        ),
+        elevation: 0,
       ),
     );
   }
